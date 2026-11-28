@@ -254,6 +254,17 @@ footer .marca{color:var(--texto);font-size:.95rem}
   .q-grande .lj{animation-duration:.8s}
 }
 @keyframes peca{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+
+/* Links da loja */
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:14px}
+.links .priv{margin-top:0;padding-top:0}
+.loja{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px 0 15px;border-radius:99px;background:var(--tinta);color:var(--no-tinta);font-size:.9rem;font-weight:600;text-decoration:none;transition:transform .16s var(--ease-out),background-color .15s ease}
+.loja svg,.bt-play svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.bt-play{gap:9px}
+.loja:active{transform:scale(.97)}
+.mini .links{margin-top:12px}
+@media(min-width:620px){.mini .links{margin-top:auto;padding-top:12px}}
+@media(hover:hover) and (pointer:fine){.loja:hover{background-color:color-mix(in srgb,var(--tinta) 82%,var(--bg))}}
 </style>
   </head>
   <body>
@@ -261,7 +272,7 @@ footer .marca{color:var(--texto);font-size:.95rem}
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="topo"><div class="w">
       <a class="marca" href="./"><svg viewBox="0 0 63 63" aria-hidden="true"><rect x="13" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="39" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="13" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="52" y="13" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="26" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="26" width="11" height="11" rx="2.4" fill="#FF6A1F"/><rect x="52" y="26" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="39" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="39" y="39" width="11" height="11" rx="2.4" fill="#FF6A1F"/><rect x="13" y="52" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="52" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="52" y="52" width="11" height="11" rx="2.4" fill="#FF6A1F"/></svg>Quintal Apps</a>
-      <nav aria-label="Principal"><a href="#calculadoras">Calculadoras</a><a href="#quizzes">Quizzes</a><a href="mailto:quintalapps@gmail.com">Contato</a>
+      <nav aria-label="Principal"><a href="#calculadoras">Calculadoras</a><a href="#quizzes">Quizzes</a><a href="https://play.google.com/store/apps/developer?id=Quintal+Apps">Google Play</a><a href="mailto:quintalapps@gmail.com">Contato</a>
         <button class="tema" type="button" aria-label="Trocar entre tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
       </nav>
     </div></header>
@@ -307,20 +318,20 @@ footer .marca{color:var(--texto);font-size:.95rem}
           <article class="cx tinta app s5 rv" id="medidas" style="--c:#1f7a6b">
             <div class="app-texto"><div class="app-topo"><img src="assets/icones/medidinha.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Medidinha</h3><p>Cozinha e casa</p></div></div>
               <p class="frase">Xícara virou grama.</p><p class="t">Converte medidas de cozinha por ingrediente e ajusta a receita para mais ou menos porções.</p>
-              <a class="priv" href="privacidade/#medidinha" aria-label="Política de privacidade do Medidinha">Privacidade</a></div>
+              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.medidinha" aria-label="Baixar o Medidinha no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#medidinha" aria-label="Política de privacidade do Medidinha">Privacidade</a></div></div>
             <div class="tela"><img src="assets/telas/medidinha.webp" alt="Conversor da Medidinha: 2 xícaras de farinha são cerca de 254 g" width="520" height="943" loading="lazy" decoding="async" /></div>
           </article>
           <article class="cx tinta app s5 rv" id="datas" style="--c:#6760c3">
             <div class="app-texto"><div class="app-topo"><img src="assets/icones/contadia.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Contadia</h3><p>Datas e prazos</p></div></div>
               <p class="frase">O dia certo, sem erro de conta.</p><p class="t">Dias entre datas, idade exata, dias úteis com feriados e contagem regressiva.</p>
-              <a class="priv" href="privacidade/#contadia" aria-label="Política de privacidade do Contadia">Privacidade</a></div>
+              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.contadia" aria-label="Baixar o Contadia no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#contadia" aria-label="Política de privacidade do Contadia">Privacidade</a></div></div>
             <div class="tela"><img src="assets/telas/contadia.webp" alt="Resultado do Contadia: 285 dias entre duas datas" width="520" height="943" loading="lazy" decoding="async" /></div>
           </article>
           <article class="cx tinta app larga s7 rv" id="obra" style="--c:#946300">
             <div class="app-texto"><div class="app-topo"><img src="assets/icones/obra-exata.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Obra Exata</h3><p>Obra e reforma</p></div></div>
               <p class="frase">A compra certa para a obra.</p><p class="t">Tinta, piso e outros materiais por cômodo, já arredondados para as embalagens da loja.</p>
               <ul class="lista"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cálculo por cômodo ou avulso</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Perda incluída na conta</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista da obra em um só lugar</li></ul>
-              <a class="priv" href="privacidade/#obra-exata" aria-label="Política de privacidade do Obra Exata">Privacidade</a></div>
+              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.obraexata" aria-label="Baixar o Obra Exata no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#obra-exata" aria-label="Política de privacidade do Obra Exata">Privacidade</a></div></div>
             <div class="tela"><img src="assets/telas/obra.webp" alt="Resultado do Obra Exata: 6,2 litros de tinta para a sala" width="520" height="943" loading="lazy" decoding="async" /></div>
           </article>
         </div>
@@ -332,30 +343,30 @@ footer .marca{color:var(--texto);font-size:.95rem}
           <article class="cx tinta app s4 rv" style="--c:#3a6ea5">
             <div class="app-texto"><div class="app-topo"><img src="assets/icones/quiz-da-palavra.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Quiz da Palavra</h3><p>Quiz</p></div></div>
               <p class="frase">Quanto você sabe da Palavra?</p><p class="t">Por testamento, por livro ou por personagem, com a referência em cada resposta.</p>
-              <a class="priv" href="privacidade/#quiz-da-palavra" aria-label="Política de privacidade do Quiz da Palavra">Privacidade</a></div>
+              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.quizdapalavra" aria-label="Baixar o Quiz da Palavra no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#quiz-da-palavra" aria-label="Política de privacidade do Quiz da Palavra">Privacidade</a></div></div>
             <div class="tela"><img src="assets/telas/palavra.webp" alt="Resposta certa no Quiz da Palavra, com a referência bíblica" width="520" height="1156" loading="lazy" decoding="async" /></div>
           </article>
           <article class="cx tinta app s4 rv" style="--c:#2e7d4f">
             <div class="app-texto"><div class="app-topo"><img src="assets/icones/rota-brasil.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Rota Brasil</h3><p>Quiz</p></div></div>
               <p class="frase">Quanto você conhece do Brasil?</p><p class="t">Estados, capitais, rios, biomas e regiões, com a fonte de cada resposta.</p>
-              <a class="priv" href="privacidade/#rota-brasil" aria-label="Política de privacidade do Rota Brasil">Privacidade</a></div>
+              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.rotabrasil" aria-label="Baixar o Rota Brasil no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#rota-brasil" aria-label="Política de privacidade do Rota Brasil">Privacidade</a></div></div>
             <div class="tela"><img src="assets/telas/rota.webp" alt="Resposta certa no Rota Brasil: a capital do Paraná é Curitiba" width="520" height="1156" loading="lazy" decoding="async" /></div>
           </article>
           <article class="cx tinta app s4 rv" style="--c:#a0547a">
             <div class="app-texto"><div class="app-topo"><img src="assets/icones/ja-dizia-a-vo.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Já Dizia a Vó</h3><p>Quiz</p></div></div>
               <p class="frase">Você sabe o final?</p><p class="t">Complete o ditado, descubra o sentido e conheça a história por trás dele.</p>
-              <a class="priv" href="privacidade/#ja-dizia-a-vo" aria-label="Política de privacidade do Já Dizia a Vó">Privacidade</a></div>
+              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo" aria-label="Baixar o Já Dizia a Vó no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#ja-dizia-a-vo" aria-label="Política de privacidade do Já Dizia a Vó">Privacidade</a></div></div>
             <div class="tela"><img src="assets/telas/vo.webp" alt="Ditado completado no Já Dizia a Vó, com curiosidade e fonte" width="520" height="1156" loading="lazy" decoding="async" /></div>
           </article>
         </div>
         <div class="minis">
-          <article class="cx mini rv"><img src="assets/icones/pega-o-erro.png" alt="" width="48" height="48" loading="lazy" /><h3>Pega o Erro</h3><p class="f">Ache o erro de português.</p><p class="t">Toque na palavra errada de cada frase e veja a regra por trás do erro, com a fonte.</p><a class="priv" href="privacidade/#pega-o-erro" aria-label="Política de privacidade do Pega o Erro">Privacidade</a></article>
-          <article class="cx mini rv"><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="48" height="48" loading="lazy" /><h3>Qual é a Bandeira?</h3><p class="f">Quantas bandeiras você conhece?</p><p class="t">Da bandeira para o país, do país para a bandeira, por continente ou até o terceiro erro.</p><a class="priv" href="privacidade/#qual-e-a-bandeira" aria-label="Política de privacidade do Qual é a Bandeira?">Privacidade</a></article>
-          <article class="cx mini rv"><img src="assets/icones/fauna-do-brasil.png" alt="" width="48" height="48" loading="lazy" /><h3>Fauna do Brasil</h3><p class="f">Que animal é este?</p><p class="t">Peça as pistas uma de cada vez: quanto menos você pedir, mais pontos ganha.</p><a class="priv" href="privacidade/#fauna-do-brasil" aria-label="Política de privacidade do Fauna do Brasil">Privacidade</a></article>
+          <article class="cx mini rv"><img src="assets/icones/pega-o-erro.png" alt="" width="48" height="48" loading="lazy" /><h3>Pega o Erro</h3><p class="f">Ache o erro de português.</p><p class="t">Toque na palavra errada de cada frase e veja a regra por trás do erro, com a fonte.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.pegaoerro" aria-label="Baixar o Pega o Erro no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#pega-o-erro" aria-label="Política de privacidade do Pega o Erro">Privacidade</a></div></article>
+          <article class="cx mini rv"><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="48" height="48" loading="lazy" /><h3>Qual é a Bandeira?</h3><p class="f">Quantas bandeiras você conhece?</p><p class="t">Da bandeira para o país, do país para a bandeira, por continente ou até o terceiro erro.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.qualeabandeira" aria-label="Baixar o Qual é a Bandeira? no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#qual-e-a-bandeira" aria-label="Política de privacidade do Qual é a Bandeira?">Privacidade</a></div></article>
+          <article class="cx mini rv"><img src="assets/icones/fauna-do-brasil.png" alt="" width="48" height="48" loading="lazy" /><h3>Fauna do Brasil</h3><p class="f">Que animal é este?</p><p class="t">Peça as pistas uma de cada vez: quanto menos você pedir, mais pontos ganha.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.faunadobrasil" aria-label="Baixar o Fauna do Brasil no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#fauna-do-brasil" aria-label="Política de privacidade do Fauna do Brasil">Privacidade</a></div></article>
           <article class="cx mini rv"><img src="assets/icones/brasil-no-tempo.png" alt="" width="48" height="48" loading="lazy" /><h3>Brasil no Tempo</h3><p class="f">Qual veio primeiro?</p><p class="t">Ponha quatro fatos da história do Brasil em ordem, com a data e a fonte de cada um.</p><a class="priv" href="privacidade/#brasil-no-tempo" aria-label="Política de privacidade do Brasil no Tempo">Privacidade</a></article>
           <article class="cx mini rv"><img src="assets/icones/culinaria-do-brasil.png" alt="" width="48" height="48" loading="lazy" /><h3>Culinária do Brasil</h3><p class="f">De onde é este prato?</p><p class="t">Ligue cada prato à região do Brasil ou ao ingrediente principal, com a frase e a fonte de cada par.</p><a class="priv" href="privacidade/#culinaria-do-brasil" aria-label="Política de privacidade do Culinária do Brasil">Privacidade</a></article>
-          <article class="cx mini rv"><img src="assets/icones/mito-ou-verdade.png" alt="" width="48" height="48" loading="lazy" /><h3>Mito ou Verdade</h3><p class="f">Mito ou verdade?</p><p class="t">Diga e descubra por quê: cada frase de ciência traz a explicação e as fontes. O selo Tenho certeza vale o dobro se você acertar.</p><a class="priv" href="privacidade/#mito-ou-verdade" aria-label="Política de privacidade do Mito ou Verdade">Privacidade</a></article>
-          <article class="cx mini rv"><img src="assets/icones/bola-na-memoria.png" alt="" width="48" height="48" loading="lazy" /><h3>Bola na Memória</h3><p class="f">Onde ficou o par?</p><p class="t">Vire as cartas e ache cada fato do futebol com o seu ano, lugar ou número. Jogo independente, sem ligação oficial.</p><a class="priv" href="privacidade/#bola-na-memoria" aria-label="Política de privacidade do Bola na Memória">Privacidade</a></article>
+          <article class="cx mini rv"><img src="assets/icones/mito-ou-verdade.png" alt="" width="48" height="48" loading="lazy" /><h3>Mito ou Verdade</h3><p class="f">Mito ou verdade?</p><p class="t">Diga e descubra por quê: cada frase de ciência traz a explicação e as fontes. O selo Tenho certeza vale o dobro se você acertar.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.mitoouverdade" aria-label="Baixar o Mito ou Verdade no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#mito-ou-verdade" aria-label="Política de privacidade do Mito ou Verdade">Privacidade</a></div></article>
+          <article class="cx mini rv"><img src="assets/icones/bola-na-memoria.png" alt="" width="48" height="48" loading="lazy" /><h3>Bola na Memória</h3><p class="f">Onde ficou o par?</p><p class="t">Vire as cartas e ache cada fato do futebol com o seu ano, lugar ou número. Jogo independente, sem ligação oficial.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.bolanamemoria" aria-label="Baixar o Bola na Memória no Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Baixar</a><a class="priv" href="privacidade/#bola-na-memoria" aria-label="Política de privacidade do Bola na Memória">Privacidade</a></div></article>
           <div class="cx selo-fim rv"><strong class="num">10 quizzes</strong><span>Em português e sem internet.</span></div>
         </div>
       </div></section>
@@ -364,7 +375,7 @@ footer .marca{color:var(--texto);font-size:.95rem}
         <div class="icones" aria-hidden="true"><img src="assets/icones/brasa-certa.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/medidinha.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/contadia.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/obra-exata.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/quiz-da-palavra.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/rota-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/ja-dizia-a-vo.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/pega-o-erro.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/fauna-do-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/brasil-no-tempo.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/culinaria-do-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/mito-ou-verdade.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/bola-na-memoria.png" alt="" width="64" height="64" loading="lazy" /></div>
         <h2 class="rv" id="t-fim">Pequenos no tamanho.<br />Grandes no dia a dia.</h2>
         <p class="rv">Catorze apps feitos no Brasil, para Android.</p>
-        <div class="acoes rv"><a class="bt" href="mailto:quintalapps@gmail.com">Fale com a gente</a></div>
+        <div class="acoes rv"><a class="bt bt-play" href="https://play.google.com/store/apps/developer?id=Quintal+Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Ver no Google Play</a><a class="lnk" href="mailto:quintalapps@gmail.com">Fale com a gente<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
       </div></section>
     </main>
     <footer><div class="w">

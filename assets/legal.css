@@ -82,6 +82,12 @@ td.pkg{font-size:.8rem}
 .ponte main{margin-inline:auto}
 .ponte h1{font-size:clamp(2rem,1.4rem + 2.6vw,3rem)}
 .ponte main p:last-child a{display:inline-flex;align-items:center;min-height:44px}
+.ponte .topo-app{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.ponte .topo-app img{border-radius:22.5%;flex:none}
+.ponte .topo-app h1{margin:0}
+.ponte .frase-p{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:0 0 8px}
+.ponte .acoes{margin:24px 0}
+.ponte main a.bt{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--tinta);color:var(--bg);font-weight:500;text-decoration:none}
 
 @media(min-width:620px){header nav a{display:inline-flex}}
 @media(min-width:1080px){

@@ -137,16 +137,30 @@ section.bl{padding-top:clamp(96px,12vw,160px)}
 .app .tela img{aspect-ratio:520/600}
 
 /* Quizzes menores */
-.minis{display:grid;gap:16px;margin-top:16px}
-.mini{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:22px 20px 12px}
-.mini img{grid-row:span 4;border-radius:22.5%}
-.mini h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.2}
-.mini .f{font-weight:600;margin-top:2px;line-height:1.3}
-.mini .t{margin-top:8px;font-size:.95rem;font-weight:400}
-.mini .priv{justify-self:start}
-.selo-fim{justify-content:center;align-items:center;text-align:center;background:var(--tinta);color:var(--no-tinta);min-height:180px}
-.selo-fim strong{font-size:2.4rem;font-weight:600;letter-spacing:-.04em;line-height:1}
-.selo-fim span{margin-top:8px;font-weight:500}
+
+/* Quizzes: selo, filtros e blocos compactos */
+.selo-q{display:flex;width:fit-content;max-width:100%;margin-inline:auto;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 12px;background:var(--tinta);color:var(--no-tinta)!important;padding:10px 22px;border-radius:28px;font-weight:500;font-size:1rem!important;text-align:center}
+.selo-q strong{font-size:1.35rem;font-weight:600;letter-spacing:-.03em}
+.filtros{display:none;gap:8px;margin:0 auto 20px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filtros::-webkit-scrollbar{display:none}
+.js .filtros{display:flex}
+.chip{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--card);color:var(--texto);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;box-shadow:inset 0 0 0 1px var(--linha);transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
+.chip .n{opacity:.6;margin-left:4px}
+.chip[aria-pressed=true]{background:var(--tinta);color:var(--no-tinta);box-shadow:none}
+.chip:active{transform:scale(.97)}
+.qzs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qz{display:flex;flex-direction:column;padding:18px 16px 20px;border-radius:24px;background:var(--card);color:var(--texto);text-decoration:none;min-height:176px;transition:opacity .18s ease,transform .22s var(--ease-out),box-shadow .22s ease}
+.qz[hidden]{display:none}
+.qz.sai{opacity:0;transform:scale(.96)}
+.qz img{width:56px;height:56px;border-radius:22.5%}
+.qz h3{font-size:1.05rem;letter-spacing:-.02em;line-height:1.2;margin-top:16px}
+.qz p{font-size:.88rem;color:var(--texto2);font-weight:500;line-height:1.35;margin-top:4px}
+.qz:focus-visible{outline-offset:3px;border-radius:24px}
+@media(hover:hover) and (pointer:fine){.qz:hover{transform:translateY(-3px);box-shadow:var(--sombra)}}
+@media(min-width:620px){.qzs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.filtros{justify-content:center;flex-wrap:wrap;overflow:visible}}
+@media(min-width:1000px){.qzs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.qz,.chip{transition:none}}
+@media(prefers-contrast:more){.qz,.chip{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--texto) 45%,transparent)}.qz p{color:var(--texto)}}
 
 /* Fecho */
 .fecho{text-align:center;padding-bottom:clamp(96px,12vw,160px)}
@@ -161,18 +175,12 @@ footer .marca{color:var(--texto);font-size:.95rem}
 
 @media(max-width:619px){.t2{display:none}}
 @media(min-width:620px){
-  .minis{grid-template-columns:1fr 1fr}
-  .mini{display:flex;flex-direction:column;padding:26px 24px 16px}
-  .mini img{margin-bottom:18px}
-  .mini .priv{margin-top:auto;padding-top:8px}
 }
 @media(min-width:820px){
   .topo nav a{display:inline-flex}
   .bento,.bento.fatos{grid-template-columns:repeat(12,1fr)}
   .grande{grid-column:span 6;grid-row:span 2}
   .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
-  .minis{grid-template-columns:repeat(4,1fr)}
-  .minis .selo-fim{grid-column:span 3}
   .app.larga{flex-direction:row;gap:28px;padding:40px 0 0 40px}
   .app.larga .app-texto{flex:1;min-width:0;padding-bottom:36px;margin-bottom:0}
   .app.larga .tela{align-self:flex-end;width:min(250px,42%);margin:0 40px 0 0}
@@ -204,7 +212,6 @@ footer .marca{color:var(--texto);font-size:.95rem}
   .anima .rv:not(.rv-on){opacity:0;transform:translateY(var(--rv-y,28px))}
   .anima h2.rv:not(.rv-on){--rv-y:20px;filter:blur(6px)}
   .anima p.rv:not(.rv-on),.anima .acoes.rv:not(.rv-on){--rv-y:12px}
-  .anima .mini.rv:not(.rv-on){--rv-y:18px}
 
   /* O traço dos ícones dos fatos se desenha quando o bloco pousa. */
   .anima .fato .ic>*{stroke-dasharray:1;stroke-dashoffset:1}
@@ -260,8 +267,6 @@ footer .marca{color:var(--texto);font-size:.95rem}
 /* Links da loja: texto com seta, no estilo dos links da página */
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:14px}
 .links .priv{margin-top:0;padding-top:0}
-.mini .links{margin-top:10px}
-@media(min-width:620px){.mini .links{margin-top:auto;padding-top:10px}}
 .loja{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:.95rem;font-weight:600;text-decoration:none}
 .loja::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:8px;transition:transform .16s var(--ease-out)}
 .loja:active{opacity:.7}
@@ -339,46 +344,31 @@ footer .marca{color:var(--texto);font-size:.95rem}
       </div></section>
 
       <section class="bl" id="quizzes" aria-labelledby="t-quiz"><div class="w">
-        <div class="cab"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="rv" id="t-quiz">Rodadas curtas e uma boa história para contar.</h2><p class="rv">Ajudas opcionais e uma explicação, com a fonte, em cada resposta.</p></div>
-        <div class="bento">
-          <article class="cx tinta app s4 rv" style="--c:#3a6ea5">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/quiz-da-palavra.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Quiz da Palavra</h3><p>Quiz</p></div></div>
-              <p class="frase">Quanto você sabe da Palavra?</p><p class="t">Por testamento, por livro ou por personagem, com a referência em cada resposta.</p>
-              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.quizdapalavra" aria-label="Disponível no Google Play: Quiz da Palavra">Disponível no Google Play</a><a class="priv" href="privacidade/#quiz-da-palavra" aria-label="Política de privacidade do Quiz da Palavra">Privacidade</a></div></div>
-            <div class="tela"><img src="assets/telas/palavra.webp" alt="Resposta certa no Quiz da Palavra, com a referência bíblica" width="520" height="1156" loading="lazy" decoding="async" /></div>
-          </article>
-          <article class="cx tinta app s4 rv" style="--c:#2e7d4f">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/rota-brasil.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Rota Brasil</h3><p>Quiz</p></div></div>
-              <p class="frase">Quanto você conhece do Brasil?</p><p class="t">Estados, capitais, rios, biomas e regiões, com a fonte de cada resposta.</p>
-              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.rotabrasil" aria-label="Disponível no Google Play: Rota Brasil">Disponível no Google Play</a><a class="priv" href="privacidade/#rota-brasil" aria-label="Política de privacidade do Rota Brasil">Privacidade</a></div></div>
-            <div class="tela"><img src="assets/telas/rota.webp" alt="Resposta certa no Rota Brasil: a capital do Paraná é Curitiba" width="520" height="1156" loading="lazy" decoding="async" /></div>
-          </article>
-          <article class="cx tinta app s4 rv" style="--c:#a0547a">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/ja-dizia-a-vo.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Já Dizia a Vó</h3><p>Quiz</p></div></div>
-              <p class="frase">Você sabe o final?</p><p class="t">Complete o ditado, descubra o sentido e conheça a história por trás dele.</p>
-              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo" aria-label="Disponível no Google Play: Já Dizia a Vó">Disponível no Google Play</a><a class="priv" href="privacidade/#ja-dizia-a-vo" aria-label="Política de privacidade do Já Dizia a Vó">Privacidade</a></div></div>
-            <div class="tela"><img src="assets/telas/vo.webp" alt="Ditado completado no Já Dizia a Vó, com curiosidade e fonte" width="520" height="1156" loading="lazy" decoding="async" /></div>
-          </article>
-        </div>
-        <div class="minis">
-          <article class="cx mini rv" style="--c:#c2185b"><img src="assets/icones/pega-o-erro.png" alt="" width="48" height="48" loading="lazy" /><h3>Pega o Erro</h3><p class="f">Ache o erro de português.</p><p class="t">Toque na palavra errada de cada frase e veja a regra por trás do erro, com a fonte.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.pegaoerro" aria-label="Disponível no Google Play: Pega o Erro">Disponível no Google Play</a><a class="priv" href="privacidade/#pega-o-erro" aria-label="Política de privacidade do Pega o Erro">Privacidade</a></div></article>
-          <article class="cx mini rv" style="--c:#1b7a8c"><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="48" height="48" loading="lazy" /><h3>Qual é a Bandeira?</h3><p class="f">Quantas bandeiras você conhece?</p><p class="t">Da bandeira para o país, do país para a bandeira, por continente ou até o terceiro erro.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.qualeabandeira" aria-label="Disponível no Google Play: Qual é a Bandeira?">Disponível no Google Play</a><a class="priv" href="privacidade/#qual-e-a-bandeira" aria-label="Política de privacidade do Qual é a Bandeira?">Privacidade</a></div></article>
-          <article class="cx mini rv" style="--c:#5d8a2a"><img src="assets/icones/fauna-do-brasil.png" alt="" width="48" height="48" loading="lazy" /><h3>Fauna do Brasil</h3><p class="f">Que animal é este?</p><p class="t">Peça as pistas uma de cada vez: quanto menos você pedir, mais pontos ganha.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.faunadobrasil" aria-label="Disponível no Google Play: Fauna do Brasil">Disponível no Google Play</a><a class="priv" href="privacidade/#fauna-do-brasil" aria-label="Política de privacidade do Fauna do Brasil">Privacidade</a></div></article>
-          <article class="cx mini rv"><img src="assets/icones/brasil-no-tempo.png" alt="" width="48" height="48" loading="lazy" /><h3>Brasil no Tempo</h3><p class="f">Qual veio primeiro?</p><p class="t">Ponha quatro fatos da história do Brasil em ordem, com a data e a fonte de cada um.</p><a class="priv" href="privacidade/#brasil-no-tempo" aria-label="Política de privacidade do Brasil no Tempo">Privacidade</a></article>
-          <article class="cx mini rv"><img src="assets/icones/culinaria-do-brasil.png" alt="" width="48" height="48" loading="lazy" /><h3>Culinária do Brasil</h3><p class="f">De onde é este prato?</p><p class="t">Ligue cada prato à região do Brasil ou ao ingrediente principal, com a frase e a fonte de cada par.</p><a class="priv" href="privacidade/#culinaria-do-brasil" aria-label="Política de privacidade do Culinária do Brasil">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#6a3fb0"><img src="assets/icones/mito-ou-verdade.png" alt="" width="48" height="48" loading="lazy" /><h3>Mito ou Verdade</h3><p class="f">Mito ou verdade?</p><p class="t">Diga e descubra por quê: cada frase de ciência traz a explicação e as fontes. O selo Tenho certeza vale o dobro se você acertar.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.mitoouverdade" aria-label="Disponível no Google Play: Mito ou Verdade">Disponível no Google Play</a><a class="priv" href="privacidade/#mito-ou-verdade" aria-label="Política de privacidade do Mito ou Verdade">Privacidade</a></div></article>
-          <article class="cx mini rv" style="--c:#2e7d32"><img src="assets/icones/bola-na-memoria.png" alt="" width="48" height="48" loading="lazy" /><h3>Bola na Memória</h3><p class="f">Onde ficou o par?</p><p class="t">Vire as cartas e ache cada fato do futebol com o seu ano, lugar ou número. Jogo independente, sem ligação oficial.</p><div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.bolanamemoria" aria-label="Disponível no Google Play: Bola na Memória">Disponível no Google Play</a><a class="priv" href="privacidade/#bola-na-memoria" aria-label="Política de privacidade do Bola na Memória">Privacidade</a></div></article>
-          <article class="cx mini rv" style="--c:#8A6500"><img src="assets/icones/simulado-cnh.png" alt="" width="48" height="48" loading="lazy" /><h3>Simulado CNH</h3><p class="f">30 questões em 60 minutos.</p><p class="t">Simulado da prova teórica da CNH, com a fonte na lei em cada resposta. App independente, sem ligação com órgãos de trânsito.</p><a class="priv" href="privacidade/#simulado-cnh" aria-label="Política de privacidade: Simulado CNH">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#1F7A72"><img src="assets/icones/esta-na-biblia.png" alt="" width="48" height="48" loading="lazy" /><h3>Está na Bíblia?</h3><p class="f">Está na Bíblia ou não?</p><p class="t">Deslize a frase e veja a referência de cada resposta. App independente, sem ligação com igrejas ou editoras.</p><a class="priv" href="privacidade/#esta-na-biblia" aria-label="Política de privacidade: Está na Bíblia?">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#B34A26"><img src="assets/icones/quem-e-biblia.png" alt="" width="48" height="48" loading="lazy" /><h3>Quem é?</h3><p class="f">Quem está falando?</p><p class="t">Leia as pistas, digite o nome e descubra o personagem da Bíblia. App independente, sem ligação com igrejas ou editoras.</p><a class="priv" href="privacidade/#quem-e-biblia" aria-label="Política de privacidade: Quem é?">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#C62F46"><img src="assets/icones/placas-de-transito.png" alt="" width="48" height="48" loading="lazy" /><h3>Placas de Trânsito</h3><p class="f">Quantas placas você reconhece?</p><p class="t">Uma rodada de 60 segundos, treino sem tempo e por grupo, com desenhos próprios. App independente, sem ligação com órgãos de trânsito.</p><a class="priv" href="privacidade/#placas-de-transito" aria-label="Política de privacidade: Placas de Trânsito">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#535EE0"><img src="assets/icones/tabela-periodica.png" alt="" width="48" height="48" loading="lazy" /><h3>Tabela Periódica</h3><p class="f">Onde fica este elemento?</p><p class="t">Leia a pergunta e toque no elemento certo da tabela. São 118 para explorar, com a fonte de cada pergunta.</p><a class="priv" href="privacidade/#tabela-periodica" aria-label="Política de privacidade: Tabela Periódica">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#1B7A50"><img src="assets/icones/ingles-palavras.png" alt="" width="48" height="48" loading="lazy" /><h3>Inglês: Palavras</h3><p class="f">Monte a palavra em inglês.</p><p class="t">Veja a palavra em português e monte em inglês com as letras embaralhadas. Sem áudio de pronúncia.</p><a class="priv" href="privacidade/#ingles-palavras" aria-label="Política de privacidade: Inglês: Palavras">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#1B6FB5"><img src="assets/icones/capitais-do-mundo.png" alt="" width="48" height="48" loading="lazy" /><h3>Capitais do Mundo</h3><p class="f">Qual é o país desta capital?</p><p class="t">Leia a capital e toque no país certo no mapa, ou faça o caminho contrário. Seis regiões do mundo.</p><a class="priv" href="privacidade/#capitais-do-mundo" aria-label="Política de privacidade: Capitais do Mundo">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#B84A00"><img src="assets/icones/folclore-do-brasil.png" alt="" width="48" height="48" loading="lazy" /><h3>Folclore do Brasil</h3><p class="f">Cada coisa no seu grupo.</p><p class="t">Separe lendas, festas, danças e comidas do Brasil nos grupos certos, com a fonte de cada item.</p><a class="priv" href="privacidade/#folclore-do-brasil" aria-label="Política de privacidade: Folclore do Brasil">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#8A6400"><img src="assets/icones/constituicao-quiz.png" alt="" width="48" height="48" loading="lazy" /><h3>Constituição</h3><p class="f">Complete o artigo.</p><p class="t">Complete a lacuna nos artigos da Constituição e veja o trecho completo. Este app não é do governo e não tem ligação com órgãos públicos.</p><a class="priv" href="privacidade/#constituicao-quiz" aria-label="Política de privacidade: Constituição">Privacidade</a></article>
-          <article class="cx mini rv" style="--c:#C2384F"><img src="assets/icones/corpo-humano.png" alt="" width="48" height="48" loading="lazy" /><h3>Corpo Humano</h3><p class="f">Toque na parte certa.</p><p class="t">Órgãos, ossos e músculos numa ilustração: toque na parte certa do corpo e descubra o nome.</p><a class="priv" href="privacidade/#corpo-humano" aria-label="Política de privacidade: Corpo Humano">Privacidade</a></article>
-          <div class="cx selo-fim rv"><strong class="num">20 quizzes</strong><span>Em português e sem internet.</span></div>
+        <div class="cab"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="rv" id="t-quiz">Rodadas curtas e uma boa história para contar.</h2><p class="rv">Ajudas opcionais e uma explicação, com a fonte, em cada resposta.</p>
+          <p class="selo-q rv"><strong class="num">20 quizzes</strong><span>Em português e sem internet.</span></p></div>
+        <div class="filtros rv" role="group" aria-label="Filtrar quizzes por assunto"><button type="button" class="chip" data-f="todos" aria-pressed="true">Todos <span class="n num">20</span></button><button type="button" class="chip" data-f="palavras" aria-pressed="false">Palavras <span class="n num">4</span></button><button type="button" class="chip" data-f="brasil" aria-pressed="false">Brasil <span class="n num">7</span></button><button type="button" class="chip" data-f="mundo" aria-pressed="false">Mundo e ciência <span class="n num">5</span></button><button type="button" class="chip" data-f="biblia" aria-pressed="false">Bíblia <span class="n num">2</span></button><button type="button" class="chip" data-f="transito" aria-pressed="false">Trânsito <span class="n num">2</span></button></div>
+        <p class="sr" id="qz-estado" role="status" aria-live="polite"></p>
+        <div class="qzs rv" id="qzs">
+          <a class="qz" href="quiz-da-palavra/" data-g="palavras"><img src="assets/icones/quiz-da-palavra.png" alt="" width="56" height="56" loading="lazy" /><h3>Quiz da Palavra</h3><p>Quanto você sabe da Palavra?</p></a>
+          <a class="qz" href="rota-brasil/" data-g="brasil"><img src="assets/icones/rota-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Rota Brasil</h3><p>Quanto você conhece do Brasil?</p></a>
+          <a class="qz" href="ja-dizia-a-vo/" data-g="palavras"><img src="assets/icones/ja-dizia-a-vo.png" alt="" width="56" height="56" loading="lazy" /><h3>Já Dizia a Vó</h3><p>Você sabe o final?</p></a>
+          <a class="qz" href="pega-o-erro/" data-g="palavras"><img src="assets/icones/pega-o-erro.png" alt="" width="56" height="56" loading="lazy" /><h3>Pega o Erro</h3><p>Ache o erro de português.</p></a>
+          <a class="qz" href="qual-e-a-bandeira/" data-g="mundo"><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="56" height="56" loading="lazy" /><h3>Qual é a Bandeira?</h3><p>Quantas bandeiras você conhece?</p></a>
+          <a class="qz" href="fauna-do-brasil/" data-g="brasil"><img src="assets/icones/fauna-do-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Fauna do Brasil</h3><p>Que animal é este?</p></a>
+          <a class="qz" href="brasil-no-tempo/" data-g="brasil"><img src="assets/icones/brasil-no-tempo.png" alt="" width="56" height="56" loading="lazy" /><h3>Brasil no Tempo</h3><p>Qual veio primeiro?</p></a>
+          <a class="qz" href="culinaria-do-brasil/" data-g="brasil"><img src="assets/icones/culinaria-do-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Culinária do Brasil</h3><p>De onde é este prato?</p></a>
+          <a class="qz" href="mito-ou-verdade/" data-g="mundo"><img src="assets/icones/mito-ou-verdade.png" alt="" width="56" height="56" loading="lazy" /><h3>Mito ou Verdade</h3><p>Mito ou verdade?</p></a>
+          <a class="qz" href="bola-na-memoria/" data-g="brasil"><img src="assets/icones/bola-na-memoria.png" alt="" width="56" height="56" loading="lazy" /><h3>Bola na Memória</h3><p>Onde ficou o par?</p></a>
+          <a class="qz" href="simulado-cnh/" data-g="transito"><img src="assets/icones/simulado-cnh.png" alt="" width="56" height="56" loading="lazy" /><h3>Simulado CNH</h3><p>30 questões em 60 minutos.</p></a>
+          <a class="qz" href="esta-na-biblia/" data-g="biblia"><img src="assets/icones/esta-na-biblia.png" alt="" width="56" height="56" loading="lazy" /><h3>Está na Bíblia?</h3><p>Está na Bíblia ou não?</p></a>
+          <a class="qz" href="quem-e-biblia/" data-g="biblia"><img src="assets/icones/quem-e-biblia.png" alt="" width="56" height="56" loading="lazy" /><h3>Quem é?</h3><p>Quem está falando?</p></a>
+          <a class="qz" href="placas-de-transito/" data-g="transito"><img src="assets/icones/placas-de-transito.png" alt="" width="56" height="56" loading="lazy" /><h3>Placas de Trânsito</h3><p>Quantas placas você reconhece?</p></a>
+          <a class="qz" href="tabela-periodica/" data-g="mundo"><img src="assets/icones/tabela-periodica.png" alt="" width="56" height="56" loading="lazy" /><h3>Tabela Periódica</h3><p>Onde fica este elemento?</p></a>
+          <a class="qz" href="ingles-palavras/" data-g="palavras"><img src="assets/icones/ingles-palavras.png" alt="" width="56" height="56" loading="lazy" /><h3>Inglês: Palavras</h3><p>Monte a palavra em inglês.</p></a>
+          <a class="qz" href="capitais-do-mundo/" data-g="mundo"><img src="assets/icones/capitais-do-mundo.png" alt="" width="56" height="56" loading="lazy" /><h3>Capitais do Mundo</h3><p>Qual é o país desta capital?</p></a>
+          <a class="qz" href="folclore-do-brasil/" data-g="brasil"><img src="assets/icones/folclore-do-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Folclore do Brasil</h3><p>Cada coisa no seu grupo.</p></a>
+          <a class="qz" href="constituicao-quiz/" data-g="brasil"><img src="assets/icones/constituicao-quiz.png" alt="" width="56" height="56" loading="lazy" /><h3>Constituição</h3><p>Complete o artigo.</p></a>
+          <a class="qz" href="corpo-humano/" data-g="mundo"><img src="assets/icones/corpo-humano.png" alt="" width="56" height="56" loading="lazy" /><h3>Corpo Humano</h3><p>Toque na parte certa.</p></a>
         </div>
       </div></section>
 
@@ -409,6 +399,32 @@ footer .marca{color:var(--texto);font-size:.95rem}
           }
           if (document.startViewTransition) document.startViewTransition(troca); else troca();
         });
+
+        // Filtro dos quizzes: sem biblioteca. Sem JS tudo aparece (Todos).
+        (function () {
+          var blocos = [].slice.call(document.querySelectorAll('.qz'));
+          var chips = [].slice.call(document.querySelectorAll('.chip'));
+          var estado = document.getElementById('qz-estado');
+          var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          chips.forEach(function (c) {
+            c.addEventListener('click', function () {
+              var f = c.dataset.f, n = 0;
+              chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+              blocos.forEach(function (b) {
+                var ok = f === 'todos' || b.dataset.g === f;
+                if (ok) n++;
+                if (ok && b.hidden) {
+                  b.classList.add('sai'); b.hidden = false;
+                  requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.remove('sai'); }); });
+                } else if (!ok && !b.hidden) {
+                  b.classList.add('sai');
+                  setTimeout(function () { if (b.classList.contains('sai')) b.hidden = true; }, calmo ? 0 : 180);
+                } else if (ok) { b.classList.remove('sai'); }
+              });
+              estado.textContent = n + (n === 1 ? ' quiz' : ' quizzes') + ' em ' + c.firstChild.textContent.trim();
+            });
+          });
+        })();
 
         if (!('IntersectionObserver' in window)) return;
 

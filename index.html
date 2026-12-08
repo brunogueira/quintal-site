@@ -639,6 +639,44 @@ dialog.pasta[open] { display: grid; place-items: center; }
   *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; transition-duration: .001s !important; transition-delay: 0s !important; }
   .js .onda-pronta .ic { opacity: 1; transform: none; }
 }
+
+/* ---------- Barra fixa: aparece ao rolar para cima, some ao descer ---------- */
+.barra-fixa {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 var(--margem);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+  border-bottom: 1px solid var(--linha);
+  transform: translateY(-100%); visibility: hidden;
+  transition: transform .35s var(--ease), visibility 0s linear .35s;
+}
+.barra-fixa.mostra { transform: none; visibility: visible; transition: transform .35s var(--ease), visibility 0s; }
+html.qm-aberto .barra-fixa { transform: translateY(-100%); visibility: hidden; }
+.barra-fixa .marca img { height: 17px; width: auto; }
+.barra-fixa nav { display: flex; gap: 2px; margin-left: auto; }
+.barra-fixa nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 999px; transition: background .2s;
+}
+.barra-fixa nav a:hover { background: var(--sup2); }
+.barra-fixa nav a[aria-current="true"] { background: var(--sup2); }
+.barra-fixa .tema { width: 40px; height: 40px; font-size: 18px; }
+.barra-fixa .bf-indice { display: none; }
+@media (max-width: 700px) {
+  .barra-fixa nav { display: none; }
+  .barra-fixa .tema { margin-left: 4px; }
+  .barra-fixa .bf-indice {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-left: auto;
+    border-radius: 999px; background: var(--tinta); color: var(--tinta-txt);
+    font-size: 14px; font-weight: 700; text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .barra-fixa, .barra-fixa.mostra { transition: none; }
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .barra-fixa { background: var(--bg); }
+}
 </style>
 </head>
 <body>
@@ -657,6 +695,20 @@ dialog.pasta[open] { display: grid; place-items: center; }
   </nav>
   <button class="tema" type="button" aria-label="Trocar tema claro ou escuro">◐</button>
 </header>
+
+<div class="barra-fixa" id="barra-fixa" aria-hidden="true">
+  <a class="marca" href="#" tabindex="-1" aria-label="Voltar ao topo">
+    <img class="logo-claro" src="assets/logo-horizontal.svg" alt="" width="163" height="20">
+    <img class="logo-escuro" src="assets/logo-horizontal-negativo.svg" alt="" width="163" height="20">
+  </a>
+  <nav aria-label="Atalhos">
+    <a href="#jogue" tabindex="-1">Jogue</a>
+    <a href="#calculadoras" tabindex="-1">Calculadoras</a>
+    <a href="#indice" tabindex="-1">Índice</a>
+  </nav>
+  <a class="bf-indice" href="#indice" tabindex="-1">Índice</a>
+  <button class="tema" type="button" tabindex="-1" aria-label="Trocar tema claro ou escuro">◐</button>
+</div>
 
 <main>
   <section class="abre" aria-labelledby="titulo">
@@ -1323,6 +1375,45 @@ dialog.pasta[open] { display: grid; place-items: center; }
 })();
 </script>
 <!-- Cloudflare Web Analytics: conta visitas sem cookies e sem identificar quem visita -->
+<script>
+/* Barra fixa: some ao descer, volta ao subir (depois de passar do topo grande). */
+(function () {
+  var barra = document.getElementById('barra-fixa');
+  var topo = document.querySelector('.barra');
+  if (!barra || !topo) return;
+  var focaveis = barra.querySelectorAll('a, button');
+  var ultimo = window.scrollY, visivel = false, agendado = false, calada = 0;
+  function mostra(sim) {
+    if (sim === visivel) return;
+    visivel = sim;
+    barra.classList.toggle('mostra', sim);
+    barra.setAttribute('aria-hidden', sim ? 'false' : 'true');
+    for (var i = 0; i < focaveis.length; i++) focaveis[i].tabIndex = sim ? 0 : -1;
+  }
+  function confere() {
+    agendado = false;
+    if (document.documentElement.classList.contains('qm-aberto') || Date.now() < calada) { ultimo = window.scrollY; return; }
+    var y = window.scrollY, dy = y - ultimo;
+    if (y < topo.offsetHeight + 40) mostra(false);
+    else if (dy < -6) mostra(true);
+    else if (dy > 6) mostra(false);
+    if (Math.abs(dy) > 6 || y < topo.offsetHeight + 40) ultimo = y;
+  }
+  window.addEventListener('scroll', function () {
+    if (!agendado) { agendado = true; requestAnimationFrame(confere); }
+  }, { passive: true });
+  // Ir para uma seção pela barra: esconde para não cobrir o título.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-app')) return;
+    mostra(false); calada = Date.now() + 1200;
+    if (a.getAttribute('href') === '#') { e.preventDefault(); window.scrollTo({ top: 0 }); }
+  });
+  var tema = barra.querySelector('.tema');
+  var temaTopo = topo.querySelector('.tema');
+  if (tema && temaTopo) tema.addEventListener('click', function () { temaTopo.click(); });
+})();
+</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "265825ff74244649847b16c26c638b3e"}'></script>
 </body>
 </html>

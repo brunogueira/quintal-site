@@ -74,7 +74,7 @@
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--bg); }
 body {
   margin: 0;
   background: var(--bg);
@@ -640,7 +640,7 @@ dialog.pasta[open] { display: grid; place-items: center; }
   .js .onda-pronta .ic { opacity: 1; transform: none; }
 }
 
-/* ---------- Barra fixa: aparece ao rolar para cima, some ao descer ---------- */
+/* ---------- Barra fixa: visível depois que o topo grande sai da tela ---------- */
 .barra-fixa {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
   display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 var(--margem);
@@ -1376,13 +1376,13 @@ html.qm-aberto .barra-fixa { transform: translateY(-100%); visibility: hidden; }
 </script>
 <!-- Cloudflare Web Analytics: conta visitas sem cookies e sem identificar quem visita -->
 <script>
-/* Barra fixa: some ao descer, volta ao subir (depois de passar do topo grande). */
+/* Barra fixa: aparece assim que o topo grande sai da tela e fica até voltar ao início. */
 (function () {
   var barra = document.getElementById('barra-fixa');
   var topo = document.querySelector('.barra');
   if (!barra || !topo) return;
   var focaveis = barra.querySelectorAll('a, button');
-  var ultimo = window.scrollY, visivel = false, agendado = false, calada = 0;
+  var visivel = false, agendado = false;
   function mostra(sim) {
     if (sim === visivel) return;
     visivel = sim;
@@ -1392,21 +1392,19 @@ html.qm-aberto .barra-fixa { transform: translateY(-100%); visibility: hidden; }
   }
   function confere() {
     agendado = false;
-    if (document.documentElement.classList.contains('qm-aberto') || Date.now() < calada) { ultimo = window.scrollY; return; }
-    var y = window.scrollY, dy = y - ultimo;
-    if (y < topo.offsetHeight + 40) mostra(false);
-    else if (dy < -6) mostra(true);
-    else if (dy > 6) mostra(false);
-    if (Math.abs(dy) > 6 || y < topo.offsetHeight + 40) ultimo = y;
+    if (document.documentElement.classList.contains('qm-aberto')) return;
+    mostra(window.scrollY > topo.offsetHeight);
   }
   window.addEventListener('scroll', function () {
     if (!agendado) { agendado = true; requestAnimationFrame(confere); }
   }, { passive: true });
-  // Ir para uma seção pela barra: esconde para não cobrir o título.
+  confere();
+  // Ao fechar a janela de um app, a barra volta se a página não estiver no topo.
+  new MutationObserver(confere).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  // Logo da barra fixa volta ao início.
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a || a.hasAttribute('data-app')) return;
-    mostra(false); calada = Date.now() + 1200;
     if (a.getAttribute('href') === '#') { e.preventDefault(); window.scrollTo({ top: 0 }); }
   });
   var tema = barra.querySelector('.tema');

@@ -861,7 +861,7 @@ window.QUINTAL = {
       "tipo": "quiz",
       "categoria": "Mundo e ciência",
       "cor": "#C2384F",
-      "icone": "assets/icones/corpo-humano.png",
+      "icone": "assets/icones/corpo-humano.png?v=2",
       "frase": "Toque na parte certa.",
       "resumo": "Toque na parte certa do corpo: órgãos, ossos e músculos numa ilustração.",
       "descricao": [

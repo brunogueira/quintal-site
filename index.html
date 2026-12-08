@@ -1,500 +1,1328 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quintal Apps: apps pequenos para o dia a dia</title>
-    <meta name="description" content="Quintal Apps é um estúdio brasileiro de apps para Android: calculadoras e quizzes em português que funcionam sem internet, sem cadastro e gratuitos." />
-    <link rel="canonical" href="https://quintalapps.com.br/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Quintal Apps" />
-    <meta property="og:url" content="https://quintalapps.com.br/" />
-    <meta property="og:title" content="Quintal Apps: abriu, resolveu." />
-    <meta property="og:description" content="Calculadoras e quizzes em português para Android, sem internet, sem cadastro e gratuitos." />
-    <meta property="og:image" content="https://quintalapps.com.br/assets/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Quintal Apps" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <script>
-      (function () {
-        var r = document.documentElement;
-        r.classList.add('js');
-        try {
-          var t = localStorage.getItem('tema');
-          if (t === 'light' || t === 'dark') {
-            r.dataset.theme = t;
-            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === 'dark' ? '#000000' : '#f5f5f7'; });
-          }
-        } catch (e) {}
-        // As revelações na rolagem só existem com IntersectionObserver e sem pedido de menos movimento.
-        if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) r.classList.add('anima');
-      })();
-    </script>
-    <style>
-:root{color-scheme:light;--bg:#f5f5f7;--card:#fff;--texto:#1d1d1f;--texto2:#66666b;--linha:rgba(0,0,0,.08);--tinta:#15161A;--no-tinta:#fff;--link:#15161A;--laranja:#E8590C;--tint:9%;--vidro:rgba(245,245,247,.78);
-  --sombra:0 30px 60px -28px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);--vitrine-fundo:#f4f4f6;--peca:#e9e9ee;--peca-brilho:#f8d8c3;--n14:linear-gradient(135deg,#15161A 35%,#FF6A1F);
-  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--larg:min(1120px,100% - 32px);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--card:#161617;--texto:#f5f5f7;--texto2:#a1a1a6;--linha:rgba(255,255,255,.1);--tinta:#f5f5f7;--no-tinta:#15161A;--link:#f5f5f7;--laranja:#FF6A1F;--tint:16%;--vidro:rgba(0,0,0,.72);
-  --sombra:0 30px 60px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);--vitrine-fundo:#0b0b0c;--peca:#151517;--peca-brilho:#3a1b0b;--n14:linear-gradient(135deg,#f5f5f7 35%,#FF6A1F)}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#000;--card:#161617;--texto:#f5f5f7;--texto2:#a1a1a6;--linha:rgba(255,255,255,.1);--tinta:#f5f5f7;--no-tinta:#15161A;--link:#f5f5f7;--laranja:#FF6A1F;--tint:16%;--vidro:rgba(0,0,0,.72);
-  --sombra:0 30px 60px -28px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1);--vitrine-fundo:#0b0b0c;--peca:#151517;--peca-brilho:#3a1b0b;--n14:linear-gradient(135deg,#f5f5f7 35%,#FF6A1F)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--texto);font-size:1.0625rem;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-h1,h2,h3{font-weight:600;text-wrap:balance}p{text-wrap:pretty}
-a{color:inherit;text-underline-offset:3px}
-a,button{touch-action:manipulation}button{-webkit-user-select:none;user-select:none}
-::selection{background:color-mix(in srgb,var(--laranja) 26%,transparent)}
-:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:8px}
-.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.pular{position:absolute;left:16px;top:-80px;background:var(--texto);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50}.pular:focus{top:12px}
-.w{width:var(--larg);margin-inline:auto}
-svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.num{font-variant-numeric:tabular-nums}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quintal Apps: apps pequenos para o dia a dia</title>
+<meta name="description" content="Quintal Apps é um estúdio brasileiro de apps para Android: calculadoras e quizzes em português que funcionam sem internet, sem cadastro e gratuitos.">
+<link rel="canonical" href="https://quintalapps.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Quintal Apps">
+<meta property="og:url" content="https://quintalapps.com.br/">
+<meta property="og:title" content="Quintal Apps: abriu, resolveu.">
+<meta property="og:description" content="Calculadoras e quizzes em português para Android, sem internet, sem cadastro e gratuitos.">
+<meta property="og:image" content="https://quintalapps.com.br/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quintal Apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="assets/tema.js"></script>
+<link rel="stylesheet" href="assets/modal.css">
+<style>
+/* Mistura B: base P5 · Índice, com o baralho da P4 e as pastas da P2 no celular. */
+:root {
+  --bg: #FFFFFF;
+  --sup: #FFFFFF;
+  --sup2: #F3F3F5;
+  --texto: #15161A;
+  --texto2: #6B6C72;
+  --linha: rgba(21, 22, 26, .12);
+  --tinta: #15161A;
+  --tinta-txt: #FFFFFF;
+  --laranja: #E8590C;
+  --vidro: rgba(255, 255, 255, .72);
+  --vidro-forte: rgba(255, 255, 255, .9);
+  --borda-vidro: rgba(21, 22, 26, .08);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --mola: cubic-bezier(.34, 1.4, .5, 1);
+  --largura: 1120px;
+  --margem: max(28px, calc((100vw - var(--largura)) / 2));
+  --raio-ic: 22.5%;
 
-/* Cabeçalho: vidro e linha só depois que a página sai do topo (sem JS, sempre com vidro) */
-.sentinela{position:absolute;top:0;left:0;width:1px;height:16px;pointer-events:none}
-.topo{position:sticky;top:0;z-index:20;background:var(--vidro);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--linha);transition:background-color .2s ease,border-color .2s ease}
-.js .topo:not(.rolou){background-color:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-.topo .w{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:12px}
-.marca{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:1rem;text-decoration:none;min-height:44px}
-.marca svg{width:26px;height:26px;stroke:none;flex:none}
-.topo nav{display:flex;align-items:center;gap:2px}
-.topo nav a{display:none;align-items:center;min-height:44px;padding:0 12px;font-size:.875rem;color:var(--texto2);text-decoration:none;transition:color .15s ease}
-.tema{width:44px;height:44px;border:0;background:none;color:var(--texto2);cursor:pointer;display:none;place-items:center;border-radius:50%;transition:transform .16s var(--ease-out),color .15s ease}
-.tema svg{width:19px;height:19px}.js .tema{display:grid}
-
-/* Botões */
-.bt{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--tinta);color:var(--no-tinta);font-weight:500;text-decoration:none;transition:transform .16s var(--ease-out),background-color .15s ease}
-.bt:active,.tema:active{transform:scale(.97)}
-.lnk{display:inline-flex;align-items:center;gap:4px;min-height:48px;color:var(--link);font-weight:500;text-decoration:none}
-.lnk svg{width:14px;height:14px;stroke-width:2.2;transition:transform .16s var(--ease-out)}
-.lnk:active{opacity:.7}
-
-/* Hero */
-.hero{text-align:center;padding:clamp(56px,9vw,112px) 0 0}
-.eyebrow{display:flex;justify-content:center;color:var(--texto)}
-.eyebrow svg{display:block;height:clamp(15px,.75rem + .45vw,21px);width:auto;stroke:none}
-h1{font-size:clamp(3.2rem,1.2rem + 8vw,7.2rem);line-height:1;letter-spacing:-.045em;margin-top:10px}
-.lead{font-size:clamp(1.15rem,1rem + .6vw,1.5rem);line-height:1.35;color:var(--texto2);max-width:30ch;margin:22px auto 0;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
-.acoes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 28px;margin-top:32px}
-.vitrine{--r:clamp(24px,3vw,36px);position:relative;isolation:isolate;margin-top:clamp(48px,7vw,80px);border-radius:var(--r);overflow:hidden;overflow:clip;clip-path:inset(0 round var(--r));background:var(--vitrine-fundo);height:clamp(340px,40vw,500px)}
-/* Grade com as peças do Q (13 unidades: peça 11, vão 2, canto 2,4), mais quente atrás da tela central */
-.grade{--passo:clamp(18px,2vw,26px);position:absolute;inset:0 0 -60px;z-index:-1;background:radial-gradient(46% 60% at 50% 92%,var(--peca-brilho),transparent 72%),linear-gradient(var(--vitrine-fundo) 6%,var(--peca) 72%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='1' y='1' width='11' height='11' rx='2.4'/%3E%3C/svg%3E") 50% 0/var(--passo) var(--passo);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='1' y='1' width='11' height='11' rx='2.4'/%3E%3C/svg%3E") 50% 0/var(--passo) var(--passo)}
-/* Cinco telas em arco: a central maior e na frente. Todas passam da borda de baixo (o painel recorta) e somem num degradê, então nenhuma base aparece, nem quando o arco abre na rolagem. */
-.palco{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 80px),transparent);mask-image:linear-gradient(#000 calc(100% - 80px),transparent)}
-.palco .tela{position:absolute;left:50%;top:var(--topo);width:var(--w);margin-left:calc(var(--w) / -2 + var(--x));z-index:var(--z);min-height:calc(100% - var(--topo) + 64px);background:var(--tela-fundo,#fbf8f2)}
-.palco .tela img{aspect-ratio:auto;height:auto}
-.t0{--w:clamp(184px,20.5vw,256px);--x:0px;--topo:clamp(30px,4.2vw,52px);--z:3}
-.t1{--w:clamp(158px,18vw,228px);--topo:clamp(56px,8vw,104px);--z:2}
-.t2{--w:clamp(140px,15.5vw,196px);--topo:clamp(82px,11.5vw,150px);--z:1}
-.t1.e{--x:calc(clamp(150px,16.5vw,212px) * -1)}.t1.d{--x:clamp(150px,16.5vw,212px)}
-.t2.e{--x:calc(clamp(268px,29vw,386px) * -1)}.t2.d{--x:clamp(268px,29vw,386px)}
-.tela{flex:none;border-radius:clamp(18px,2.2vw,26px);overflow:hidden;background:#faf7f1;box-shadow:var(--sombra)}
-.tela img{display:block;width:100%;height:auto;aspect-ratio:520/943;object-fit:cover;object-position:top}
-
-/* Seções e bento */
-section.bl{padding-top:clamp(96px,12vw,160px)}
-.cab{text-align:center;max-width:760px;margin:0 auto clamp(36px,5vw,56px)}
-.cab h2,.fecho h2{font-size:clamp(2.2rem,1.2rem + 3.4vw,3.8rem);line-height:1.04;letter-spacing:-.04em}
-.cab p,.fecho p{color:var(--texto2);font-size:clamp(1.05rem,1rem + .3vw,1.25rem);margin-top:16px;font-weight:500}
-.bento{display:grid;gap:16px}
-.cx{--r:28px;position:relative;border-radius:var(--r);overflow:hidden;overflow:clip;clip-path:inset(0 round var(--r));background:var(--card);padding:32px 30px;display:flex;flex-direction:column}
-.cx.tinta{background:color-mix(in srgb,var(--c) var(--tint),var(--card))}
-.t{color:var(--texto2);margin-top:12px;max-width:42ch;font-weight:500}
-
-/* Fatos */
-.bento.fatos{grid-template-columns:1fr 1fr}
-.grande{grid-column:1/-1;justify-content:center}
-.grande .n{font-size:clamp(6rem,3rem + 10vw,11rem);font-weight:700;line-height:.85;letter-spacing:-.06em;background:var(--n14);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
-.grande h3{font-size:clamp(1.6rem,1.2rem + 1.3vw,2.4rem);line-height:1.08;letter-spacing:-.035em;margin-top:14px}
-.fato{min-height:200px;padding:24px 22px}
-.fato .ic{width:44px;height:44px;color:var(--laranja);margin-bottom:auto}
-.fato h3{font-size:clamp(1.3rem,1.15rem + .6vw,1.8rem);line-height:1.1;letter-spacing:-.03em;margin-top:28px}
-.fato .t{margin-top:6px}
-
-/* Blocos de app */
-.app{padding-bottom:0}
-.app-topo{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.app-topo img{border-radius:22.5%;flex:none}
-.app-topo h3{font-size:.95rem;letter-spacing:-.01em;line-height:1.25}
-.app-topo p{font-size:.84rem;color:var(--texto2);font-weight:500;line-height:1.3}
-.frase{font-size:clamp(1.6rem,1.2rem + 1.3vw,2.4rem);font-weight:600;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
-.lista{margin-top:16px;display:grid;gap:8px;font-weight:500;font-size:.98rem}
-.lista li{display:flex;gap:10px;align-items:center}
-.lista svg{width:18px;height:18px;color:var(--texto);stroke-width:2.4;flex:none}
-.priv{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:.88rem;color:var(--link);font-weight:500;align-self:flex-start}
-.app .app-texto{margin-bottom:28px}
-.app .tela{width:min(260px,64%);margin:auto auto 0;border-radius:24px 24px 0 0}
-.app .tela img{aspect-ratio:520/600}
-
-/* Quizzes menores */
-
-/* Quizzes: selo, filtros e blocos compactos */
-.selo-q{display:flex;width:fit-content;max-width:100%;margin-inline:auto;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 12px;background:var(--tinta);color:var(--no-tinta)!important;padding:10px 22px;border-radius:28px;font-weight:500;font-size:1rem!important;text-align:center}
-.selo-q strong{font-size:1.35rem;font-weight:600;letter-spacing:-.03em}
-.filtros{display:none;gap:8px;margin:0 auto 20px;padding:4px;width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.filtros::-webkit-scrollbar{display:none}
-.js .filtros{display:flex}
-.chip{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--card);color:var(--texto);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;box-shadow:inset 0 0 0 1px var(--linha);transition:background-color .2s ease,color .2s ease,transform .16s var(--ease-out)}
-.chip .n{opacity:.6;margin-left:4px}
-.chip[aria-pressed=true]{background:var(--tinta);color:var(--no-tinta);box-shadow:none}
-.chip:active{transform:scale(.97)}
-.qzs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.qz{display:flex;flex-direction:column;padding:18px 16px 20px;border-radius:24px;background:var(--card);color:var(--texto);text-decoration:none;min-height:176px;transition:opacity .18s ease,transform .22s var(--ease-out),box-shadow .22s ease}
-.qz[hidden]{display:none}
-.qz.sai{opacity:0;transform:scale(.96)}
-.qz img{width:56px;height:56px;border-radius:22.5%}
-.qz h3{font-size:1.05rem;letter-spacing:-.02em;line-height:1.2;margin-top:16px}
-.qz p{font-size:.88rem;color:var(--texto2);font-weight:500;line-height:1.35;margin-top:4px}
-.qz:focus-visible{outline-offset:3px;border-radius:24px}
-@media(hover:hover) and (pointer:fine){.qz:hover{transform:translateY(-3px);box-shadow:var(--sombra)}}
-@media(min-width:620px){.qzs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.filtros{justify-content:center;flex-wrap:wrap;overflow:visible}}
-@media(min-width:1000px){.qzs{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.qz,.chip{transition:none}}
-@media(prefers-contrast:more){.qz,.chip{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--texto) 45%,transparent)}.qz p{color:var(--texto)}}
-
-/* Fecho */
-.fecho{text-align:center;padding-bottom:clamp(96px,12vw,160px)}
-.icones{display:grid;grid-template-columns:repeat(8,minmax(0,64px));justify-content:center;gap:clamp(8px,1.6vw,16px);margin:0 auto 44px}
-.icones img{display:block;width:100%;height:auto;border-radius:22.5%}
-.fecho .acoes{margin-top:28px}
-
-footer{border-top:1px solid var(--linha);padding:24px 0 36px;font-size:.85rem;color:var(--texto2)}
-footer .w{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
-footer nav{display:flex;flex-wrap:wrap;gap:0 20px}footer nav a{min-height:44px;display:inline-flex;align-items:center}
-footer .marca{color:var(--texto);font-size:.95rem}
-
-@media(max-width:619px){.t2{display:none}}
-@media(min-width:620px){
+  --q-sup: var(--sup); --q-sup2: var(--sup2); --q-texto: var(--texto); --q-texto2: var(--texto2);
+  --q-linha: var(--linha); --q-tinta: var(--tinta); --q-tinta-txt: var(--tinta-txt); --q-ease: var(--ease);
+  --q-certo: #1E8E3E; --q-certo-txt: #137333; --q-errado: #D93025; --q-errado-txt: #B3261E; --q-foco: #15161A;
+  --q-mix-pct: 9%; --q-mix-base: #FFFFFF; --q-nome-pct: 92%; --q-nome-base: #000000;
+  --num-pct: 100%;
+  color-scheme: light;
 }
-@media(min-width:820px){
-  .topo nav a{display:inline-flex}
-  .bento,.bento.fatos{grid-template-columns:repeat(12,1fr)}
-  .grande{grid-column:span 6;grid-row:span 2}
-  .s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}
-  .app.larga{flex-direction:row;gap:28px;padding:40px 0 0 40px}
-  .app.larga .app-texto{flex:1;min-width:0;padding-bottom:36px;margin-bottom:0}
-  .app.larga .tela{align-self:flex-end;width:min(250px,42%);margin:0 40px 0 0}
-  .app.larga .tela img{aspect-ratio:520/720}
+:root[data-theme="dark"] {
+  --bg: #0A0A0B; --sup: #17171A; --sup2: #222226; --texto: #F2F2F4; --texto2: #9C9CA3; --linha: rgba(255,255,255,.14);
+  --tinta: #F2F2F4; --tinta-txt: #15161A; --laranja: #FF6A1F;
+  --vidro: rgba(44, 44, 48, .62); --vidro-forte: rgba(30, 30, 34, .9); --borda-vidro: rgba(255,255,255,.1);
+  --q-certo: #30D158; --q-certo-txt: #4ADE80; --q-errado: #FF5A4F; --q-errado-txt: #FF8A80; --q-foco: #F2F2F4;
+  --q-mix-pct: 22%; --q-mix-base: #0A0A0B; --q-nome-pct: 55%; --q-nome-base: #FFFFFF;
+  --num-pct: 55%;
+  color-scheme: dark;
 }
-@media(hover:hover) and (pointer:fine){
-  .topo nav a:hover,.tema:hover{color:var(--texto)}
-  .bt:hover{background-color:color-mix(in srgb,var(--tinta) 82%,var(--bg))}
-  .lnk:hover{text-decoration:underline}.lnk:hover svg{transform:translateX(2px)}
-}
-@media(prefers-reduced-transparency:reduce){.topo{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media(prefers-contrast:more){
-  .cx,.vitrine{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--texto) 45%,transparent)}
-  .lead,.t,.cab p,.fecho p,.app-topo p,footer{color:var(--texto)}
-}
-
-/* Movimento. Entrada do hero: uma vez por visita, o título lidera e o resto vem atrás com passos que encolhem. */
-@media(prefers-reduced-motion:no-preference){
-  .eyebrow{animation:aparece .5s ease both}
-  h1{animation:materializa .9s var(--ease-out) .06s both}
-  .lead{animation:sobe .8s var(--ease-out) .18s both;--y:12px}
-  .hero .acoes{animation:sobe .8s var(--ease-out) .26s both;--y:10px}
-  .vitrine{animation:aparece .9s ease .2s both}
-  .palco .tela{animation:sobe 1.1s var(--ease-out) var(--atraso) both}
-  .t0{--atraso:.3s;--y:90px}.t1.e{--atraso:.38s;--y:110px}.t1.d{--atraso:.41s;--y:110px}.t2.e{--atraso:.46s;--y:130px}.t2.d{--atraso:.48s;--y:130px}
-
-  /* Revelação única de cada bloco ao entrar na tela; o JS dá o atraso de cada um na onda. */
-  .anima .rv{transition:opacity .7s var(--ease-out) var(--d,0ms),transform .8s var(--ease-out) var(--d,0ms),filter .8s var(--ease-out) var(--d,0ms)}
-  .anima .rv:not(.rv-on){opacity:0;transform:translateY(var(--rv-y,28px))}
-  .anima h2.rv:not(.rv-on){--rv-y:20px;filter:blur(6px)}
-  .anima p.rv:not(.rv-on),.anima .acoes.rv:not(.rv-on){--rv-y:12px}
-
-  /* O traço dos ícones dos fatos se desenha quando o bloco pousa. */
-  .anima .fato .ic>*{stroke-dasharray:1;stroke-dashoffset:1}
-  .anima .fato.rv-on .ic>*{stroke-dashoffset:0;transition:stroke-dashoffset .9s var(--ease-in-out) calc(var(--d,0ms) + 220ms)}
-  .anima .fato.rv-on .ic>:nth-child(2){transition-delay:calc(var(--d,0ms) + 280ms)}
-  .anima .fato.rv-on .ic>:nth-child(n+3){transition-delay:calc(var(--d,0ms) + 320ms)}
-
-  /* Grade de ícones do fecho: onda diagonal. */
-  .anima .icones img{transition:opacity .6s var(--ease-out) var(--d,0ms),transform .7s var(--ease-out) var(--d,0ms)}
-  .anima .icones:not(.rv-on) img{opacity:0;transform:translateY(14px) scale(.92)}
-
-  /* Atrelado à rolagem, onde o navegador suporta: as telas sobem de dentro dos blocos e o hero ganha profundidade. */
-  @supports (animation-timeline:view()){
-    .app .tela{animation:tela-sobe linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .palco .tela{animation:sobe 1.1s var(--ease-out) var(--atraso) both,var(--leque) linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 900px}
-    .t0{--leque:leque-0}.t1.e{--leque:leque-1e}.t1.d{--leque:leque-1d}.t2.e{--leque:leque-2e}.t2.d{--leque:leque-2d}
-    .grade{animation:grade-recua linear both;animation-timeline:scroll(root);animation-range:0 900px}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0A0B; --sup: #17171A; --sup2: #222226; --texto: #F2F2F4; --texto2: #9C9CA3; --linha: rgba(255,255,255,.14);
+    --tinta: #F2F2F4; --tinta-txt: #15161A; --laranja: #FF6A1F;
+    --vidro: rgba(44, 44, 48, .62); --vidro-forte: rgba(30, 30, 34, .9); --borda-vidro: rgba(255,255,255,.1);
+    --q-certo: #30D158; --q-certo-txt: #4ADE80; --q-errado: #FF5A4F; --q-errado-txt: #FF8A80; --q-foco: #F2F2F4;
+    --q-mix-pct: 22%; --q-mix-base: #0A0A0B; --q-nome-pct: 55%; --q-nome-base: #FFFFFF;
+    --num-pct: 55%;
+    color-scheme: dark;
   }
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .w{animation:aparece .3s ease both}}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:ease}
-@keyframes sobe{from{opacity:0;transform:translateY(var(--y,16px))}}
-@keyframes materializa{from{opacity:0;transform:translateY(18px);filter:blur(8px)}}
-@keyframes aparece{from{opacity:0}}
-@keyframes tela-sobe{from{translate:0 64px}}
-@keyframes leque-0{to{translate:0 -16px}}
-@keyframes leque-1e{to{translate:-10px -30px}}
-@keyframes leque-1d{to{translate:10px -30px}}
-@keyframes leque-2e{to{translate:-22px -46px}}
-@keyframes leque-2d{to{translate:22px -46px}}
-@keyframes grade-recua{to{translate:0 -30px}}
-@media print{.rv,.icones img{opacity:1!important;transform:none!important;filter:none!important}}
 
-/* Proposta 1 — Pixel vivo: o Q se monta peça por peça e as peças viram o fio da página */
-.vitrine .grade{opacity:.5}
-/* Sem caixa: o painel tem a cor da página e a grade some nas bordas, então nenhum monitor mostra um retângulo */
-.vitrine{background:var(--bg)}
-.vitrine::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 80% at 50% 72%,transparent 35%,var(--bg) 92%)}
-.q-grande{display:block;width:clamp(92px,9vw,132px);height:auto;margin:0 auto 22px;stroke:none;overflow:visible}
-.q-grande .ti{fill:var(--texto)}.q-grande .lj{fill:var(--laranja)}.q-grande .ap{fill:var(--peca)}
-.px{display:flex;justify-content:center;gap:4px;margin-bottom:18px}
-.px i{width:10px;height:10px;border-radius:2.4px;background:var(--texto)}.px i:last-child{background:var(--laranja)}
-.grande::before{content:"";position:absolute;inset:0;background:radial-gradient(65% 75% at 100% 100%,var(--peca),transparent 72%);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='1' y='1' width='11' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0/22px 22px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Crect x='1' y='1' width='11' height='11' rx='2.4'/%3E%3C/svg%3E") 0 0/22px 22px}
-.grande>*{position:relative}
-@media(prefers-reduced-motion:no-preference){
-  .q-grande rect{transform-box:fill-box;transform-origin:center;animation:peca .7s var(--ease-out) calc(var(--o) * 55ms + 80ms) both}
-  .q-grande .ap{animation:aparece .6s ease .1s both}
-  .q-grande .lj{animation-duration:.8s}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--texto);
+  font-family: -apple-system, "SF Pro Display", "Inter", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
-@keyframes peca{from{opacity:0;transform:translateY(-14px) scale(.6)}}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--q-foco); outline-offset: 4px; border-radius: 6px; }
+.logo-escuro { display: none; }
+:root[data-theme="dark"] .logo-claro { display: none; }
+:root[data-theme="dark"] .logo-escuro { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-claro { display: none; }
+  :root:not([data-theme="light"]) .logo-escuro { display: block; }
+}
 
-.bt-play{gap:10px}.bt-play svg{width:14px;height:14px;fill:currentColor;stroke:none}
-/* Links da loja: texto com seta, no estilo dos links da página */
-.links{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:14px}
-.links .priv{margin-top:0;padding-top:0}
-.loja{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-size:.95rem;font-weight:600;text-decoration:none}
-.loja::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:8px;transition:transform .16s var(--ease-out)}
-.loja:active{opacity:.7}
-@media(hover:hover) and (pointer:fine){.loja:hover{text-decoration:underline;text-underline-offset:3px}.loja:hover::after{transform:translateX(2px) rotate(45deg)}}
+/* ---------- Topo (P5) ---------- */
+.barra { display: flex; align-items: center; gap: 8px; height: 76px; padding: 0 var(--margem); border-bottom: 1.5px solid var(--texto); }
+.barra .marca img { height: 20px; width: auto; }
+.barra nav { display: flex; gap: 2px; margin-left: auto; }
+.barra nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: -.005em;
+}
+.barra nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 10px; height: 1.5px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--ease); }
+.barra nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+.barra nav a i { font-style: normal; font-variant-numeric: tabular-nums; color: var(--texto2); margin-right: 6px; font-weight: 600; }
+.tema {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--texto); font-size: 20px; cursor: pointer; transition: background .2s, transform .3s var(--ease);
+}
+.tema:hover { background: var(--sup2); }
+.tema:active { transform: scale(.9) rotate(30deg); }
+
+/* ---------- Abertura (P5) ---------- */
+.abre {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 56px;
+  align-items: end;
+  padding: 64px var(--margem) 52px;
+}
+.q-grande { width: 232px; height: 232px; cursor: pointer; }
+.q-grande rect { fill: var(--texto); transform-box: fill-box; transform-origin: center; }
+.q-grande rect.lj { fill: var(--laranja); }
+.js .q-grande rect { animation: monta 1s var(--ease) both; animation-delay: calc(var(--i) * 55ms + 150ms); }
+.q-grande.de-novo rect { animation-name: monta2; }
+@keyframes monta {
+  from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.2); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes monta2 {
+  from { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(.2); }
+  to { opacity: 1; transform: none; }
+}
+.abre h1 {
+  margin: 0;
+  font-size: clamp(44px, 6.6vw, 96px);
+  line-height: .96;
+  font-weight: 750;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.abre h1 span { display: block; overflow: hidden; padding-bottom: .06em; }
+.abre h1 span i { display: block; font-style: normal; }
+.js .abre h1 span i { animation: linha 1.1s var(--ease) both; }
+.js .abre h1 span:nth-child(2) i { animation-delay: .12s; }
+.js .abre h1 span:nth-child(3) i { animation-delay: .24s; }
+@keyframes linha { from { transform: translateY(105%); } }
+
+.ficha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 var(--margem);
+  border-top: 1.5px solid var(--texto);
+}
+.ficha div { padding: 18px 20px 22px 0; border-right: 1px solid var(--linha); }
+.ficha div + div { padding-left: 20px; }
+.ficha div:last-child { border-right: 0; }
+.ficha dt, .rot { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--texto2); }
+.ficha dd { margin: 6px 0 0; font-size: 17px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
+.ficha dd b { font-size: 32px; font-weight: 750; letter-spacing: -.04em; margin-right: 6px; }
+
+/* ---------- Cabeçalho numerado das seções ---------- */
+.sec { padding-top: 128px; }
+#jogue { padding-top: 72px; }
+.sec-topo {
+  display: grid; grid-template-columns: 220px minmax(0, 1fr) auto; gap: 32px; align-items: baseline;
+  padding: 0 var(--margem) 18px;
+}
+.sec-n { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--texto2); }
+:root[data-theme="dark"] .sec-n { color: var(--laranja); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sec-n { color: var(--laranja); } }
+.sec-topo h2 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sec-topo p { margin: 0; font-size: 15px; color: var(--texto2); text-align: right; }
+.linha-forte { border-top: 1.5px solid var(--texto); }
+.titulo-grande {
+  margin: 0; font-size: clamp(40px, 5.6vw, 80px); line-height: .98; font-weight: 750; letter-spacing: -.05em; text-wrap: balance;
+}
+
+/* ---------- 01 · Baralho (P4, com tipografia da P5) ---------- */
+.jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 540px;
+  grid-template-areas: "txt deck" "placar deck";
+  column-gap: 72px;
+  margin: 0 var(--margem);
+  padding-top: 40px;
+}
+.jogo-txt { grid-area: txt; }
+.jogo-txt .titulo-grande { margin: 0; max-width: none; color: var(--texto); font-size: clamp(40px, 5.6vw, 80px); line-height: .98; letter-spacing: -.05em; }
+.jogo-txt p:not(.titulo-grande) { margin: 28px 0 0; max-width: 26em; font-size: 19px; line-height: 1.45; color: var(--texto2); letter-spacing: -.012em; }
+.jogo-txt p b { color: var(--texto); font-weight: 600; }
+.baralho-env { grid-area: deck; padding: 6px 18px 30px 0; }
+
+.placar { grid-area: placar; align-self: end; margin-top: 40px; border-top: 1.5px solid var(--texto); }
+.pl-numeros { display: grid; grid-template-columns: 1fr 1fr; }
+.pl-numeros div { padding: 16px 20px 18px 0; }
+.pl-numeros div + div { padding-left: 20px; border-left: 1px solid var(--linha); }
+.pl-numeros b { display: block; margin-top: 4px; font-size: 64px; line-height: 1; font-weight: 750; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.pl-numeros b small { font-size: 24px; font-weight: 650; letter-spacing: -.02em; color: var(--texto2); margin-left: 4px; }
+.pl-numeros b.pula { animation: pula .5s var(--mola); transform-origin: left bottom; }
+@keyframes pula { 40% { transform: scale(1.12); } }
+.pixels { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 5px; padding: 18px 0 0; border-top: 1px solid var(--linha); }
+.px { aspect-ratio: 1; border-radius: 22%; background: var(--sup2); transition: background .35s var(--ease), box-shadow .3s; }
+.px.ok { background: var(--cor); }
+.px.nao { background: transparent; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--texto) 22%, transparent); }
+.px.agora { box-shadow: inset 0 0 0 2px var(--texto); }
+.px.novo { animation: pxNovo .5s var(--mola); }
+@keyframes pxNovo { 0% { transform: scale(.3); } 60% { transform: scale(1.3); } }
+.pl-frase { margin: 14px 0 0; font-size: 15px; color: var(--texto2); min-height: 1.45em; }
+
+.baralho { position: relative; touch-action: pan-y; }
+.tras { position: absolute; inset: 0; border-radius: 28px; background: var(--cor); transition: background .5s var(--ease), transform .5s var(--ease), opacity .5s; pointer-events: none; }
+.tras.t1 { transform: translate(14px, 12px) rotate(3deg) scale(.97); opacity: .55; z-index: 1; }
+.tras.t2 { transform: translate(-14px, 22px) rotate(-4deg) scale(.94); opacity: .3; z-index: 0; }
+.carta {
+  position: relative; z-index: 2; min-height: 540px; border-radius: 28px; background: var(--cor); color: #fff;
+  padding: 26px 30px 24px; display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  box-shadow: 0 40px 80px -36px color-mix(in srgb, var(--cor) 80%, #000);
+  transition: background .45s var(--ease), box-shadow .45s var(--ease);
+}
+.carta.chega { animation: chega .6s var(--ease) both; }
+@keyframes chega { from { transform: translate(14px, 12px) rotate(3deg) scale(.97); opacity: .5; } }
+.voando { position: absolute !important; top: 0; left: 0; right: 0; z-index: 5 !important; pointer-events: none; animation: voa .55s cubic-bezier(.5, 0, .75, .3) forwards; }
+.voando.dir { animation-name: voaDir; }
+@keyframes voa { to { transform: translate(-125%, 40px) rotate(-14deg); opacity: 0; } }
+@keyframes voaDir { to { transform: translate(125%, 40px) rotate(14deg); opacity: 0; } }
+.c-topo { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; margin-bottom: 26px; border-bottom: 1px solid rgba(255,255,255,.24); }
+.c-topo img { width: 44px; height: 44px; border-radius: 11px; box-shadow: 0 0 0 1.5px rgba(255,255,255,.3); }
+.c-app { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.c-app b { font-size: 16px; font-weight: 650; letter-spacing: -.015em; }
+.c-app span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .78; margin-top: 3px; }
+.c-num { margin-left: auto; font-size: 30px; font-weight: 750; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+.c-num i { font-style: normal; font-size: 15px; font-weight: 600; letter-spacing: 0; opacity: .7; margin-left: 2px; }
+.c-perg { font-size: 32px; line-height: 1.12; letter-spacing: -.035em; font-weight: 750; margin: 0 0 24px; text-wrap: pretty; }
+.c-perg.m { font-size: 26px; line-height: 1.18; }
+.c-perg.l { font-size: 20px; line-height: 1.3; letter-spacing: -.018em; font-weight: 650; }
+.c-ops { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.c-op {
+  width: 100%; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 9px 16px 9px 9px;
+  border-radius: 16px; border: 1px solid rgba(255,255,255,.26); background: rgba(255,255,255,.1); color: #fff;
+  text-align: left; font-size: 17px; font-weight: 550; line-height: 1.28; letter-spacing: -.014em;
+  transition: background .2s var(--ease), transform .25s var(--ease), opacity .35s var(--ease), border-color .2s, color .2s;
+}
+.c-op:hover:not(:disabled) { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.45); transform: translateY(-1px); }
+.c-op:active:not(:disabled) { transform: scale(.98); }
+.c-op:disabled { cursor: default; }
+.c-op:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.c-l { flex: none; width: 34px; height: 34px; border-radius: 10px; background: rgba(255,255,255,.18); display: grid; place-items: center; font-size: 14px; font-weight: 750; }
+.c-op .c-i { margin-left: auto; flex: none; width: 24px; height: 24px; opacity: 0; transform: scale(.4) rotate(-20deg); transition: opacity .25s, transform .45s var(--mola); }
+.c-i svg { width: 24px; height: 24px; }
+.c-op.certa { background: #fff; color: #15161A; border-color: #fff; }
+.c-op.certa .c-l { background: var(--cor); color: #fff; }
+.c-op.certa .c-i { opacity: 1; transform: none; color: var(--cor); }
+.c-op.errada { background: rgba(0,0,0,.26); border-color: rgba(255,255,255,.5); animation: treme .45s var(--ease); }
+.c-op.errada .c-i { opacity: 1; transform: none; }
+.c-op.apaga { opacity: .42; }
+@keyframes treme { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(2px); } }
+.c-res { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.c-res.aberto { grid-template-rows: 1fr; }
+.c-res > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s .5s; }
+.c-res.aberto > div { visibility: visible; transition-delay: 0s; }
+.c-ver { font-size: 22px; font-weight: 750; letter-spacing: -.025em; margin: 20px 0 4px; }
+.c-exp { margin: 0 0 10px; font-size: 16px; line-height: 1.48; opacity: .95; }
+.c-fonte { margin: 0; font-size: 14px; line-height: 1.45; opacity: .9; }
+.c-fonte span { display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 6px; background: rgba(255,255,255,.18); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.c-acoes { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.c-bt { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; font-size: 16px; font-weight: 650; letter-spacing: -.015em; border: 0; text-decoration: none; transition: transform .25s var(--ease), background .2s, box-shadow .25s; }
+.c-bt svg { width: 18px; height: 18px; }
+.c-bt.branco { background: #fff; color: #15161A; }
+.c-bt.branco:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(0,0,0,.2); }
+.c-bt.vidro { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.c-bt.vidro:hover { background: rgba(255,255,255,.26); }
+.c-bt:active { transform: scale(.97); }
+.c-bt:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.c-pe { margin-top: auto; padding-top: 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; }
+.c-pe .dica { opacity: .8; }
+.c-pular { border: 0; background: transparent; color: #fff; font-size: 15px; font-weight: 650; min-height: 44px; padding: 0 12px; margin-right: -12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 6px; }
+.c-pular:hover { background: rgba(255,255,255,.14); }
+.c-pular svg { width: 16px; height: 16px; }
+.c-fim { justify-content: center; }
+.c-fim .grande { font-size: 120px; font-weight: 800; letter-spacing: -.06em; line-height: .9; margin: 12px 0 14px; font-variant-numeric: tabular-nums; }
+.c-fim .grande span { font-size: .3em; letter-spacing: -.02em; opacity: .75; font-weight: 650; }
+.c-fim p { font-size: 19px; opacity: .92; margin: 0 0 26px; max-width: 22em; line-height: 1.4; }
+
+/* ---------- 02 · Calculadoras (melhor solução da P4, no estilo da P5) ---------- */
+.calcs-linha { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 var(--margem); }
+.calc-item { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 22px 20px; position: relative; min-width: 0; border-bottom: 1px solid var(--linha); transition: background .35s var(--ease); }
+.calc-item + .calc-item { border-left: 1px solid var(--linha); }
+.calc-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--cor); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.calc-item[aria-selected="true"]::after { transform: scaleX(1); }
+.calc-item[aria-selected="true"] { background: color-mix(in srgb, var(--cor) 9%, transparent); }
+.calc-item:hover { background: color-mix(in srgb, var(--cor) 6%, transparent); }
+.calc-item:focus-visible { outline: 2px solid var(--texto); outline-offset: -2px; }
+.calc-item img { width: 52px; height: 52px; border-radius: 13px; flex: none; transition: transform .45s var(--ease); }
+.calc-item:hover img, .calc-item[aria-selected="true"] img { transform: translateY(-2px) rotate(-3deg); }
+.calc-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.calc-n { font-size: 18px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.calc-f { font-size: 13.5px; color: var(--texto2); line-height: 1.35; }
+.calcs-palco { margin: 0 var(--margem); }
+.calcs-palco .calc, .calcs-palco .calc:nth-child(even) { max-width: 720px; margin: 0 auto; padding: 40px 0 48px; border: 0; }
+.calcs-palco .calc[hidden] { display: none; }
+.calcs-palco .calc.entra { animation: palco .55s var(--ease) both; }
+@keyframes palco { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .calcs-palco .calc.entra { animation: none; } }
+@media (max-width: 900px) {
+  .calcs-linha { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .calc-item { flex-direction: column; text-align: center; gap: 8px; padding: 16px 4px 14px; }
+  .calc-item img { width: 46px; height: 46px; border-radius: 12px; }
+  .calc-n { font-size: 13px; letter-spacing: -.01em; }
+  .calc-f { display: none; }
+  .calcs-palco .calc, .calcs-palco .calc:nth-child(even) { padding: 28px 0 36px; }
+}
+.calcs { display: grid; grid-template-columns: 1fr 1fr; margin: 0 var(--margem); }
+.calc { display: flex; flex-direction: column; min-width: 0; padding: 32px 40px 44px 0; border-bottom: 1px solid var(--linha); }
+.calc:nth-child(even) { padding: 32px 0 44px 40px; border-left: 1px solid var(--linha); }
+.calc-topo { display: flex; align-items: center; gap: 16px; }
+.calc-topo img { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+.calc-topo div { flex: 1; min-width: 0; }
+.calc-topo h3 { margin: 4px 0 0; font-size: 36px; line-height: 1; font-weight: 750; letter-spacing: -.045em; }
+.calc-ver {
+  flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 18px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--texto) 25%, transparent); font-size: 14px; font-weight: 650; text-decoration: none;
+  transition: background .25s var(--ease), box-shadow .25s var(--ease);
+}
+.calc-ver svg { width: 16px; height: 16px; transition: transform .35s var(--ease); }
+.calc-ver:hover { box-shadow: inset 0 0 0 1.5px var(--texto); }
+.calc-ver:hover svg { transform: translateX(3px); }
+.calc-frase { margin: 18px 0 26px; font-size: 17px; color: var(--texto2); }
+.calc-frase b { color: var(--texto); font-weight: 600; }
+.d-perg { margin: 0 0 12px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button {
+  min-width: 48px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 0; background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 20%, transparent);
+  font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: background .2s var(--ease), color .2s, box-shadow .2s, transform .2s var(--ease);
+}
+.seg button:hover { box-shadow: inset 0 0 0 1.5px var(--texto); }
+.seg button:active { transform: scale(.95); }
+.seg button[aria-pressed="true"] { background: var(--cor); box-shadow: none; color: #fff; }
+.d-grande { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 2px; color: color-mix(in srgb, var(--cor) var(--num-pct), #fff); }
+.d-grande .n { font-size: 104px; font-weight: 750; letter-spacing: -.06em; line-height: .9; font-variant-numeric: tabular-nums; }
+.d-grande .u { font-size: 32px; font-weight: 650; letter-spacing: -.03em; }
+.d-legenda { margin: 6px 0 20px; color: var(--texto2); font-size: 16px; }
+.d-linhas { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--texto); }
+.d-linhas li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linha); font-size: 16px; }
+.d-linhas b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.d-nota { margin: 14px 0 0; font-size: 14px; color: var(--texto2); line-height: 1.45; }
+.med { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 28px; align-items: start; }
+.med-tela { margin: 0; }
+.med-tela img { width: 168px; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--linha), 0 16px 36px -14px rgba(0,0,0,.3); transition: transform .7s var(--ease); }
+.calc:hover .med-tela img { transform: translateY(-6px) rotate(-1deg); }
+.med-tela figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.42; color: var(--texto2); }
+.datas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.datas label { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.datas input {
+  height: 48px; border-radius: 12px; border: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 20%, transparent);
+  background: var(--sup); padding: 0 12px; font-size: 16px; font-weight: 500; color: var(--texto); min-width: 0; width: 100%;
+  -webkit-appearance: none; appearance: none; display: flex; align-items: center;
+}
+.datas input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--cor); }
+.conta { margin: 0; padding-top: 14px; border-top: 1.5px solid var(--texto); font-size: 15px; color: var(--texto2); line-height: 1.5; }
+.conta b { color: var(--texto); }
+.painel-tela {
+  position: relative; flex: 1; min-height: 340px; margin-top: auto; border-radius: 24px; overflow: hidden;
+  background: color-mix(in srgb, var(--cor) 12%, var(--sup2));
+}
+.painel-tela img { position: absolute; width: 210px; height: auto; border-radius: 18px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 20px 44px -16px rgba(0,0,0,.35); transition: transform .9s var(--ease); }
+.painel-tela.uma img { left: 50%; top: 34px; transform: translateX(-50%); }
+.calc:hover .painel-tela.uma img { transform: translate(-50%, -10px); }
+.painel-tela.duas img:first-child { left: calc(50% - 196px); top: 52px; transform: rotate(-4deg); }
+.painel-tela.duas img:last-child { left: calc(50% - 10px); top: 26px; transform: rotate(3deg); }
+.calc:hover .painel-tela.duas img:first-child { transform: rotate(-6deg) translateX(-6px); }
+.calc:hover .painel-tela.duas img:last-child { transform: rotate(5deg) translateX(6px); }
+.js .calc.revela .painel-tela img { translate: 0 60px; transition: transform .9s var(--ease), translate 1s var(--ease) .25s; }
+.js .calc.revela.visivel .painel-tela img { translate: 0 0; }
+.lista-ok { list-style: none; margin: -8px 0 26px; padding: 0; display: grid; gap: 8px; }
+.lista-ok li { display: flex; gap: 10px; font-size: 16px; line-height: 1.4; }
+.lista-ok svg { flex: none; width: 20px; height: 20px; color: color-mix(in srgb, var(--cor) var(--num-pct), #fff); }
+
+/* ---------- 03 · Índice (P5) ---------- */
+.cat { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; padding: 30px var(--margem) 40px; border-top: 1px solid var(--linha); }
+.cat:first-of-type { border-top: 1.5px solid var(--texto); }
+.cat-topo { position: sticky; top: 24px; align-self: start; padding-top: 14px; }
+.etq { display: inline-flex; align-items: center; gap: 8px; height: 28px; margin: 0; padding: 0 12px; border-radius: 999px; background: var(--sup2); font-size: 13px; font-weight: 700; letter-spacing: -.005em; }
+.etq i { font-style: normal; color: var(--texto2); font-variant-numeric: tabular-nums; }
+.cat-topo p { margin: 12px 0 0; font-size: 15px; line-height: 1.45; color: var(--texto2); max-width: 15em; }
+.cat-pasta { display: block; margin: 0 0 16px; padding: 0; border: 0; background: none; border-radius: 18px; }
+.cat-pasta .pasta-ic { --ic: 64px; }
+.cat-pasta:focus-visible { outline-offset: 4px; }
+.nomes { margin: 0; padding: 0; list-style: none; font-size: clamp(44px, 6vw, 84px); line-height: 1.04; font-weight: 750; letter-spacing: -.05em; }
+.nomes li { display: inline; }
+.nomes li:not(:last-child)::after { content: "/"; margin: 0 .22em 0 .12em; font-weight: 300; color: color-mix(in srgb, var(--texto) 18%, transparent); }
+.nome { position: relative; text-decoration: none; white-space: nowrap; transition: color .35s var(--ease), opacity .35s var(--ease); -webkit-tap-highlight-color: transparent; }
+.nome sup { position: relative; top: -1.9em; margin-left: .12em; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--texto2); font-variant-numeric: tabular-nums; vertical-align: baseline; }
+.nome:focus-visible { outline-offset: 2px; }
+@media (hover: hover) {
+  .cats:has(.nome:hover) .nome:not(:hover) { opacity: .2; }
+  .nome:hover { color: var(--cor-txt); }
+  .nome:hover sup { color: var(--cor-txt); }
+}
+.nome:active { opacity: .7; }
+
+/* Ficha que flutua seguindo o cursor (P5) */
+.flutua {
+  position: fixed; left: 0; top: 0; z-index: 40; width: 264px; height: 340px; pointer-events: none;
+  border-radius: 26px; background: var(--cor, #15161A); color: #fff; overflow: hidden; opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(.6); box-shadow: 0 40px 80px -30px rgba(0,0,0,.45);
+  transition: opacity .3s var(--ease), background-color .45s var(--ease);
+}
+.flutua.vis { opacity: 1; }
+.flutua-topo { position: absolute; left: 18px; top: 18px; right: 18px; display: flex; align-items: center; gap: 10px; z-index: 2; }
+.flutua-topo img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+.flutua-topo span { font-size: 14px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.flutua-tela { position: absolute; left: 50%; top: 80px; width: 172px; margin-left: -86px; border-radius: 16px 16px 0 0; box-shadow: 0 16px 40px -12px rgba(0,0,0,.5); }
+.flutua-perg { position: relative; padding: 78px 20px 22px; }
+.flutua.com-perg { height: auto; }
+.flutua-perg small { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.flutua-perg p { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 650; letter-spacing: -.02em; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ---------- Pastas (P2) ---------- */
+.pastas { display: none; }
+.ic {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; color: var(--texto); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.ic:focus-visible { outline: none; }
+.ic:focus-visible .ic-img, .ic:focus-visible .pasta-ic, .cat-pasta:focus-visible .pasta-ic { outline: 3px solid var(--q-foco); outline-offset: 4px; }
+.cat-pasta:focus-visible { outline: none; }
+.ic-img, .pasta-ic {
+  width: var(--ic, 88px); height: var(--ic, 88px); flex: none; border-radius: var(--raio-ic);
+  box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 10px 22px -10px rgba(20,24,40,.35);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+.pasta-ic {
+  display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 5px; padding: 11px;
+  background: color-mix(in srgb, var(--texto) 6%, var(--vidro));
+  box-shadow: inset 0 0 0 1px var(--borda-vidro), 0 10px 22px -14px rgba(20,24,40,.3);
+}
+.pasta-ic img { width: 100%; aspect-ratio: 1; border-radius: 24%; }
+.pasta-ic.dois { grid-template-columns: repeat(2, 1fr); gap: 7px; padding: 13px; }
+.cat-pasta .pasta-ic { gap: 4px; padding: 8px; }
+.cat-pasta .pasta-ic.dois { gap: 5px; padding: 10px; }
+.ic-nome { max-width: 100%; font-size: 14px; line-height: 1.25; font-weight: 600; letter-spacing: -.005em; text-align: center; }
+.ic-n { margin-top: -6px; font-size: 12px; color: var(--texto2); font-variant-numeric: tabular-nums; }
+@media (hover: hover) {
+  .ic:hover .ic-img, .ic:hover .pasta-ic, .cat-pasta:hover .pasta-ic { animation: balanca .55s ease-in-out; box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 18px 30px -12px rgba(20,24,40,.45); }
+}
+.ic:active .ic-img, .ic:active .pasta-ic, .cat-pasta:active .pasta-ic { transform: scale(.9); transition-duration: .12s; animation: none; }
+@keyframes balanca {
+  0% { transform: rotate(0) translateY(0); }
+  25% { transform: rotate(-3deg) translateY(-3px); }
+  50% { transform: rotate(2.5deg) translateY(-3px); }
+  75% { transform: rotate(-1.5deg) translateY(-2px); }
+  100% { transform: rotate(0) translateY(0); }
+}
+.js .onda-pronta .ic { opacity: 0; transform: translateY(26px) scale(.86); }
+.js .onda .ic { animation: entra .8s var(--ease) backwards; animation-delay: calc(var(--d, 0) * 55ms); }
+@keyframes entra { from { opacity: 0; transform: translateY(26px) scale(.86); } }
+
+dialog.pasta {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: transparent; color: var(--texto); overflow: hidden;
+}
+dialog.pasta::backdrop { background: transparent; }
+dialog.pasta[open] { display: grid; place-items: center; }
+.pasta-fundo { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 55%, transparent); -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%); }
+.pasta-caixa { position: relative; display: flex; flex-direction: column; align-items: center; width: min(640px, calc(100vw - 32px)); }
+.pasta-caixa .rot { margin: 0 0 8px; }
+.pasta-caixa h2 { margin: 0 0 6px; font-size: 48px; line-height: 1.02; font-weight: 750; letter-spacing: -.05em; text-align: center; outline: none; }
+.pasta-desc { margin: 0 0 24px; font-size: 17px; color: var(--texto2); text-align: center; }
+.pasta-painel {
+  width: 100%; max-height: calc(100dvh - 240px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 34px 28px 18px; border-radius: 44px; background: var(--vidro-forte);
+  -webkit-backdrop-filter: blur(40px) saturate(180%); backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: inset 0 0 0 1px var(--borda-vidro), 0 40px 80px -30px rgba(10,12,20,.45);
+}
+.pasta-grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 12px; margin: 0; padding: 0; list-style: none; }
+.pasta-grade li { display: flex; justify-content: center; min-width: 0; }
+.pasta-grade .ic { --ic: 88px; }
+.pasta-grade .ic-nome { font-weight: 500; }
+.pasta-x {
+  position: absolute; top: -64px; right: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--tinta); color: var(--tinta-txt); cursor: pointer; transition: transform .25s var(--ease);
+}
+.pasta-x:active { transform: scale(.9); }
+.pasta-x svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* ---------- 04 · Confiança e 05 · Google Play (P5) ---------- */
+.conf ol { margin: 0 var(--margem); padding: 0; list-style: none; border-top: 1.5px solid var(--texto); }
+.conf li { display: grid; grid-template-columns: 220px minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 26px 0 28px; border-bottom: 1px solid var(--linha); }
+.conf li > span { font-size: 15px; font-weight: 700; color: var(--texto2); font-variant-numeric: tabular-nums; }
+.conf li b { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.04; font-weight: 750; letter-spacing: -.045em; }
+.conf li p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--texto2); }
+.loja-in { margin: 0 var(--margem); }
+.loja a {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 26px 0 34px; border-top: 1.5px solid var(--texto); border-bottom: 1.5px solid var(--texto); text-decoration: none;
+}
+.loja a span { font-size: clamp(48px, 8.5vw, 124px); line-height: .95; font-weight: 750; letter-spacing: -.055em; }
+.loja a svg { flex: none; width: clamp(48px, 7vw, 104px); height: clamp(48px, 7vw, 104px); fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .6s var(--ease); }
+.loja a:hover svg { transform: translate(10px, -10px); }
+.loja a span em { font-style: normal; background: linear-gradient(var(--laranja), var(--laranja)) 0 92% / 0 .08em no-repeat; transition: background-size .6s var(--ease); }
+.loja a:hover span em { background-size: 100% .08em; }
+.loja p { margin: 16px 0 0; font-size: 17px; color: var(--texto2); }
+
+.rodape { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; margin-top: 120px; padding: 40px var(--margem) 48px; border-top: 1.5px solid var(--texto); }
+.rodape img { height: 20px; width: auto; }
+.rodape p { margin: 12px 0 0; font-size: 14px; color: var(--texto2); }
+.rodape nav { display: flex; gap: 4px; }
+.rodape nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.rodape nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Revelação ao rolar */
+.js .revela { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
+.js .revela.visivel { opacity: 1; transform: none; }
+.js .cat .nomes li { opacity: 0; transition: opacity .7s var(--ease); transition-delay: calc(var(--i) * 60ms); }
+.js .cat.visivel .nomes li { opacity: 1; }
+.js .entra-carta { animation: entraCarta 1.1s var(--ease) both; animation-delay: .2s; }
+@keyframes entraCarta { from { opacity: 0; transform: translateY(60px) rotate(4deg) scale(.96); } }
+
+.sem-js { padding: 40px var(--margem); }
+.sem-js li { margin: 8px 0; }
+
+/* ---------- Telas médias ---------- */
+@media (max-width: 1100px) {
+  .jogo { grid-template-columns: minmax(0, 1fr) 480px; column-gap: 48px; }
+}
+@media (max-width: 900px) {
+  .abre { grid-template-columns: 1fr; gap: 36px; padding-top: 56px; }
+  .q-grande { width: 140px; height: 140px; }
+  .ficha { grid-template-columns: 1fr 1fr; }
+  .ficha div:nth-child(2) { border-right: 0; }
+  .ficha div:nth-child(3) { padding-left: 0; }
+  .ficha div:nth-child(n+3) { border-top: 1px solid var(--linha); }
+  .sec-topo { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; }
+  .sec-topo p { grid-column: 2; text-align: left; }
+  .jogo { grid-template-columns: 1fr; grid-template-areas: "txt" "deck" "placar"; }
+  .baralho-env { padding: 40px 14px 24px 0; max-width: 560px; }
+  .calcs { grid-template-columns: 1fr; }
+  .calc, .calc:nth-child(even) { padding: 32px 0 40px; border-left: 0; }
+  .cat { grid-template-columns: 1fr; gap: 14px; }
+  .cat-topo { position: static; padding-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .cat-pasta { display: none; }
+  .cat-topo p { margin: 0; max-width: none; }
+  .conf li { grid-template-columns: 48px 1fr; }
+  .conf li p { grid-column: 2; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  :root { --margem: 20px; }
+  .barra { height: 64px; }
+  .barra nav { display: none; }
+  .tema { margin-left: auto; }
+  .abre { padding: 44px 20px 40px; gap: 28px; }
+  .q-grande { width: 112px; height: 112px; }
+  .abre h1 { font-size: 44px; letter-spacing: -.05em; }
+  .ficha dd b { font-size: 26px; }
+  .ficha dd { font-size: 15px; }
+  .sec, #jogue { padding-top: 88px; }
+  .sec-topo { grid-template-columns: 36px minmax(0, 1fr); gap: 2px 10px; }
+  .sec-topo p { font-size: 14px; }
+  .titulo-grande { font-size: 40px; letter-spacing: -.045em; }
+  .jogo { padding-top: 28px; }
+  .jogo-txt .titulo-grande { font-size: 40px; letter-spacing: -.045em; }
+  .jogo-txt p:not(.titulo-grande) { margin-top: 14px; font-size: 17px; }
+  .baralho-env { padding: 28px 8px 22px 0; }
+  .carta { min-height: 0; border-radius: 24px; padding: 18px 18px 14px; }
+  .tras { border-radius: 24px; }
+  .tras.t1 { transform: translate(6px, 10px) rotate(2.5deg) scale(.97); }
+  .tras.t2 { transform: translate(-6px, 18px) rotate(-3deg) scale(.95); }
+  .c-topo { padding-bottom: 14px; margin-bottom: 18px; }
+  .c-topo img { width: 38px; height: 38px; border-radius: 10px; }
+  .c-num { font-size: 24px; }
+  .c-perg { font-size: 24px; margin-bottom: 18px; }
+  .c-perg.m { font-size: 21px; }
+  .c-perg.l { font-size: 17.5px; }
+  .c-op { font-size: 16px; min-height: 50px; }
+  .c-l { width: 30px; height: 30px; }
+  .c-bt { flex: 1 1 auto; padding: 0 16px; }
+  .c-pe .dica { display: none; }
+  .c-pe { justify-content: flex-end; padding-top: 10px; }
+  .c-fim .grande { font-size: 88px; }
+  .placar { margin-top: 12px; }
+  .pl-numeros b { font-size: 48px; }
+  .pl-numeros b small { font-size: 20px; }
+  .pixels { gap: 4px; }
+  .calc-topo h3 { font-size: 30px; }
+  .calc-topo img { width: 44px; height: 44px; border-radius: 11px; }
+  .calc-ver { padding: 0 14px; }
+  .calc-ver span { display: none; }
+  .d-grande .n { font-size: 80px; }
+  .med { grid-template-columns: 1fr; }
+  .med-tela { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; }
+  .med-tela img { width: 120px; }
+  .med-tela figcaption { margin: 0; }
+  .painel-tela { min-height: 320px; }
+  .painel-tela img { width: 180px; }
+  .painel-tela.duas img:first-child { left: calc(50% - 168px); }
+  .painel-tela.duas img:last-child { left: calc(50% - 8px); }
+
+  /* No celular o índice vira pastas (P2) */
+  .cats { display: none; }
+  .pastas {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 8px;
+    margin: 0 20px; padding: 32px 0 8px; list-style: none; border-top: 1.5px solid var(--texto);
+  }
+  .pastas li { display: flex; justify-content: center; min-width: 0; }
+  .pastas .ic { --ic: 92px; }
+  .pastas .pasta-ic { gap: 5px; padding: 11px; }
+  .pastas .pasta-ic.dois { gap: 8px; padding: 14px; }
+
+  .pasta-caixa .rot { margin-bottom: 4px; }
+  .pasta-caixa h2 { font-size: 36px; }
+  .pasta-desc { padding: 0 12px; margin-bottom: 20px; }
+  .pasta-painel { padding: 26px 14px 10px; border-radius: 36px; max-height: calc(100dvh - 260px); }
+  .pasta-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; }
+  .pasta-grade .ic { --ic: 76px; }
+  .pasta-grade .ic-nome { font-size: 13px; }
+  .pasta-x { top: auto; bottom: -68px; right: 50%; margin-right: -22px; }
+
+  .conf li { gap: 6px 16px; padding: 22px 0; grid-template-columns: 36px 1fr; }
+  .conf li b { font-size: 28px; }
+  .conf li p { font-size: 15px; }
+  .loja a span { font-size: 46px; }
+  .rodape { grid-template-columns: 1fr; margin-top: 88px; padding: 32px 20px 40px; }
+  .rodape nav { margin-left: -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001s !important; animation-delay: 0s !important; transition-duration: .001s !important; transition-delay: 0s !important; }
+  .js .onda-pronta .ic { opacity: 1; transform: none; }
+}
 </style>
-  </head>
-  <body>
-    <div class="sentinela" aria-hidden="true"></div>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-    <header class="topo"><div class="w">
-      <a class="marca" href="./"><svg viewBox="0 0 63 63" aria-hidden="true"><rect x="13" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="39" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="13" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="52" y="13" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="26" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="26" width="11" height="11" rx="2.4" fill="#FF6A1F"/><rect x="52" y="26" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="39" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="39" y="39" width="11" height="11" rx="2.4" fill="#FF6A1F"/><rect x="13" y="52" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="52" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="52" y="52" width="11" height="11" rx="2.4" fill="#FF6A1F"/></svg>Quintal Apps</a>
-      <nav aria-label="Principal"><a href="#calculadoras">Calculadoras</a><a href="#quizzes">Quizzes</a><a href="https://play.google.com/store/apps/developer?id=Quintal+Apps">Google Play</a><a href="mailto:quintalapps@gmail.com">Contato</a>
-        <button class="tema" type="button" aria-label="Trocar entre tema claro e escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 000-17z" fill="currentColor"/></svg></button>
-      </nav>
-    </div></header>
-    <main id="conteudo">
-      <section class="hero" aria-labelledby="titulo"><div class="w">
-        <svg class="q-grande" viewBox="0 0 63 63" aria-hidden="true"><rect class="ap" style="--o:0" x="0" y="0" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:1" x="13" y="0" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:2" x="26" y="0" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:3" x="39" y="0" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:4" x="52" y="0" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:1" x="0" y="13" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:2" x="13" y="13" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:3" x="26" y="13" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:4" x="39" y="13" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:5" x="52" y="13" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:2" x="0" y="26" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:3" x="13" y="26" width="11" height="11" rx="2.4"/><rect class="lj" style="--o:4" x="26" y="26" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:5" x="39" y="26" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:6" x="52" y="26" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:3" x="0" y="39" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:4" x="13" y="39" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:5" x="26" y="39" width="11" height="11" rx="2.4"/><rect class="lj" style="--o:6" x="39" y="39" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:7" x="52" y="39" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:4" x="0" y="52" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:5" x="13" y="52" width="11" height="11" rx="2.4"/><rect class="ti" style="--o:6" x="26" y="52" width="11" height="11" rx="2.4"/><rect class="ap" style="--o:7" x="39" y="52" width="11" height="11" rx="2.4"/><rect class="lj" style="--o:8" x="52" y="52" width="11" height="11" rx="2.4"/></svg>
-        <h1 id="titulo"><span class="sr">Quintal Apps: </span>Abriu, resolveu.</h1>
-        <p class="lead">Calculadoras e quizzes em português que fazem uma coisa só, e fazem bem.</p>
-        <div class="acoes"><a class="bt bt-play" href="https://play.google.com/store/apps/developer?id=Quintal+Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8c0-1 1.1-1.6 1.9-1.1l11.2 7.2c.8.5.8 1.7 0 2.2L8.4 20.3c-.8.5-1.9-.1-1.9-1.1z"/></svg>Baixar no Google Play</a><a class="lnk" href="#calculadoras">Conhecer os apps<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-        <div class="vitrine" aria-hidden="true">
-          <div class="grade"></div>
-          <div class="palco">
-            <div class="tela t2 e"><img src="assets/telas/palavra.webp" alt="" width="520" height="1156" loading="lazy" decoding="async" /></div>
-            <div class="tela t1 e" style="--tela-fundo:#15110d"><img src="assets/telas/contadia-escuro.webp" alt="" width="520" height="943" decoding="async" /></div>
-            <div class="tela t0"><img src="assets/telas/brasa-lista.webp" alt="" width="520" height="943" decoding="async" fetchpriority="high" /></div>
-            <div class="tela t1 d"><img src="assets/telas/rota.webp" alt="" width="520" height="1156" decoding="async" /></div>
-            <div class="tela t2 d"><img src="assets/telas/vo.webp" alt="" width="520" height="1156" loading="lazy" decoding="async" /></div>
-          </div>
+</head>
+<body>
+
+<header class="barra">
+  <a class="marca" href="./" aria-label="Quintal Apps, início">
+    <img class="logo-claro" src="assets/logo-horizontal.svg" alt="Quintal Apps" width="163" height="20">
+    <img class="logo-escuro" src="assets/logo-horizontal-negativo.svg" alt="Quintal Apps" width="163" height="20">
+  </a>
+  <nav aria-label="Seções">
+    <a href="#jogue"><i>01</i>Jogue</a>
+    <a href="#calculadoras"><i>02</i>Calculadoras</a>
+    <a href="#indice"><i>03</i>Índice</a>
+    <a href="#confianca"><i>04</i>Por que confiar</a>
+    <a href="#loja"><i>05</i>Google Play</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Trocar tema claro ou escuro">◐</button>
+</header>
+
+<main>
+  <section class="abre" aria-labelledby="titulo">
+    <svg class="q-grande" id="q-grande" viewBox="0 0 100 100" role="img" aria-label="Símbolo da Quintal Apps: a letra Q feita de quadradinhos">
+      <rect x="31.5" y="18.5" width="11" height="11" rx="2.42"/><rect x="44.5" y="18.5" width="11" height="11" rx="2.42"/><rect x="57.5" y="18.5" width="11" height="11" rx="2.42"/>
+      <rect x="18.5" y="31.5" width="11" height="11" rx="2.42"/><rect x="70.5" y="31.5" width="11" height="11" rx="2.42"/>
+      <rect x="18.5" y="44.5" width="11" height="11" rx="2.42"/><rect class="lj" x="44.5" y="44.5" width="11" height="11" rx="2.42"/><rect x="70.5" y="44.5" width="11" height="11" rx="2.42"/>
+      <rect x="18.5" y="57.5" width="11" height="11" rx="2.42"/><rect class="lj" x="57.5" y="57.5" width="11" height="11" rx="2.42"/>
+      <rect x="31.5" y="70.5" width="11" height="11" rx="2.42"/><rect x="44.5" y="70.5" width="11" height="11" rx="2.42"/><rect class="lj" x="70.5" y="70.5" width="11" height="11" rx="2.42"/>
+    </svg>
+    <h1 id="titulo"><span><i>Apps simples,</i></span><span><i>em português,</i></span><span><i>sem cadastro.</i></span></h1>
+  </section>
+
+  <dl class="ficha">
+    <div><dt>Apps</dt><dd><b>24</b>no índice</dd></div>
+    <div><dt>Calculadoras</dt><dd><b>4</b>para o dia a dia</dd></div>
+    <div><dt>Quizzes</dt><dd><b>20</b>com fonte em cada resposta</dd></div>
+    <div><dt>Estúdio</dt><dd>Quintal Apps, feito no Brasil</dd></div>
+  </dl>
+
+  <section class="sec" id="jogue" aria-labelledby="jogue-t">
+    <div class="sec-topo"><span class="sec-n">01</span><h2 id="jogue-t">Jogue agora</h2><p>Uma pergunta de cada quiz, com a explicação e a fonte.</p></div>
+    <div class="jogo linha-forte">
+      <div class="jogo-txt">
+        <p class="titulo-grande">Responda primeiro. Leia depois.</p>
+        <p>Cada carta é uma pergunta de verdade de um dos nossos <b>20 quizzes</b>. Responda, veja se acertou e de onde veio a resposta.</p>
+      </div>
+      <div class="baralho-env entra-carta">
+        <div class="baralho" id="baralho" aria-roledescription="baralho de perguntas" aria-label="Perguntas de amostra">
+          <div class="tras t2" aria-hidden="true"></div>
+          <div class="tras t1" aria-hidden="true"></div>
+          <article class="carta" id="carta" aria-live="polite"></article>
         </div>
-      </div></section>
+      </div>
+      <div class="placar revela" id="placar"></div>
+    </div>
+  </section>
 
-      <section class="bl" aria-labelledby="t-jeito"><div class="w">
-        <div class="cab"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="rv" id="t-jeito">Pequenos de propósito.</h2><p class="rv">Todos os apps seguem as mesmas regras, do primeiro ao vigésimo quarto.</p></div>
-        <div class="bento fatos">
-          <div class="cx grande rv"><p class="n num" aria-hidden="true" data-ate="24">24</p><h3><span class="sr">24 </span>apps feitos no Brasil, para Android.</h3><p class="t">Quatro calculadoras e vinte quizzes, todos em português.</p></div>
-          <div class="cx fato s3 rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M3 3l18 18"/><path pathLength="1" d="M8.5 15.5a5 5 0 017 0M5 12a10 10 0 013-2M13 8.6a10 10 0 016 3.4"/><path pathLength="1" d="M12 19h.01"/></svg><h3>Sem internet.</h3><p class="t">Calcula e joga offline.</p></div>
-          <div class="cx fato s3 rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle pathLength="1" cx="12" cy="8" r="3.5"/><path pathLength="1" d="M5 20c.6-4 3.5-6 7-6s6.4 2 7 6"/></svg><h3>Sem cadastro.</h3><p class="t">Abriu, usou.</p></div>
-          <div class="cx fato s3 rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect pathLength="1" x="7" y="3" width="10" height="18" rx="2.5"/><path pathLength="1" d="M11 18h2"/></svg><h3>Fica no aparelho.</h3><p class="t">O que você salva é só seu.</p></div>
-          <div class="cx fato s3 rv"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 9h16v11H4zM3 6.5h18V9H3z"/><path pathLength="1" d="M12 6.5V20"/><path pathLength="1" d="M12 6.5C9 6.5 8 3.5 10 3s2 3.5 2 3.5 0-4 2-3.5 1 3.5-2 3.5z"/></svg><h3>Gratuitos.</h3><p class="t">Com anúncios discretos.</p></div>
-        </div>
-      </div></section>
+  <section class="sec" id="calculadoras" aria-labelledby="calc-t">
+    <div class="sec-topo"><span class="sec-n">02</span><h2 id="calc-t">Calculadoras</h2><p>Escolha uma e mexa nos números: são as mesmas contas que os apps fazem.</p></div>
+    <div class="calcs-linha linha-forte revela" id="calcs-linha" role="tablist" aria-label="Escolha uma calculadora"></div>
+    <div class="calcs-palco revela">
+      <article class="calc" id="d-medidinha" role="tabpanel" aria-labelledby="aba-medidinha"></article>
+      <article class="calc" id="d-contadia" role="tabpanel" aria-labelledby="aba-contadia" hidden></article>
+      <article class="calc" id="d-obra" role="tabpanel" aria-labelledby="aba-obra-exata" hidden></article>
+      <article class="calc" id="d-brasa" role="tabpanel" aria-labelledby="aba-brasa-certa" hidden></article>
+    </div>
+  </section>
 
-      <section class="bl" id="calculadoras" aria-labelledby="t-calc"><div class="w">
-        <div class="cab"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="rv" id="t-calc">A conta certa, na hora certa.</h2><p class="rv">Da compra do churrasco ao galão de tinta. Telas reais, com dados de exemplo.</p></div>
-        <div class="bento">
-          <article class="cx tinta app larga s7 rv" id="cozinha" style="--c:#c2411b">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/brasa-certa.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Brasa Certa</h3><p>Cozinha e casa</p></div></div>
-              <p class="frase">Churrasco sem faltar nem sobrar.</p><p class="t">Diga quantas pessoas vão e receba a lista de compras, com quantidades e custo por pessoa.</p>
-              <ul class="lista"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Carnes, bebidas, carvão e gelo</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preços que você ajusta</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista pronta para compartilhar</li></ul>
-              <a class="priv" href="privacidade/#brasa-certa" aria-label="Política de privacidade do Brasa Certa">Privacidade</a></div>
-            <div class="tela"><img src="assets/telas/brasa-form.webp" alt="Tela Novo churrasco do Brasa Certa" width="520" height="943" loading="lazy" decoding="async" /></div>
-          </article>
-          <article class="cx tinta app s5 rv" id="medidas" style="--c:#1f7a6b">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/medidinha.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Medidinha</h3><p>Cozinha e casa</p></div></div>
-              <p class="frase">Xícara virou grama.</p><p class="t">Converte medidas de cozinha por ingrediente e ajusta a receita para mais ou menos porções.</p>
-              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.medidinha" aria-label="Disponível no Google Play: Medidinha">Disponível no Google Play</a><a class="priv" href="privacidade/#medidinha" aria-label="Política de privacidade do Medidinha">Privacidade</a></div></div>
-            <div class="tela"><img src="assets/telas/medidinha.webp" alt="Conversor da Medidinha: 2 xícaras de farinha são cerca de 254 g" width="520" height="943" loading="lazy" decoding="async" /></div>
-          </article>
-          <article class="cx tinta app s5 rv" id="datas" style="--c:#6760c3">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/contadia.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Contadia</h3><p>Datas e prazos</p></div></div>
-              <p class="frase">O dia certo, sem erro de conta.</p><p class="t">Dias entre datas, idade exata, dias úteis com feriados e contagem regressiva.</p>
-              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.contadia" aria-label="Disponível no Google Play: Contadia">Disponível no Google Play</a><a class="priv" href="privacidade/#contadia" aria-label="Política de privacidade do Contadia">Privacidade</a></div></div>
-            <div class="tela"><img src="assets/telas/contadia.webp" alt="Resultado do Contadia: 285 dias entre duas datas" width="520" height="943" loading="lazy" decoding="async" /></div>
-          </article>
-          <article class="cx tinta app larga s7 rv" id="obra" style="--c:#946300">
-            <div class="app-texto"><div class="app-topo"><img src="assets/icones/obra-exata.png" alt="" width="40" height="40" loading="lazy" /><div><h3>Obra Exata</h3><p>Obra e reforma</p></div></div>
-              <p class="frase">A compra certa para a obra.</p><p class="t">Tinta, piso e outros materiais por cômodo, já arredondados para as embalagens da loja.</p>
-              <ul class="lista"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cálculo por cômodo ou avulso</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Perda incluída na conta</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista da obra em um só lugar</li></ul>
-              <div class="links"><a class="loja" href="https://play.google.com/store/apps/details?id=com.quintalapps.obraexata" aria-label="Disponível no Google Play: Obra Exata">Disponível no Google Play</a><a class="priv" href="privacidade/#obra-exata" aria-label="Política de privacidade do Obra Exata">Privacidade</a></div></div>
-            <div class="tela"><img src="assets/telas/obra.webp" alt="Resultado do Obra Exata: 6,2 litros de tinta para a sala" width="520" height="943" loading="lazy" decoding="async" /></div>
-          </article>
-        </div>
-      </div></section>
+  <section class="sec" id="indice" aria-labelledby="ind-t">
+    <div class="sec-topo"><span class="sec-n">03</span><h2 id="ind-t">Índice</h2><p id="ind-dica">Toque num nome para abrir o app.</p></div>
+    <div class="cats" id="cats"></div>
+    <ul class="pastas onda-pronta" id="pastas"></ul>
+  </section>
 
-      <section class="bl" id="quizzes" aria-labelledby="t-quiz"><div class="w">
-        <div class="cab"><span class="px" aria-hidden="true"><i></i><i></i><i></i></span><h2 class="rv" id="t-quiz">Rodadas curtas e uma boa história para contar.</h2><p class="rv">Ajudas opcionais e uma explicação, com a fonte, em cada resposta.</p>
-          <p class="selo-q rv"><strong class="num">20 quizzes</strong><span>Em português e sem internet.</span></p></div>
-        <div class="filtros rv" role="group" aria-label="Filtrar quizzes por assunto"><button type="button" class="chip" data-f="todos" aria-pressed="true">Todos <span class="n num">20</span></button><button type="button" class="chip" data-f="palavras" aria-pressed="false">Palavras <span class="n num">4</span></button><button type="button" class="chip" data-f="brasil" aria-pressed="false">Brasil <span class="n num">7</span></button><button type="button" class="chip" data-f="mundo" aria-pressed="false">Mundo e ciência <span class="n num">5</span></button><button type="button" class="chip" data-f="biblia" aria-pressed="false">Bíblia <span class="n num">2</span></button><button type="button" class="chip" data-f="transito" aria-pressed="false">Trânsito <span class="n num">2</span></button></div>
-        <p class="sr" id="qz-estado" role="status" aria-live="polite"></p>
-        <div class="qzs rv" id="qzs">
-          <a class="qz" href="quiz-da-palavra/" data-g="palavras"><img src="assets/icones/quiz-da-palavra.png" alt="" width="56" height="56" loading="lazy" /><h3>Quiz da Palavra</h3><p>Quanto você sabe da Palavra?</p></a>
-          <a class="qz" href="rota-brasil/" data-g="brasil"><img src="assets/icones/rota-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Rota Brasil</h3><p>Quanto você conhece do Brasil?</p></a>
-          <a class="qz" href="ja-dizia-a-vo/" data-g="palavras"><img src="assets/icones/ja-dizia-a-vo.png" alt="" width="56" height="56" loading="lazy" /><h3>Já Dizia a Vó</h3><p>Você sabe o final?</p></a>
-          <a class="qz" href="pega-o-erro/" data-g="palavras"><img src="assets/icones/pega-o-erro.png" alt="" width="56" height="56" loading="lazy" /><h3>Pega o Erro</h3><p>Ache o erro de português.</p></a>
-          <a class="qz" href="qual-e-a-bandeira/" data-g="mundo"><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="56" height="56" loading="lazy" /><h3>Qual é a Bandeira?</h3><p>Quantas bandeiras você conhece?</p></a>
-          <a class="qz" href="fauna-do-brasil/" data-g="brasil"><img src="assets/icones/fauna-do-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Fauna do Brasil</h3><p>Que animal é este?</p></a>
-          <a class="qz" href="brasil-no-tempo/" data-g="brasil"><img src="assets/icones/brasil-no-tempo.png" alt="" width="56" height="56" loading="lazy" /><h3>Brasil no Tempo</h3><p>Qual veio primeiro?</p></a>
-          <a class="qz" href="culinaria-do-brasil/" data-g="brasil"><img src="assets/icones/culinaria-do-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Culinária do Brasil</h3><p>De onde é este prato?</p></a>
-          <a class="qz" href="mito-ou-verdade/" data-g="mundo"><img src="assets/icones/mito-ou-verdade.png" alt="" width="56" height="56" loading="lazy" /><h3>Mito ou Verdade</h3><p>Mito ou verdade?</p></a>
-          <a class="qz" href="bola-na-memoria/" data-g="brasil"><img src="assets/icones/bola-na-memoria.png" alt="" width="56" height="56" loading="lazy" /><h3>Bola na Memória</h3><p>Onde ficou o par?</p></a>
-          <a class="qz" href="simulado-cnh/" data-g="transito"><img src="assets/icones/simulado-cnh.png" alt="" width="56" height="56" loading="lazy" /><h3>Simulado CNH</h3><p>30 questões em 60 minutos.</p></a>
-          <a class="qz" href="esta-na-biblia/" data-g="biblia"><img src="assets/icones/esta-na-biblia.png" alt="" width="56" height="56" loading="lazy" /><h3>Está na Bíblia?</h3><p>Está na Bíblia ou não?</p></a>
-          <a class="qz" href="quem-e-biblia/" data-g="biblia"><img src="assets/icones/quem-e-biblia.png" alt="" width="56" height="56" loading="lazy" /><h3>Quem é?</h3><p>Quem está falando?</p></a>
-          <a class="qz" href="placas-de-transito/" data-g="transito"><img src="assets/icones/placas-de-transito.png" alt="" width="56" height="56" loading="lazy" /><h3>Placas de Trânsito</h3><p>Quantas placas você reconhece?</p></a>
-          <a class="qz" href="tabela-periodica/" data-g="mundo"><img src="assets/icones/tabela-periodica.png" alt="" width="56" height="56" loading="lazy" /><h3>Tabela Periódica</h3><p>Onde fica este elemento?</p></a>
-          <a class="qz" href="ingles-palavras/" data-g="palavras"><img src="assets/icones/ingles-palavras.png" alt="" width="56" height="56" loading="lazy" /><h3>Inglês: Palavras</h3><p>Monte a palavra em inglês.</p></a>
-          <a class="qz" href="capitais-do-mundo/" data-g="mundo"><img src="assets/icones/capitais-do-mundo.png" alt="" width="56" height="56" loading="lazy" /><h3>Capitais do Mundo</h3><p>Qual é o país desta capital?</p></a>
-          <a class="qz" href="folclore-do-brasil/" data-g="brasil"><img src="assets/icones/folclore-do-brasil.png" alt="" width="56" height="56" loading="lazy" /><h3>Folclore do Brasil</h3><p>Cada coisa no seu grupo.</p></a>
-          <a class="qz" href="constituicao-quiz/" data-g="brasil"><img src="assets/icones/constituicao-quiz.png" alt="" width="56" height="56" loading="lazy" /><h3>Constituição</h3><p>Complete o artigo.</p></a>
-          <a class="qz" href="corpo-humano/" data-g="mundo"><img src="assets/icones/corpo-humano.png" alt="" width="56" height="56" loading="lazy" /><h3>Corpo Humano</h3><p>Toque na parte certa.</p></a>
-        </div>
-      </div></section>
+  <section class="sec conf revela" id="confianca" aria-labelledby="conf-t">
+    <div class="sec-topo"><span class="sec-n">04</span><h2 id="conf-t">Por que confiar</h2><p>Simples por dentro também.</p></div>
+    <ol>
+      <li><span>04.1</span><b>Sem conta, sem cadastro.</b><p>Nenhum app pede e-mail, senha ou nome. Abriu, usou.</p></li>
+      <li><span>04.2</span><b>Funciona sem internet.</b><p>Tudo vem dentro do app: no ônibus, na fila ou no modo avião.</p></li>
+      <li><span>04.3</span><b>Fonte em cada resposta.</b><p>Todo quiz mostra de onde veio a informação, como a lei, o dicionário ou o órgão oficial.</p></li>
+      <li><span>04.4</span><b>Seus dados ficam no aparelho.</b><p>Recordes, receitas e listas não saem do seu celular.</p></li>
+    </ol>
+  </section>
 
-      <section class="bl fecho" aria-labelledby="t-fim"><div class="w">
-        <div class="icones" aria-hidden="true"><img src="assets/icones/brasa-certa.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/medidinha.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/contadia.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/obra-exata.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/quiz-da-palavra.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/rota-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/ja-dizia-a-vo.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/pega-o-erro.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/qual-e-a-bandeira.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/fauna-do-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/brasil-no-tempo.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/culinaria-do-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/mito-ou-verdade.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/bola-na-memoria.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/simulado-cnh.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/esta-na-biblia.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/quem-e-biblia.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/placas-de-transito.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/tabela-periodica.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/ingles-palavras.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/capitais-do-mundo.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/folclore-do-brasil.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/constituicao-quiz.png" alt="" width="64" height="64" loading="lazy" /><img src="assets/icones/corpo-humano.png" alt="" width="64" height="64" loading="lazy" /></div>
-        <h2 class="rv" id="t-fim">Pequenos no tamanho.<br />Grandes no dia a dia.</h2>
-        <p class="rv">Vinte e quatro apps feitos no Brasil, para Android.</p>
-        <div class="acoes rv"><a class="bt bt-play" href="https://play.google.com/store/apps/developer?id=Quintal+Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.8c0-1 1.1-1.6 1.9-1.1l11.2 7.2c.8.5.8 1.7 0 2.2L8.4 20.3c-.8.5-1.9-.1-1.9-1.1z"/></svg>Todos os apps no Google Play</a><a class="lnk" href="mailto:quintalapps@gmail.com">Fale com a gente<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
-      </div></section>
-    </main>
-    <footer><div class="w">
-      <a class="marca" href="./"><svg viewBox="0 0 63 63" aria-hidden="true"><rect x="13" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="39" y="0" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="13" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="52" y="13" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="26" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="26" width="11" height="11" rx="2.4" fill="#FF6A1F"/><rect x="52" y="26" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="0" y="39" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="39" y="39" width="11" height="11" rx="2.4" fill="#FF6A1F"/><rect x="13" y="52" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="26" y="52" width="11" height="11" rx="2.4" fill="currentColor"/><rect x="52" y="52" width="11" height="11" rx="2.4" fill="#FF6A1F"/></svg>Quintal Apps</a>
-      <nav aria-label="Políticas"><a href="privacidade/">Política de privacidade</a><a href="termos/">Termos de uso</a><a href="mailto:quintalapps@gmail.com">Contato</a></nav>
-      <span>© 2026 Quintal Apps</span>
-    </div></footer>
-    <script>
-      (function () {
-        var r = document.documentElement;
-        var barras = document.querySelectorAll('meta[name="theme-color"]');
+  <section class="sec loja revela" id="loja" aria-labelledby="loja-t">
+    <div class="sec-topo"><span class="sec-n">05</span><h2 id="loja-t">Onde baixar</h2><p>Todos os apps na mesma página da loja.</p></div>
+    <div class="loja-in">
+      <a href="https://play.google.com/store/apps/developer?id=Quintal+Apps" target="_blank" rel="noopener">
+        <span>Na <em>Google Play</em></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a>
+      <p>Abra a página do desenvolvedor e escolha o app.</p>
+    </div>
+  </section>
+</main>
 
-        // Tema: mesma chave das páginas de texto. A troca é um crossfade, para o brilho não mudar de uma vez.
-        document.querySelector('.tema').addEventListener('click', function () {
-          var escuro = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-          function troca() {
-            r.dataset.theme = escuro ? 'light' : 'dark';
-            try { localStorage.setItem('tema', r.dataset.theme); } catch (e) {}
-            for (var i = 0; i < barras.length; i++) barras[i].content = escuro ? '#f5f5f7' : '#000000';
-          }
-          if (document.startViewTransition) document.startViewTransition(troca); else troca();
-        });
+<footer class="rodape">
+  <div>
+    <img class="logo-claro" src="assets/logo-horizontal.svg" alt="Quintal Apps" width="163" height="20">
+    <img class="logo-escuro" src="assets/logo-horizontal-negativo.svg" alt="Quintal Apps" width="163" height="20">
+    <p>Um estúdio brasileiro de apps simples.</p>
+  </div>
+  <nav aria-label="Rodapé">
+    <a href="/privacidade/">Privacidade</a>
+    <a href="/termos/">Termos</a>
+    <a href="mailto:quintalapps@gmail.com">Contato</a>
+  </nav>
+</footer>
 
-        // Filtro dos quizzes: sem biblioteca. Sem JS tudo aparece (Todos).
-        (function () {
-          var blocos = [].slice.call(document.querySelectorAll('.qz'));
-          var chips = [].slice.call(document.querySelectorAll('.chip'));
-          var estado = document.getElementById('qz-estado');
-          var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          chips.forEach(function (c) {
-            c.addEventListener('click', function () {
-              var f = c.dataset.f, n = 0;
-              chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
-              blocos.forEach(function (b) {
-                var ok = f === 'todos' || b.dataset.g === f;
-                if (ok) n++;
-                if (ok && b.hidden) {
-                  b.classList.add('sai'); b.hidden = false;
-                  requestAnimationFrame(function () { requestAnimationFrame(function () { b.classList.remove('sai'); }); });
-                } else if (!ok && !b.hidden) {
-                  b.classList.add('sai');
-                  setTimeout(function () { if (b.classList.contains('sai')) b.hidden = true; }, calmo ? 0 : 180);
-                } else if (ok) { b.classList.remove('sai'); }
-              });
-              estado.textContent = n + (n === 1 ? ' quiz' : ' quizzes') + ' em ' + c.firstChild.textContent.trim();
-            });
-          });
-        })();
+<div class="flutua" id="flutua" aria-hidden="true"></div>
 
-        if (!('IntersectionObserver' in window)) return;
+<dialog class="pasta" id="pasta" aria-labelledby="pasta-t">
+  <div class="pasta-fundo"></div>
+  <div class="pasta-caixa">
+    <button class="pasta-x" type="button" aria-label="Fechar pasta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="rot" id="pasta-rot"></p>
+    <h2 id="pasta-t" tabindex="-1"></h2>
+    <p class="pasta-desc" id="pasta-desc"></p>
+    <div class="pasta-painel"><ul class="pasta-grade" id="pasta-grade"></ul></div>
+  </div>
+</dialog>
 
-        // Cabeçalho ganha vidro e linha só depois que a página sai do topo.
-        var topo = document.querySelector('.topo');
-        new IntersectionObserver(function (e) { topo.classList.toggle('rolou', !e[0].isIntersecting); })
-          .observe(document.querySelector('.sentinela'));
+<noscript>
+<section class="sem-js" aria-labelledby="sem-js-t">
+<h2 id="sem-js-t">Os 24 apps</h2>
+<ul>
+<li><strong>Brasa Certa</strong>: Churrasco sem faltar nem sobrar. <a href="/privacidade/#brasa-certa">Privacidade</a></li>
+<li><strong>Medidinha</strong>: Xícara virou grama. <a href="https://play.google.com/store/apps/details?id=com.quintalapps.medidinha">Google Play</a> · <a href="/privacidade/#medidinha">Privacidade</a></li>
+<li><strong>Contadia</strong>: O dia certo, sem erro de conta. <a href="https://play.google.com/store/apps/details?id=com.quintalapps.contadia">Google Play</a> · <a href="/privacidade/#contadia">Privacidade</a></li>
+<li><strong>Obra Exata</strong>: A compra certa para a obra. <a href="https://play.google.com/store/apps/details?id=com.quintalapps.obraexata">Google Play</a> · <a href="/privacidade/#obra-exata">Privacidade</a></li>
+<li><strong>Já Dizia a Vó</strong>: Você sabe o final? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo">Google Play</a> · <a href="/privacidade/#ja-dizia-a-vo">Privacidade</a></li>
+<li><strong>Pega o Erro</strong>: Ache o erro de português. <a href="https://play.google.com/store/apps/details?id=com.quintalapps.pegaoerro">Google Play</a> · <a href="/privacidade/#pega-o-erro">Privacidade</a></li>
+<li><strong>Inglês: Palavras</strong>: Monte a palavra em inglês. <a href="/privacidade/#ingles-palavras">Privacidade</a></li>
+<li><strong>Rota Brasil</strong>: Quanto você conhece do Brasil? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.rotabrasil">Google Play</a> · <a href="/privacidade/#rota-brasil">Privacidade</a></li>
+<li><strong>Fauna do Brasil</strong>: Que animal é este? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.faunadobrasil">Google Play</a> · <a href="/privacidade/#fauna-do-brasil">Privacidade</a></li>
+<li><strong>Brasil no Tempo</strong>: Qual veio primeiro? <a href="/privacidade/#brasil-no-tempo">Privacidade</a></li>
+<li><strong>Culinária do Brasil</strong>: De onde é este prato? <a href="/privacidade/#culinaria-do-brasil">Privacidade</a></li>
+<li><strong>Bola na Memória</strong>: Onde ficou o par? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.bolanamemoria">Google Play</a> · <a href="/privacidade/#bola-na-memoria">Privacidade</a></li>
+<li><strong>Folclore do Brasil</strong>: Cada coisa no seu grupo. <a href="/privacidade/#folclore-do-brasil">Privacidade</a></li>
+<li><strong>Constituição</strong>: Complete o artigo. <a href="/privacidade/#constituicao-quiz">Privacidade</a></li>
+<li><strong>Qual é a Bandeira?</strong>: Quantas bandeiras você conhece? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.qualeabandeira">Google Play</a> · <a href="/privacidade/#qual-e-a-bandeira">Privacidade</a></li>
+<li><strong>Mito ou Verdade</strong>: Mito ou verdade? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.mitoouverdade">Google Play</a> · <a href="/privacidade/#mito-ou-verdade">Privacidade</a></li>
+<li><strong>Tabela Periódica</strong>: Onde fica este elemento? <a href="/privacidade/#tabela-periodica">Privacidade</a></li>
+<li><strong>Capitais do Mundo</strong>: Qual é o país desta capital? <a href="/privacidade/#capitais-do-mundo">Privacidade</a></li>
+<li><strong>Corpo Humano</strong>: Toque na parte certa. <a href="/privacidade/#corpo-humano">Privacidade</a></li>
+<li><strong>Quiz da Palavra</strong>: Quanto você sabe da Palavra? <a href="https://play.google.com/store/apps/details?id=com.quintalapps.quizdapalavra">Google Play</a> · <a href="/privacidade/#quiz-da-palavra">Privacidade</a></li>
+<li><strong>Está na Bíblia?</strong>: Está na Bíblia ou não? <a href="/privacidade/#esta-na-biblia">Privacidade</a></li>
+<li><strong>Quem é?</strong>: Quem está falando? <a href="/privacidade/#quem-e-biblia">Privacidade</a></li>
+<li><strong>Simulado CNH</strong>: 30 questões em 60 minutos. <a href="/privacidade/#simulado-cnh">Privacidade</a></li>
+<li><strong>Placas de Trânsito</strong>: Quantas placas você reconhece? <a href="/privacidade/#placas-de-transito">Privacidade</a></li>
+</ul>
+</section>
+</noscript>
 
-        if (!r.classList.contains('anima')) return;
-        try {
-          // Quem entra junto entra em onda, em ordem de leitura, com passos que encolhem.
-          // A fila continua entre chamadas do observer (a rolagem suave entrega os blocos quadro a quadro)
-          // e recomeça do zero depois de uma pausa; nenhum bloco espera mais de 360ms.
-          var passos = [80, 60, 50, 40, 30, 25, 20], fila = -1e9, k = 0;
-          function agenda() {
-            var agora = performance.now();
-            if (fila < agora - 120) { k = 0; fila = agora; return 0; }
-            fila = Math.min(Math.max(agora, fila + passos[Math.min(k++, passos.length - 1)]), agora + 360);
-            return Math.round(fila - agora);
-          }
-          var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-              if (!e.isIntersecting) return;
-              var el = e.target;
-              var d = agenda();
-              el.style.setProperty('--d', d + 'ms');
-              el.classList.add('rv-on');
-              io.unobserve(el);
-              var n = el.querySelector('[data-ate]');
-              if (n) conta(n, d + 150);
-            });
-          }, { rootMargin: '0px 0px -8% 0px' });
-          var rvs = document.querySelectorAll('.rv');
-          for (var i = 0; i < rvs.length; i++) io.observe(rvs[i]);
+<script src="assets/dados.js"></script>
+<script src="assets/modal.js"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = window.QUINTAL;
+  var APPS = Q.apps;
+  var B = '';
+  var porId = {};
+  APPS.forEach(function (a) { porId[a.id] = a; });
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.2,.8,.2,1)';
+  var $ = function (s) { return document.querySelector(s); };
+  function escuro() {
+    var t = document.documentElement.dataset.theme;
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dois(n) { return (n < 10 ? '0' : '') + n; }
+  function porCat(nome) { return APPS.filter(function (a) { return a.categoria === nome; }); }
+  var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var NAO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke-width="1.8" opacity=".45"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/></svg>';
 
-          // Grade de ícones: onda diagonal com atrasos que encolhem (raiz quadrada da distância ao canto).
-          var grade = document.querySelector('.icones');
-          var icones = grade.querySelectorAll('img');
-          for (var j = 0; j < icones.length; j++) {
-            var t = (j % 7 + Math.floor(j / 7)) / 7;
-            icones[j].style.setProperty('--d', Math.round(440 * Math.sqrt(t)) + 'ms');
-          }
-          var io2 = new IntersectionObserver(function (es) {
-            if (!es[0].isIntersecting) return;
-            grade.classList.add('rv-on');
-            io2.disconnect();
-          }, { rootMargin: '0px 0px -8% 0px' });
-          io2.observe(grade);
+  /* ---------- Q que se monta (P5) ---------- */
+  var qg = document.getElementById('q-grande');
+  var rects = qg.querySelectorAll('rect');
+  function espalha() {
+    rects.forEach(function (r, i) {
+      var ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 60;
+      r.style.setProperty('--x', (Math.cos(ang) * dist).toFixed(1) + 'px');
+      r.style.setProperty('--y', (Math.sin(ang) * dist).toFixed(1) + 'px');
+      r.style.setProperty('--r', (Math.random() * 180 - 90).toFixed(0) + 'deg');
+      r.style.setProperty('--i', r.classList.contains('lj') ? 13 + i * .3 : i);
+    });
+  }
+  espalha();
+  qg.addEventListener('click', function () { espalha(); qg.classList.toggle('de-novo'); });
 
-          var n14 = document.querySelector('[data-ate]');
-          if (n14) n14.textContent = '0';
-        } catch (e) {
-          r.classList.remove('anima');
-        }
+  /* ---------- 01 · Baralho (P4) ---------- */
+  var respostas = {}; // id -> opção escolhida na primeira tentativa (vale para o baralho e para a janela do app)
+  var ORDEM = ['ja-dizia-a-vo', 'qual-e-a-bandeira', 'rota-brasil', 'pega-o-erro', 'corpo-humano', 'mito-ou-verdade', 'capitais-do-mundo', 'esta-na-biblia', 'placas-de-transito', 'culinaria-do-brasil', 'tabela-periodica', 'simulado-cnh', 'ingles-palavras', 'folclore-do-brasil', 'quiz-da-palavra', 'bola-na-memoria', 'brasil-no-tempo', 'constituicao-quiz', 'quem-e-biblia', 'fauna-do-brasil'].map(function (id) { return porId[id]; });
+  var pos = 0;
+  var placar = $('#placar');
+  placar.innerHTML = '<div class="pl-numeros"><div><span class="rot">Acertos</span><b id="pl-certas">0</b></div>' +
+    '<div><span class="rot">Respondidas</span><b id="pl-feitas">0<small>/' + ORDEM.length + '</small></b></div></div>' +
+    '<div class="pixels" role="img" id="pixels">' + ORDEM.map(function (a) { return '<i class="px" style="--cor:' + a.cor + '"></i>'; }).join('') + '</div>' +
+    '<p class="pl-frase" id="pl-frase">Responda para pontuar. Cada quadradinho é um quiz.</p>';
+  var pxs = placar.querySelectorAll('.px');
+  function atualizaPlacar(novo) {
+    var feitas = 0, certas = 0;
+    ORDEM.forEach(function (a, i) {
+      var px = pxs[i], r = respostas[a.id];
+      px.classList.remove('ok', 'nao', 'agora');
+      if (r != null) { feitas++; if (r === a.amostra.certa) { certas++; px.classList.add('ok'); } else px.classList.add('nao'); }
+      if (i === pos && r == null) px.classList.add('agora');
+      if (novo === a.id && !reduz) { px.classList.remove('novo'); void px.offsetWidth; px.classList.add('novo'); }
+    });
+    var bc = $('#pl-certas'), bf = $('#pl-feitas');
+    bc.textContent = certas;
+    bf.innerHTML = feitas + '<small>/' + ORDEM.length + '</small>';
+    if (novo && !reduz) [bc, bf].forEach(function (b) { b.classList.remove('pula'); void b.offsetWidth; b.classList.add('pula'); });
+    $('#pl-frase').textContent = feitas === 0 ? 'Responda para pontuar. Cada quadradinho é um quiz.'
+      : feitas === ORDEM.length ? 'Baralho completo: ' + certas + ' de ' + ORDEM.length + '.'
+      : 'Faltam ' + (ORDEM.length - feitas) + (ORDEM.length - feitas === 1 ? ' pergunta.' : ' perguntas.');
+    $('#pixels').setAttribute('aria-label', certas + ' acertos em ' + feitas + ' perguntas respondidas, de ' + ORDEM.length);
+  }
 
-        // Contagem do "24": uma vez, com ease-out, em números de largura fixa.
-        function conta(el, atraso) {
-          var fim = +el.dataset.ate, ini = null;
-          setTimeout(function () {
-            requestAnimationFrame(function passo(agora) {
-              if (ini === null) ini = agora;
-              var p = Math.min(1, (agora - ini) / 1000);
-              el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3)));
-              if (p < 1) requestAnimationFrame(passo);
-            });
-          }, atraso);
-        }
-      })();
-    </script>
-    <!-- Cloudflare Web Analytics: conta visitas sem cookies e sem identificar quem visita -->
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "265825ff74244649847b16c26c638b3e"}'></script>
-  </body>
+  var carta = $('#carta'), baralho = $('#baralho'), tras = baralho.querySelectorAll('.tras');
+  function tamanho(t) { return t.length > 150 ? ' l' : t.length > 80 ? ' m' : ''; }
+  function cartaHTML(a, i) {
+    var am = a.amostra;
+    return '<header class="c-topo"><img src="' + B + a.icone + '" alt="" width="44" height="44"><div class="c-app"><b>' + esc(a.nome) + '</b><span>' + esc(a.categoria) + '</span></div>' +
+      '<span class="c-num" aria-label="Pergunta ' + (i + 1) + ' de ' + ORDEM.length + '">' + dois(i + 1) + '<i>/' + ORDEM.length + '</i></span></header>' +
+      '<h3 class="c-perg' + tamanho(am.pergunta) + '">' + esc(am.pergunta) + '</h3>' +
+      '<ol class="c-ops">' + am.opcoes.map(function (o, j) {
+        return '<li><button type="button" class="c-op" data-i="' + j + '"><span class="c-l">' + 'ABCD'[j] + '</span><span>' + esc(o) + '</span><span class="c-i">' + (j === am.certa ? OK : NAO) + '</span></button></li>';
+      }).join('') + '</ol>' +
+      '<div class="c-res"><div><p class="c-ver"></p><p class="c-exp">' + esc(am.explicacao) + '</p><p class="c-fonte"><span>Fonte</span>' + esc(am.fonte) + '</p>' +
+      '<div class="c-acoes"><a class="c-bt branco" href="#' + a.id + '" data-app="' + a.id + '">Conhecer o ' + esc(a.nome) + '</a>' +
+      '<button type="button" class="c-bt vidro" data-acao="proxima">' + (i < ORDEM.length - 1 ? 'Próxima' : 'Ver placar') + SETA + '</button></div></div></div>' +
+      '<footer class="c-pe"><span class="dica">Tecle 1 a 4 para responder</span><button type="button" class="c-pular" data-acao="proxima">Pular' + CHEV + '</button></footer>';
+  }
+  function fimHTML() {
+    var certas = ORDEM.filter(function (a) { return respostas[a.id] === a.amostra.certa; }).length;
+    var feitas = ORDEM.filter(function (a) { return respostas[a.id] != null; }).length;
+    var total = ORDEM.length, puladas = total - feitas;
+    var frase = feitas === 0 ? 'Você passou pelo baralho todo sem responder. Que tal tentar agora?'
+      : puladas > 0 ? 'Você pulou ' + puladas + (puladas === 1 ? ' pergunta' : ' perguntas') + '. Jogue de novo para tentar todas, ou veja o índice logo abaixo.'
+      : certas >= 15 ? 'Mandou muito bem. Nos apps tem rodadas inteiras esperando por você.'
+      : certas >= 8 ? 'Bom placar. Nos apps você joga rodadas inteiras e vê a fonte de cada resposta.'
+      : 'Nos apps dá para treinar por tema e por dificuldade, com a fonte de cada resposta.';
+    var base = feitas > 0 && puladas > 0 ? feitas : total;
+    return '<p class="rot" style="color:rgba(255,255,255,.75);margin:0">Fim do baralho</p><p class="grande">' + certas + '<span> de ' + base + (base < total ? (base === 1 ? ' respondida' : ' respondidas') : '') + '</span></p><p>' + frase + '</p>' +
+      '<div class="c-acoes" style="margin-top:0"><button type="button" class="c-bt branco" data-acao="reiniciar">Jogar de novo</button><a class="c-bt vidro" href="#indice">Ver o índice' + SETA + '</a></div>';
+  }
+  function pintaTras() {
+    var n1 = ORDEM[pos + 1], n2 = ORDEM[pos + 2];
+    tras[1].style.setProperty('--cor', n1 ? n1.cor : '#15161A');
+    tras[0].style.setProperty('--cor', n2 ? n2.cor : '#15161A');
+    tras[1].style.opacity = pos < ORDEM.length ? '' : '0';
+    tras[0].style.opacity = pos < ORDEM.length - 1 ? '' : '0';
+  }
+  function mostra(chegando) {
+    carta.classList.remove('chega', 'c-fim');
+    if (pos >= ORDEM.length) {
+      carta.style.setProperty('--cor', '#15161A');
+      carta.classList.add('c-fim');
+      carta.innerHTML = fimHTML();
+    } else {
+      var a = ORDEM[pos];
+      carta.style.setProperty('--cor', a.cor);
+      carta.innerHTML = cartaHTML(a, pos);
+      if (respostas[a.id] != null) responde(respostas[a.id], true);
+    }
+    pintaTras();
+    if (chegando && !reduz) { void carta.offsetWidth; carta.classList.add('chega'); }
+    atualizaPlacar();
+  }
+  function responde(i, jaEra) {
+    var a = ORDEM[pos], am = a.amostra, ok = i === am.certa;
+    carta.querySelectorAll('.c-op').forEach(function (b) {
+      var j = +b.dataset.i; b.disabled = true;
+      if (j === am.certa) b.classList.add('certa'); else if (j === i) b.classList.add('errada'); else b.classList.add('apaga');
+      if (jaEra) b.style.animation = 'none';
+    });
+    carta.querySelector('.c-ver').textContent = ok ? 'Acertou!' : 'Quase. A certa é a ' + 'ABCD'[am.certa] + '.';
+    carta.querySelector('.c-res').classList.add('aberto');
+    carta.querySelector('.c-pe').style.display = 'none';
+    if (!jaEra) {
+      respostas[a.id] = i; atualizaPlacar(a.id);
+      setTimeout(function () { var p = carta.querySelector('[data-acao=proxima]'); if (p && carta.contains(document.activeElement)) p.focus({ preventScroll: true }); }, 60);
+    }
+  }
+  function proxima(dir) {
+    if (pos >= ORDEM.length) return;
+    if (!reduz) {
+      var voa = carta.cloneNode(true);
+      voa.removeAttribute('id'); voa.removeAttribute('aria-live'); voa.setAttribute('aria-hidden', 'true');
+      voa.querySelectorAll('[data-app]').forEach(function (x) { x.removeAttribute('data-app'); });
+      voa.classList.remove('chega'); voa.classList.add('voando'); if (dir > 0) voa.classList.add('dir');
+      voa.style.transform = carta.style.transform || '';
+      baralho.appendChild(voa);
+      setTimeout(function () { voa.remove(); }, 600);
+    }
+    carta.style.transform = '';
+    var tinhaFoco = baralho.contains(document.activeElement);
+    pos++; mostra(true);
+    var foco = carta.querySelector('.c-op, [data-acao=reiniciar]');
+    if (foco && tinhaFoco) foco.focus({ preventScroll: true });
+  }
+  carta.addEventListener('click', function (e) {
+    var op = e.target.closest('.c-op');
+    if (op && !op.disabled) { responde(+op.dataset.i); return; }
+    var ac = e.target.closest('[data-acao]'); if (!ac) return;
+    if (ac.dataset.acao === 'proxima') proxima(-1);
+    if (ac.dataset.acao === 'reiniciar') { respostas = {}; pos = 0; mostra(true); carta.querySelector('.c-op').focus({ preventScroll: true }); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (QModal.aberto() || pasta.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    var r = baralho.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (pos >= ORDEM.length) return;
+    var a = ORDEM[pos], k = e.key.toLowerCase(), m = { '1': 0, '2': 1, '3': 2, '4': 3 }[k];
+    if (m != null && respostas[a.id] == null) { e.preventDefault(); responde(m); }
+    else if (k === 'arrowright' && !document.activeElement.closest('dialog')) { e.preventDefault(); proxima(-1); }
+  });
+  /* Arrastar a carta para o lado passa para a próxima (toque) */
+  (function () {
+    var x0 = null, y0 = 0, dx = 0, arrastando = false;
+    carta.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || pos >= ORDEM.length) return; x0 = e.clientX; y0 = e.clientY; dx = 0; arrastando = false; });
+    carta.addEventListener('pointermove', function (e) {
+      if (x0 == null) return;
+      dx = e.clientX - x0;
+      if (!arrastando && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - y0)) { arrastando = true; carta.style.transition = 'none'; try { carta.setPointerCapture(e.pointerId); } catch (er) {} }
+      if (arrastando) carta.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 22) + 'deg)';
+    });
+    function solta() {
+      if (x0 == null) return; x0 = null;
+      if (!arrastando) return;
+      carta.style.transition = '';
+      if (Math.abs(dx) > 90) proxima(dx > 0 ? 1 : -1);
+      else { carta.style.transition = 'transform .45s cubic-bezier(.34,1.4,.5,1)'; carta.style.transform = ''; setTimeout(function () { carta.style.transition = ''; }, 460); }
+      arrastando = false;
+    }
+    carta.addEventListener('pointerup', solta); carta.addEventListener('pointercancel', solta);
+    carta.addEventListener('click', function (e) { if (Math.abs(dx) > 12) { e.stopPropagation(); e.preventDefault(); dx = 0; } }, true);
+  })();
+  /* Resposta dada na janela do app também conta no placar (só a primeira tentativa) */
+  document.addEventListener('qm:resposta', function (e) {
+    var id = e.detail.id;
+    var a = porId[id];
+    if (!a || ORDEM.indexOf(a) < 0 || respostas[id] != null) return;
+    respostas[id] = e.detail.i;
+    atualizaPlacar(id);
+    if (ORDEM[pos] === a) responde(e.detail.i, true);
+  });
+
+  /* ---------- 02 · Calculadoras: abas compactas + a escolhida funcionando ---------- */
+  (function () {
+    var PAINEL = { 'medidinha': 'd-medidinha', 'contadia': 'd-contadia', 'obra-exata': 'd-obra', 'brasa-certa': 'd-brasa' };
+    var lista = ['medidinha', 'contadia', 'obra-exata', 'brasa-certa'].map(function (id) { return porId[id]; });
+    var linha = document.getElementById('calcs-linha');
+    linha.innerHTML = lista.map(function (a, i) {
+      return '<button type="button" role="tab" class="calc-item" id="aba-' + a.id + '" aria-controls="' + PAINEL[a.id] + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-aba="' + a.id + '" style="--cor:' + a.cor + '">' +
+        '<img src="' + B + a.icone + '" alt="" width="56" height="56"><span class="calc-txt"><span class="calc-n">' + esc(a.nome) + '</span><span class="calc-f">' + esc(a.frase) + '</span></span></button>';
+    }).join('');
+    var abas = [].slice.call(linha.querySelectorAll('[role="tab"]'));
+    function escolhe(b, foco) {
+      abas.forEach(function (x) {
+        var sel = x === b; x.setAttribute('aria-selected', String(sel)); x.tabIndex = sel ? 0 : -1;
+        var pn = document.getElementById(x.getAttribute('aria-controls'));
+        if (sel) { pn.hidden = false; pn.classList.remove('entra'); void pn.offsetWidth; pn.classList.add('entra'); } else pn.hidden = true;
+      });
+      if (foco) b.focus();
+    }
+    linha.addEventListener('click', function (e) { var b = e.target.closest('[role="tab"]'); if (b) escolhe(b); });
+    linha.addEventListener('keydown', function (e) {
+      var k = abas.indexOf(document.activeElement); if (k < 0) return;
+      var n = e.key === 'ArrowRight' ? k + 1 : e.key === 'ArrowLeft' ? k - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? abas.length - 1 : null;
+      if (n === null) return; e.preventDefault(); escolhe(abas[(n + abas.length) % abas.length], true);
+    });
+  })();
+
+  /* ---------- 02 · Calculadoras (P4: só contas exatas, ou a tela real) ---------- */
+  function numBR(n, casas) { return n.toLocaleString('pt-BR', { minimumFractionDigits: casas || 0, maximumFractionDigits: casas || 0 }); }
+  function contaAnimada(el, de, para) {
+    if (reduz || de === para) { el.textContent = numBR(para); return; }
+    var t0 = performance.now(), dur = 520;
+    (function f(t) { var p = Math.min(1, (t - t0) / dur), k = 1 - Math.pow(1 - p, 3); el.textContent = numBR(de + (para - de) * k); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  function calcTopo(a) {
+    return '<header class="calc-topo"><img src="' + B + a.icone + '" alt="" width="52" height="52"><div><p class="rot" style="margin:0">' + esc(a.categoria) + '</p><h3>' + esc(a.nome) + '</h3></div>' +
+      '<a class="calc-ver" href="#' + a.id + '" data-app="' + a.id + '" aria-label="Ver tudo sobre ' + esc(a.nome) + '"><span>Ver o app</span>' + SETA + '</a></header>';
+  }
+
+  // Medidinha: só volume, que é exato (xícara de 240 ml; colheres de 15, 10 e 5 ml, como no app).
+  // O peso em gramas depende do ingrediente: aparece só na tela real do app.
+  (function () {
+    var a = porId['medidinha'], el = $('#d-medidinha');
+    el.style.setProperty('--cor', a.cor);
+    var FR = [['¼', .25], ['½', .5], ['¾', .75], ['1', 1], ['2', 2], ['3', 3]];
+    el.innerHTML = calcTopo(a) + '<p class="calc-frase">' + esc(a.frase) + ' Aqui, a parte que é exata: o volume.</p>' +
+      '<div class="med"><div><p class="rot d-perg" id="med-p">Quantas xícaras?</p><div class="seg" role="group" aria-labelledby="med-p">' +
+      FR.map(function (f) { return '<button type="button" data-q="' + f[1] + '" aria-pressed="' + (f[1] === 1) + '" aria-label="' + f[0] + ' xícara">' + f[0] + '</button>'; }).join('') +
+      '</div><div class="d-grande" aria-live="polite"><span class="n" id="med-ml">240</span><span class="u">ml</span></div><p class="d-legenda" id="med-leg">em 1 xícara</p>' +
+      '<ul class="d-linhas"><li>Colheres de sopa<b id="med-cs">16</b></li><li>Colheres de sobremesa<b id="med-csb">24</b></li><li>Colheres de chá<b id="med-cc">48</b></li></ul>' +
+      '<p class="d-nota">Xícara de 240 ml e colheres de 15, 10 e 5 ml, as mesmas medidas do app.</p></div>' +
+      '<figure class="med-tela"><img src="' + B + 'assets/telas/medidinha.webp" alt="Tela do Medidinha: 2 xícaras de farinha de trigo equivalem a cerca de 254 g, 480 ml, 32 colheres de sopa" width="168" height="305"><figcaption>No app, o peso vem por ingrediente: 2 xícaras de farinha de trigo dão cerca de 254 g.</figcaption></figure></div>';
+    var atual = 1, ml = el.querySelector('#med-ml');
+    el.querySelector('.seg').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var q = +b.dataset.q, f = b.textContent;
+      contaAnimada(ml, 240 * atual, 240 * q); atual = q;
+      el.querySelector('#med-cs').textContent = numBR(16 * q);
+      el.querySelector('#med-csb').textContent = numBR(24 * q);
+      el.querySelector('#med-cc').textContent = numBR(48 * q);
+      el.querySelector('#med-leg').textContent = 'em ' + f + (q > 1 ? ' xícaras' : ' xícara');
+    });
+  })();
+
+  // Contadia: dias entre datas, com a regra que o app mostra (não conta o dia inicial; conta o dia final).
+  (function () {
+    var a = porId['contadia'], el = $('#d-contadia');
+    el.style.setProperty('--cor', a.cor);
+    var DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+    var hoje = new Date(), h = Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+    function iso(t) { return new Date(t).toISOString().slice(0, 10); }
+    function natal() { var y = hoje.getFullYear(), t = Date.UTC(y, 11, 25); return t < h ? Date.UTC(y + 1, 11, 25) : t; }
+    function anoNovo() { return Date.UTC(hoje.getFullYear() + 1, 0, 1); }
+    el.innerHTML = calcTopo(a) + '<p class="calc-frase">' + esc(a.frase) + ' Escolha duas datas.</p>' +
+      '<p class="rot d-perg" id="cd-p">Quantos dias faltam?</p><div class="seg" role="group" aria-labelledby="cd-p"><button type="button" data-ate="natal" aria-pressed="true">Até o Natal</button><button type="button" data-ate="ano" aria-pressed="false">Até o Ano-Novo</button></div>' +
+      '<div class="datas"><label><span class="rot">De</span><input type="date" id="cd-de"></label><label><span class="rot">Até</span><input type="date" id="cd-ate"></label></div>' +
+      '<div class="d-grande" aria-live="polite"><span class="n" id="cd-n">0</span><span class="u" id="cd-u">dias</span></div><p class="d-legenda" id="cd-leg"></p>' +
+      '<p class="conta"><b>Regra de contagem:</b> não conta o dia inicial; conta o dia final. É a mesma regra que o app mostra em cada resultado.</p>';
+    var de = el.querySelector('#cd-de'), ate = el.querySelector('#cd-ate'), n = el.querySelector('#cd-n'), ant = 0;
+    de.value = iso(h); ate.value = iso(natal());
+    function calcula() {
+      if (!de.value || !ate.value) return;
+      var t1 = Date.parse(de.value + 'T00:00:00Z'), t2 = Date.parse(ate.value + 'T00:00:00Z');
+      var d = Math.round((t2 - t1) / 864e5), ab = Math.abs(d);
+      contaAnimada(n, ant, ab); ant = ab;
+      el.querySelector('#cd-u').textContent = ab === 1 ? 'dia' : 'dias';
+      var s = Math.floor(ab / 7), r = ab % 7;
+      var partes = (s ? s + (s === 1 ? ' semana' : ' semanas') : '') + (s && r ? ' e ' : '') + (r || !s ? r + (r === 1 ? ' dia' : ' dias') : '');
+      var wd = DIAS[new Date(t2).getUTCDay()];
+      el.querySelector('#cd-leg').textContent = (d < 0 ? 'Data final antes da inicial · ' : '') + partes + ' · cai ' + (/^(sábado|domingo)$/.test(wd) ? 'num ' : 'numa ') + wd;
+    }
+    [de, ate].forEach(function (i) { i.addEventListener('input', function () { el.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); calcula(); }); });
+    el.querySelector('.seg').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      el.querySelectorAll('.seg button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      de.value = iso(h); ate.value = iso(b.dataset.ate === 'natal' ? natal() : anoNovo()); calcula();
+    });
+    calcula();
+  })();
+
+  // Obra Exata: a tela real do resultado (o rendimento da tinta varia por produto, então a conta não é refeita aqui).
+  (function () {
+    var a = porId['obra-exata'], el = $('#d-obra');
+    el.style.setProperty('--cor', a.cor);
+    el.innerHTML = calcTopo(a) + '<p class="calc-frase">Cinco cálculos de material: <b>tinta, piso, revestimento, argamassa e rejunte</b>. Cada um mostra a conta e a margem de perda, e a compra sai em embalagens da loja.</p>' +
+      '<div class="painel-tela uma"><img src="' + B + 'assets/telas/obra.webp" alt="Tela de resultado do Obra Exata: 6,2 litros de tinta para a sala; comprar 1 galão de 3,6 L e 3 quartos de 0,9 L" width="210" height="381"></div>';
+  })();
+
+  // Brasa Certa: telas reais (as quantidades dependem de cada item e não entram aqui).
+  (function () {
+    var a = porId['brasa-certa'], el = $('#d-brasa');
+    el.style.setProperty('--cor', a.cor);
+    el.innerHTML = calcTopo(a) + '<p class="calc-frase">Diga quantas pessoas vão e <b>a lista de compras sai pronta</b>, com a quantidade de cada item e o custo estimado.</p>' +
+      '<ul class="lista-ok">' + a.destaques.slice(0, 3).map(function (d) { return '<li>' + CHECK + '<span>' + esc(d) + '</span></li>'; }).join('') + '</ul>' +
+      '<div class="painel-tela duas"><img src="' + B + 'assets/telas/brasa-form.webp" alt="Tela do Brasa Certa: quantos adultos, crianças e pessoas que comem pouco" width="210"><img src="' + B + 'assets/telas/brasa-lista.webp" alt="Tela do Brasa Certa com a lista de compras do churrasco" width="210"></div>';
+  })();
+
+  /* ---------- 03 · Índice (P5) com pastas (P2) ---------- */
+  function miniaturas(lista, n) {
+    return lista.slice(0, n || 9).map(function (a) { return '<img src="' + B + a.icone + '" alt="">'; }).join('');
+  }
+  var ordem = [];
+  var n = 0;
+  var cats = document.getElementById('cats');
+  cats.innerHTML = Q.categorias.map(function (c) {
+    var lista = porCat(c.nome);
+    var lis = lista.map(function (a, i) {
+      n++;
+      ordem.push(a.id);
+      return '<li style="--i:' + i + '"><a class="nome" href="#' + a.id + '" data-app="' + a.id + '" style="--cor:' + a.cor + '">' +
+        '<span class="nome-txt">' + esc(a.nome) + '</span><sup aria-hidden="true">' + dois(n) + '</sup></a></li>';
+    }).join('');
+    return '<section class="cat" aria-labelledby="cat-' + c.id + '">' +
+      '<div class="cat-topo"><button class="cat-pasta" type="button" data-pasta="' + c.id + '" aria-label="Abrir a pasta ' + esc(c.nome) + ', ' + lista.length + ' apps">' +
+        '<span class="pasta-ic' + (lista.length <= 4 ? ' dois' : '') + '" aria-hidden="true">' + miniaturas(lista) + '</span></button>' +
+        '<h3 class="etq" id="cat-' + c.id + '">' + esc(c.nome) + ' <i>' + lista.length + '</i></h3><p>' + esc(c.descricao) + '</p></div>' +
+      '<ul class="nomes">' + lis + '</ul></section>';
+  }).join('');
+
+  var listaCalc = APPS.filter(function (a) { return a.tipo === 'calculadora'; });
+  var listaQuiz = APPS.filter(function (a) { return a.tipo === 'quiz'; });
+  var PASTAS = Q.categorias.map(function (c) { return { id: c.id, rot: 'Tema', nome: c.nome, desc: c.descricao, lista: porCat(c.nome) }; });
+  PASTAS.push({ id: 'calculadoras', rot: 'Tipo', nome: 'Calculadoras', desc: 'Contas do dia a dia, sem errar.', lista: listaCalc });
+  PASTAS.push({ id: 'quizzes', rot: 'Tipo', nome: 'Quizzes', desc: 'Uma pergunta por vez, com a fonte da resposta.', lista: listaQuiz });
+  var pastaPor = {};
+  PASTAS.forEach(function (p) { pastaPor[p.id] = p; });
+  document.getElementById('pastas').innerHTML = PASTAS.map(function (p, i) {
+    return '<li><button class="ic" type="button" data-pasta="' + p.id + '" style="--d:' + i + '" aria-label="Pasta ' + esc(p.nome) + ', ' + p.lista.length + ' apps">' +
+      '<span class="pasta-ic' + (p.lista.length <= 4 ? ' dois' : '') + '" aria-hidden="true">' + miniaturas(p.lista) + '</span>' +
+      '<span class="ic-nome" aria-hidden="true">' + esc(p.nome) + '</span><span class="ic-n" aria-hidden="true">' + p.lista.length + ' apps</span></button></li>';
+  }).join('');
+  var mqCel = matchMedia('(max-width: 700px)');
+  function dicaIndice() { $('#ind-dica').textContent = mqCel.matches ? 'Toque numa pasta para ver os apps.' : 'Toque num nome para abrir o app.'; }
+  dicaIndice();
+  mqCel.addEventListener('change', dicaIndice);
+
+  /* Cor do nome no hover: tom do app, mais claro no escuro (P5) */
+  function pintaNomes() {
+    var e = escuro();
+    document.querySelectorAll('.nome').forEach(function (el) {
+      var c = el.style.getPropertyValue('--cor');
+      el.style.setProperty('--cor-txt', e ? 'color-mix(in srgb, ' + c + ' 55%, #fff)' : c);
+    });
+  }
+  pintaNomes();
+  new MutationObserver(pintaNomes).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* Ficha que segue o cursor (P5) */
+  var fl = document.getElementById('flutua');
+  var podeFlutuar = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)');
+  var alvoX = 0, alvoY = 0, x = 0, y = 0, vx = 0, giro = 0, ativo = null, laco = null, escala = .6;
+  function conteudoFlutua(a) {
+    var corpo = a.tela
+      ? '<img class="flutua-tela" src="' + B + a.tela + '" alt="">'
+      : '<div class="flutua-perg"><small>Pergunta do app</small><p>' + esc(a.amostra.pergunta) + '</p></div>';
+    return '<div class="flutua-topo"><img src="' + B + a.icone + '" alt=""><span>' + esc(a.frase) + '</span></div>' + corpo;
+  }
+  function passo() {
+    var dx = alvoX - x, dy = alvoY - y;
+    x += dx * 0.16; y += dy * 0.16;
+    vx += (dx * 0.16 - vx) * 0.2;
+    giro = Math.max(-10, Math.min(10, vx * 0.5));
+    escala += ((ativo ? 1 : .6) - escala) * 0.18;
+    fl.style.transform = 'translate3d(' + (x + 28).toFixed(1) + 'px,' + (y - 170).toFixed(1) + 'px,0) rotate(' + giro.toFixed(2) + 'deg) scale(' + escala.toFixed(3) + ')';
+    if (ativo || escala > .62) laco = requestAnimationFrame(passo); else laco = null;
+  }
+  function liga() { if (!laco) laco = requestAnimationFrame(passo); }
+  document.addEventListener('pointermove', function (e) {
+    alvoX = Math.min(e.clientX, innerWidth - 300);
+    alvoY = Math.max(190, Math.min(e.clientY, innerHeight - 180));
+    if (ativo) liga();
+  }, { passive: true });
+  cats.addEventListener('pointerover', function (e) {
+    if (!podeFlutuar.matches || reduz) return;
+    var el = e.target.closest('.nome');
+    if (!el || el.getAttribute('data-app') === ativo) return;
+    var a = porId[el.getAttribute('data-app')];
+    if (!ativo) { x = alvoX; y = alvoY; }
+    ativo = a.id;
+    fl.style.setProperty('--cor', a.cor);
+    fl.classList.toggle('com-perg', !a.tela);
+    fl.innerHTML = conteudoFlutua(a);
+    fl.classList.add('vis');
+    liga();
+  });
+  cats.addEventListener('pointerout', function (e) {
+    var el = e.target.closest('.nome');
+    if (!el) return;
+    if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+    var outro = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.nome');
+    if (outro) return;
+    ativo = null;
+    fl.classList.remove('vis');
+    liga();
+  });
+  function escondeFlutua() { ativo = null; fl.classList.remove('vis'); }
+
+  /* ---------- Pasta aberta (P2): cresce a partir do ícone ---------- */
+  var pasta = document.getElementById('pasta');
+  var caixa = pasta.querySelector('.pasta-caixa');
+  var fundoP = pasta.querySelector('.pasta-fundo');
+  var grade = document.getElementById('pasta-grade');
+  var origemP = null, animP = false;
+  function iconeApp(a, d) {
+    return '<li><a class="ic" href="#' + a.id + '" data-app="' + a.id + '" style="--d:' + d + '">' +
+      '<img class="ic-img" data-origem src="' + B + a.icone + '" alt="" width="88" height="88">' +
+      '<span class="ic-nome">' + esc(a.nome) + '</span></a></li>';
+  }
+  function abrePasta(p, el) {
+    if (animP) return;
+    escondeFlutua();
+    origemP = el;
+    document.getElementById('pasta-rot').textContent = p.rot + ' · ' + p.lista.length + ' apps';
+    document.getElementById('pasta-t').textContent = p.nome;
+    document.getElementById('pasta-desc').textContent = p.desc;
+    grade.style.gridTemplateColumns = '';
+    grade.innerHTML = p.lista.map(function (a, i) { return iconeApp(a, i); }).join('');
+    if (p.lista.length > 9 && innerWidth > 700) grade.style.gridTemplateColumns = 'repeat(5, minmax(0, 1fr))';
+    pasta.showModal();
+    document.documentElement.classList.add('qm-aberto');
+    document.getElementById('pasta-t').focus({ preventScroll: true });
+    if (reduz) return;
+    animP = true;
+    var r = (el.querySelector('.pasta-ic') || el).getBoundingClientRect();
+    var pp = caixa.querySelector('.pasta-painel').getBoundingClientRect();
+    var s = Math.max(.12, r.width / pp.width);
+    var dx = (r.left + r.width / 2) - (pp.left + pp.width / 2);
+    var dy = (r.top + r.height / 2) - (pp.top + pp.height / 2);
+    fundoP.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
+    var a1 = caixa.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')', opacity: .4 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 560, easing: EASE });
+    grade.querySelectorAll('.ic').forEach(function (ic, i) {
+      ic.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 120 + i * 28, easing: EASE, fill: 'backwards' });
+    });
+    a1.finished.then(function () { animP = false; });
+  }
+  function fechaPasta() {
+    if (animP || !pasta.open) return;
+    function fim() {
+      pasta.close();
+      if (!QModal.aberto()) document.documentElement.classList.remove('qm-aberto');
+      if (origemP) origemP.focus({ preventScroll: true });
+      animP = false;
+    }
+    if (reduz) return fim();
+    animP = true;
+    var r = (origemP.querySelector('.pasta-ic') || origemP).getBoundingClientRect();
+    var pp = caixa.querySelector('.pasta-painel').getBoundingClientRect();
+    var s = Math.max(.12, r.width / pp.width);
+    var dx = (r.left + r.width / 2) - (pp.left + pp.width / 2);
+    var dy = (r.top + r.height / 2) - (pp.top + pp.height / 2);
+    fundoP.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: 'ease-in', fill: 'forwards' });
+    caixa.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')', opacity: 0 }
+    ], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished.then(function () {
+      fim();
+      pasta.getAnimations({ subtree: true }).forEach(function (an) { an.cancel(); });
+    });
+  }
+  pasta.addEventListener('cancel', function (e) { e.preventDefault(); fechaPasta(); });
+  fundoP.addEventListener('click', fechaPasta);
+  pasta.querySelector('.pasta-x').addEventListener('click', fechaPasta);
+  caixa.addEventListener('click', function (e) {
+    if (e.target === caixa || e.target.classList.contains('pasta-desc')) fechaPasta();
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pasta]');
+    if (!b) return;
+    abrePasta(pastaPor[b.getAttribute('data-pasta')], b);
+  });
+
+  /* ---------- Revelação ao rolar ---------- */
+  var els = document.querySelectorAll('.revela, .cat, .onda-pronta');
+  if ('IntersectionObserver' in window && !reduz) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var t = e.target;
+        if (t.classList.contains('onda-pronta')) { t.classList.add('onda'); t.classList.remove('onda-pronta'); }
+        else t.classList.add('visivel');
+        io.unobserve(t);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+  } else els.forEach(function (el) { el.classList.add('visivel'); el.classList.remove('onda-pronta'); });
+
+  /* ---------- Janela do app (P5) ---------- */
+  mostra(false);
+  QModal.iniciar({
+    base: B,
+    abertura: 'cortina',
+    ordem: ordem,
+    origem: function (id) {
+      if (pasta.open) {
+        var dentro = grade.querySelector('[data-app="' + id + '"]');
+        if (dentro) return dentro;
+      }
+      var lista = document.querySelectorAll('main [data-app="' + id + '"]');
+      for (var i = 0; i < lista.length; i++) if (lista[i].getClientRects().length) return lista[i];
+      return null;
+    },
+    aoAbrir: escondeFlutua,
+    aoFechar: function () { if (pasta.open) document.documentElement.classList.add('qm-aberto'); },
+    resposta: function (id) { return respostas[id]; }
+  });
+})();
+</script>
+<!-- Cloudflare Web Analytics: conta visitas sem cookies e sem identificar quem visita -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "265825ff74244649847b16c26c638b3e"}'></script>
+</body>
 </html>

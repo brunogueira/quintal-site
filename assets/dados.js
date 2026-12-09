@@ -24,7 +24,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": "assets/telas/brasa-form.webp",
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.brasacerta",
       "privacidade": "/privacidade/#brasa-certa",
       "aviso": null,
       "amostra": null
@@ -370,7 +370,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.brasilnotempo",
       "privacidade": "/privacidade/#brasil-no-tempo",
       "aviso": null,
       "amostra": {
@@ -409,7 +409,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.culinariadobrasil",
       "privacidade": "/privacidade/#culinaria-do-brasil",
       "aviso": null,
       "amostra": {

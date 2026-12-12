@@ -526,7 +526,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.simuladocnh",
       "privacidade": "/privacidade/#simulado-cnh",
       "aviso": "App independente, sem ligação com órgãos de trânsito.",
       "amostra": {
@@ -565,7 +565,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.estanabiblia",
       "privacidade": "/privacidade/#esta-na-biblia",
       "aviso": "App independente, sem ligação com igrejas ou editoras.",
       "amostra": {
@@ -604,7 +604,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.quemebiblia",
       "privacidade": "/privacidade/#quem-e-biblia",
       "aviso": "App independente, sem ligação com igrejas ou editoras.",
       "amostra": {
@@ -643,7 +643,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.placasdetransito",
       "privacidade": "/privacidade/#placas-de-transito",
       "aviso": "App independente, sem ligação com órgãos de trânsito.",
       "amostra": {
@@ -682,7 +682,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.tabelaperiodica",
       "privacidade": "/privacidade/#tabela-periodica",
       "aviso": "App independente, sem ligação com escolas, editoras ou sociedades científicas.",
       "amostra": {
@@ -721,7 +721,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.inglespalavras",
       "privacidade": "/privacidade/#ingles-palavras",
       "aviso": null,
       "amostra": {
@@ -760,7 +760,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.capitaisdomundo",
       "privacidade": "/privacidade/#capitais-do-mundo",
       "aviso": "App independente, sem ligação com governos, embaixadas ou organismos internacionais.",
       "amostra": {
@@ -799,7 +799,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.folcloredobrasil",
       "privacidade": "/privacidade/#folclore-do-brasil",
       "aviso": "App independente, sem ligação com o IPHAN, com o CNFCP ou com órgãos de governo.",
       "amostra": {
@@ -838,7 +838,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.constituicaoquiz",
       "privacidade": "/privacidade/#constituicao-quiz",
       "aviso": "Este app não é do governo e não tem ligação com órgãos públicos.",
       "amostra": {
@@ -877,7 +877,7 @@ window.QUINTAL = {
         "Funciona sem conexão, sem cadastro"
       ],
       "tela": null,
-      "play": null,
+      "play": "https://play.google.com/store/apps/details?id=com.quintalapps.corpohumano",
       "privacidade": "/privacidade/#corpo-humano",
       "aviso": null,
       "amostra": {

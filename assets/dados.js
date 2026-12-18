@@ -122,14 +122,14 @@ window.QUINTAL = {
       "cor": "#3A6EA5",
       "icone": "assets/icones/quiz-da-palavra.png",
       "frase": "Quanto você sabe da Palavra?",
-      "resumo": "Quiz bíblico com 400 perguntas por testamento, livro ou personagem, com a referência em cada resposta.",
+      "resumo": "Quiz bíblico com mais de 500 perguntas por testamento, livro ou personagem, com a referência em cada resposta.",
       "descricao": [
-        "Quiz da Palavra é um quiz bíblico para testar e ampliar o que você sabe das Escrituras, com 400 perguntas e a explicação de cada resposta.",
+        "Quiz da Palavra é um quiz bíblico para testar e ampliar o que você sabe das Escrituras, com mais de 500 perguntas e a explicação de cada resposta.",
         "Cada rodada tem 10 perguntas de múltipla escolha. Depois de responder, você vê a resposta certa e a referência bíblica para conferir na sua Bíblia.",
         "Jogue no modo aleatório, por testamento, por livro ou por personagem, em três dificuldades. Use 50/50, pular e dica quando precisar."
       ],
       "destaques": [
-        "400 perguntas com referências bíblicas",
+        "Mais de 500 perguntas com referências bíblicas",
         "Modos: aleatório, testamento, livro e personagem",
         "Fácil, médio ou difícil",
         "Sequência diária e lembrete opcional",
@@ -164,11 +164,11 @@ window.QUINTAL = {
       "resumo": "Quiz de geografia do Brasil: estados, capitais, regiões, biomas e rios, com a fonte de cada resposta.",
       "descricao": [
         "Rota Brasil é um quiz de geografia do Brasil para quem quer aprender, revisar para a prova ou só se divertir descobrindo o país.",
-        "Cada rodada tem 10 perguntas de múltipla escolha. Depois de responder, você vê a resposta certa e a fonte do dado. São 300 perguntas em cinco assuntos: estados e siglas, capitais, regiões, biomas, rios e bacias.",
+        "Cada rodada tem 10 perguntas de múltipla escolha. Depois de responder, você vê a resposta certa e a fonte do dado. São 386 perguntas em cinco assuntos: estados e siglas, capitais, regiões, biomas, rios e bacias.",
         "Jogue no modo aleatório, por categoria ou por região, em três dificuldades."
       ],
       "destaques": [
-        "300 perguntas em cinco assuntos",
+        "386 perguntas em cinco assuntos",
         "Dados de órgãos oficiais, como o IBGE, com a fonte",
         "Modos: aleatório, categoria e região",
         "Fácil, médio ou difícil",
@@ -204,10 +204,10 @@ window.QUINTAL = {
       "descricao": [
         "Já Dizia a Vó é um quiz de ditados populares brasileiros. Quem nunca ouviu \"Deus ajuda quem cedo madruga\"? Teste se você sabe o final de cada ditado e o que ele quer dizer.",
         "Cada rodada tem 10 perguntas de múltipla escolha. Depois de responder, você vê o ditado completo, o sentido e, quando há, a origem ou uma curiosidade.",
-        "São 250 ditados em 11 temas, como trabalho, dinheiro, amizade, família e sorte."
+        "São 257 ditados em 11 temas, como trabalho, dinheiro, amizade, família e sorte."
       ],
       "destaques": [
-        "250 ditados em 11 temas",
+        "257 ditados em 11 temas",
         "Complete o ditado ou descubra o sentido",
         "Origem e curiosidade quando há",
         "Fácil, médio ou difícil",
@@ -243,10 +243,10 @@ window.QUINTAL = {
       "descricao": [
         "Pega o Erro é um jogo de português com uma ideia simples: cada frase esconde uma palavra escrita errada, e você toca nela. Serve para escrever melhor na prova, no trabalho e nas mensagens.",
         "Uma rodada tem 10 frases e dura uns dois minutos. Depois de confirmar, você vê a forma certa, a regra explicada em poucas linhas e a fonte consultada.",
-        "São 250 frases em seis tipos de erro: ortografia, acentuação, palavras parecidas, concordância, crase e regência."
+        "São 341 frases em seis tipos de erro: ortografia, acentuação, palavras parecidas, concordância, crase e regência."
       ],
       "destaques": [
-        "250 frases em seis tipos de erro",
+        "341 frases em seis tipos de erro",
         "Regra explicada e fonte em cada resposta",
         "Aleatório ou por tipo de erro",
         "Fácil, médio ou difícil",
@@ -360,10 +360,10 @@ window.QUINTAL = {
       "descricao": [
         "Brasil no Tempo é um quiz de história com uma regra diferente: em vez de escolher uma resposta, você recebe quatro fatos e põe todos na ordem em que aconteceram, do mais antigo ao mais recente.",
         "Uma rodada tem 6 linhas do tempo de 4 fatos cada. Depois de conferir, o app mostra a ordem certa com a data de cada fato, uma frase de contexto e a fonte consultada.",
-        "São 184 fatos de 1500 a 2016, entre leis, instituições, livros, música, ciência, esporte e vida cotidiana."
+        "São 206 fatos de 1500 a 2016, entre leis, instituições, livros, música, ciência, esporte e vida cotidiana."
       ],
       "destaques": [
-        "184 fatos de 1500 a 2016",
+        "206 fatos de 1500 a 2016",
         "Data confirmada e fonte em cada resposta",
         "Frase de contexto depois de conferir",
         "Rodadas de três a cinco minutos",
@@ -399,7 +399,7 @@ window.QUINTAL = {
       "descricao": [
         "Culinária do Brasil é um quiz de ligar: em cada pergunta você recebe quatro pratos e liga cada um à região onde é típico ou ao ingrediente principal.",
         "Uma rodada tem 6 perguntas de 4 pratos cada. Depois de conferir, o app mostra cada par, certo ou errado, com uma frase sobre o prato e a fonte consultada.",
-        "São mais de 100 pratos, lanches e doces típicos das cinco regiões, com base em fontes públicas."
+        "São mais de 150 pratos, lanches e doces típicos das cinco regiões, com base em fontes públicas."
       ],
       "destaques": [
         "Mais de 100 pratos das cinco regiões",
@@ -441,7 +441,7 @@ window.QUINTAL = {
         "Em cada rodada você tem 3 selos Tenho certeza. Ligue o selo antes de responder: se acertar, a frase vale o dobro dos pontos; se errar, você só gasta o selo."
       ],
       "destaques": [
-        "240 frases em cinco temas",
+        "270 frases em cinco temas",
         "Explicação e fontes em cada resposta",
         "Selo Tenho certeza vale o dobro",
         "Sem pontos negativos",
@@ -710,11 +710,11 @@ window.QUINTAL = {
       "resumo": "Veja a palavra em português e monte em inglês tocando nas letras embaralhadas.",
       "descricao": [
         "Inglês: Palavras é um jogo de vocabulário. Aparece uma palavra em português, com uma dica curta, e você monta a palavra em inglês tocando nas letras embaralhadas, uma casa por letra.",
-        "São 600 palavras em três níveis, das mais comuns do inglês às menos comuns, sobre casa, comida, natureza, cidade, trabalho e mais. Cada rodada tem 10 palavras.",
+        "São 620 palavras em três níveis, das mais comuns do inglês às menos comuns, sobre casa, comida, natureza, cidade, trabalho e mais. Cada rodada tem 10 palavras.",
         "As palavras que você errou vão para o modo Revisar erros. Não há áudio de pronúncia."
       ],
       "destaques": [
-        "600 palavras em três níveis",
+        "620 palavras em três níveis",
         "Dica curta em cada palavra",
         "Duas grafias valem, como color e colour",
         "Revisar erros",
@@ -828,10 +828,10 @@ window.QUINTAL = {
       "descricao": [
         "Constituição: Quiz é um jogo de completar o texto da Constituição Federal de 1988. Aparece um trecho de artigo com uma lacuna e 4 termos. Você toca num termo, ele entra na lacuna e você confirma em Responder.",
         "Depois, o app mostra o trecho completo, com o termo certo em destaque, a referência do artigo e a data em que o texto foi conferido.",
-        "São 250 trechos de 87 artigos, de direitos e garantias a tributação e ordem social. É um quiz de estudo do texto da Constituição."
+        "São 349 trechos de 108 artigos, de direitos e garantias a tributação e ordem social. É um quiz de estudo do texto da Constituição."
       ],
       "destaques": [
-        "250 trechos de 87 artigos",
+        "349 trechos de 108 artigos",
         "4 termos para completar a lacuna",
         "Trecho completo e referência do artigo",
         "Jogue por tema ou por Título",
@@ -867,10 +867,10 @@ window.QUINTAL = {
       "descricao": [
         "Corpo Humano é um quiz de anatomia em que a resposta é um toque na própria ilustração. Aparece a pergunta, você procura a parte no desenho do corpo e toca nela.",
         "O toque só marca a parte e mostra o nome dela; você confirma em Responder. Assim, um toque torto numa parte pequena não vira erro.",
-        "São 150 perguntas em quatro modos: órgãos, ossos, músculos e curiosidades. A primeira pergunta de órgãos já está na tela inicial."
+        "São 169 perguntas em quatro modos: órgãos, ossos, músculos e curiosidades. A primeira pergunta de órgãos já está na tela inicial."
       ],
       "destaques": [
-        "150 perguntas em quatro modos",
+        "169 perguntas em quatro modos",
         "Ilustrações feitas para o app",
         "Confirme antes de responder",
         "Fácil, médio, difícil ou todas",

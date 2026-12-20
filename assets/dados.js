@@ -701,7 +701,7 @@ window.QUINTAL = {
     {
       "id": "ingles-palavras",
       "nome": "Inglês: Palavras",
-      "nomeLoja": "Inglês: Palavras",
+      "nomeLoja": "Inglês: Jogo de Palavras",
       "tipo": "quiz",
       "categoria": "Palavras",
       "cor": "#1B7A50",
@@ -789,10 +789,10 @@ window.QUINTAL = {
       "descricao": [
         "Folclore do Brasil é um jogo de separar cartas. Cada rodada traz 6 cartas, com nomes de lendas, festas, danças, comidas e figuras de festa, e 2 ou 3 grupos. Você toca numa carta e depois no grupo dela.",
         "Com as 6 cartas postas, toque em Conferir e veja o que acertou, carta por carta, com uma explicação curta e a fonte.",
-        "São três jeitos de separar: lendas e festas, por região e comidas de festa. Cada partida tem 5 rodadas e 120 itens de todo o Brasil."
+        "São três jeitos de separar: lendas e festas, por região e comidas de festa. Cada partida tem 5 rodadas e 132 itens de todo o Brasil."
       ],
       "destaques": [
-        "120 itens das cinco regiões",
+        "132 itens das cinco regiões",
         "Três jeitos de separar as cartas",
         "Explicação e fonte em cada carta",
         "Nada conta antes do Conferir",

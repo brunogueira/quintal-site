@@ -150,7 +150,7 @@ main > section::before {
 #topo { background: var(--fundo); }
 .cartaz > canvas { position: absolute; inset: 0 auto auto 0; }
 .topo-texto {
-  position: relative; width: 100%; display: grid; gap: 24px;
+  position: relative; width: 100%; display: grid; gap: 24px; align-content: start;
   padding: 64px var(--lado) max(32px, env(safe-area-inset-bottom));
 }
 /* Fica sempre no alto, por cima de tudo menos da íris. O bloco é baixo; o toque passa 8 px dele para cima e para baixo. */
@@ -835,8 +835,8 @@ const EN_SITE = {
   'Shadowlit é um quebra-cabeça de um dedo só: 500 telas em que o obstáculo é a sua própria sombra. Jogue cinco delas aqui, no navegador.': 'Shadowlit is a one-finger puzzle: 500 levels where the obstacle is your own shadow. Play five of them here, in the browser.',
   'Pular para o jogo': 'Skip to the game',
   'Shadowlit: o viajante de costas na beira do muro, entre duas tochas, com o sol se pondo atrás dele': 'Shadowlit: the traveler seen from behind at the edge of the wall, between two torches, with the sun setting behind',
-  'A luz faz a ponte.': 'Light makes the bridge.',
-  'Seu corpo faz sombra.': 'Your body casts the shadow.',
+  'A luz faz a ponte.': 'Light is the bridge.',
+  'Seu corpo faz sombra.': 'You cast the shadow.',
   'Shadowlit é um quebra-cabeça de um dedo só: 500 telas em que o obstáculo é a sua própria sombra.': 'Shadowlit is a one-finger puzzle: 500 levels where the obstacle is your own shadow.',
   'Jogar a primeira tela': 'Play the first level',
   'Em breve no': 'Coming soon to', 'Disponível no': 'Get it on', 'Google Play': 'Google Play',
@@ -947,6 +947,9 @@ function tr(pt, ...v) {
   return (IDIOMA.en ? EN[pt] ?? pt : pt).replace(/%s/g, () => valor(v[i++]));
 }
 
+// Altura que o bloco precisa na língua mais comprida. A cena do cartaz se mede pelo texto: sem isso, trocar de língua mudaria o tamanho do sol.
+let alturaNasDuas = (el) => el.offsetHeight;
+
 {
   const nos = [], andar = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (andar.nextNode()) {
@@ -967,6 +970,23 @@ function tr(pt, ...v) {
     document.dispatchEvent(new Event('idioma'));
     remedir();
   };
+  const original = new Map(nos.map(([n, , pt]) => [n, pt]));
+  const folhas = (el) => { const l = [], a = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); while (a.nextNode()) l.push(a.currentNode); return l; };
+  alturaNasDuas = (el) => {
+    el.style.minHeight = '';
+    const copia = el.cloneNode(true), daqui = folhas(el), de = folhas(copia);
+    for (const e of $$('[id]', copia)) e.removeAttribute('id');
+    IDIOMA.en = !IDIOMA.en;
+    daqui.forEach((n, i) => { if (original.has(n)) de[i].data = n.data.replace(n.data.trim(), () => tr(original.get(n))); });
+    IDIOMA.en = !IDIOMA.en;
+    copia.inert = true; copia.style.cssText = 'position: absolute; inset-inline: 0; visibility: hidden;';
+    el.after(copia);
+    const altura = Math.max(el.offsetHeight, copia.offsetHeight);
+    copia.remove();
+    el.style.minHeight = `${altura}px`;
+    return altura;
+  };
+  document.fonts?.ready.then(remedir);
   for (const b of botoes) b.addEventListener('click', () => {
     falar(b.lang === 'en');
     try { history.replaceState(null, '', b.lang === 'en' ? '#en' : '#pt'); } catch { /* endereço travado: vale só nesta visita */ }
@@ -1283,7 +1303,7 @@ class Cartaz {
   el.addEventListener('pointerleave', () => { mira = null; });
   cartaz.fim = 14;
   cena(el, {
-    medir: () => cartaz.medir(el.clientWidth, el.clientHeight, texto.offsetHeight),
+    medir: () => cartaz.medir(el.clientWidth, el.clientHeight, alturaNasDuas(texto)),
     quadro(t, dt) {
       comeco ||= t;
       const abre = prender((t - comeco - 0.15) / 1.5, 0, 1), desce = prender(window.scrollY / el.clientHeight, 0, 1);
@@ -1798,7 +1818,7 @@ function corDe(el) { return el.style.getPropertyValue('--local') || '#1a1030'; }
   const fim = $('#final'), texto = $('.topo-texto', fim), cartaz = new Cartaz($('canvas', fim), { pose: 'frente' });
   let sobe = 0;
   cena(fim, {
-    medir: () => cartaz.medir(fim.clientWidth, fim.clientHeight, texto.offsetHeight),
+    medir: () => cartaz.medir(fim.clientWidth, fim.clientHeight, alturaNasDuas(texto)),
     quadro(t, dt) {
       const r = fim.getBoundingClientRect(), alvo = prender(1 - r.top / window.innerHeight, 0, 1);
       sobe = CALMO.matches ? 1 : sobe + (alvo - sobe) * (1 - Math.exp(-dt * 5));

@@ -158,8 +158,10 @@ main > section::before {
 @media (min-width: 640px) { .idiomas { inset-block-start: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); } }
 .topo-lado { display: grid; gap: 24px; align-content: start; }
 .topo-lado p { color: var(--claro); }
-.acao { display: flex; flex-wrap: wrap; align-items: stretch; gap: 16px 24px; }
-/* Loja: pedra roxa, para a ação principal continuar sendo jogar. Sem link até o jogo sair. */
+/* Botões iguais entre si e nas duas línguas: a medida é fixa, não vem do texto. */
+.acao { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 304px), 304px)); grid-auto-rows: 1fr; gap: 16px 24px; }
+.acao .botao { padding-inline: 16px; }
+/* Loja: pedra roxa, para a ação principal continuar sendo jogar. */
 .loja {
   gap: 12px; padding: 4px 20px 8px 16px; background: var(--roxo); color: var(--claro); text-align: start; line-height: 1;
   box-shadow: inset 0 -4px var(--fundo), inset 0 4px var(--roxo-claro), 0 0 0 4px var(--fundo);
@@ -169,11 +171,9 @@ main > section::before {
 .loja[aria-disabled] { cursor: default; }
 .loja:active { box-shadow: inset 0 -2px var(--fundo), inset 0 4px var(--roxo-claro), 0 0 0 4px var(--fundo); }
 .loja[aria-disabled]:active { transform: none; }
-@media (max-width: 479px) { .acao .botao { width: 100%; } }
+@media (max-width: 479px) { .acao { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1000px) {
   .topo-texto { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; padding-block: 88px 48px; align-items: start; }
-  /* Sempre empilhados: lado a lado só caberiam em uma das línguas. */
-  .acao { flex-direction: column; align-items: start; }
 }
 
 /* ---- As três regras: a rolagem anda pelo jogo ---- */
@@ -229,9 +229,10 @@ main > section::before {
 .direcional { display: grid; grid-template-columns: repeat(3, 56px); gap: 8px; }
 .direcional [data-dir='0'] { grid-column: 2; }
 .direcional [data-dir='3'] { grid-column: 1; }
-.voltar { display: grid; gap: 8px; }
-@media (max-width: 479px) { .direcional { grid-template-columns: repeat(3, 48px); } .direcional .tecla { min-width: 48px; } .controles { gap: 16px; } .tecla.larga { padding-inline: 8px 12px; gap: 8px; } }
-@media (max-width: 359px) { .controles { gap: 12px; } .tecla.larga { padding-inline: 8px; justify-content: center; } .tecla.larga canvas { display: none; } }
+/* Largura = a do português, a língua mais comprida: trocar para inglês não mexe nos controles. */
+.voltar { display: grid; gap: 8px; width: 164px; }
+@media (max-width: 479px) { .direcional { grid-template-columns: repeat(3, 48px); } .direcional .tecla { min-width: 48px; } .controles { gap: 16px; } .voltar { width: 156px; } .tecla.larga { padding-inline: 8px 12px; gap: 8px; } }
+@media (max-width: 359px) { .controles { gap: 12px; } .voltar { width: 101px; } .tecla.larga { padding-inline: 8px; justify-content: center; } .tecla.larga canvas { display: none; } }
 @media (min-width: 900px) {
   .jogo { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center; min-height: 100svh; padding-block: 72px 40px; }
   /* 320 px = respiro da seção, aviso e controles: a sala usa o que sobra, e as setas nunca saem da janela. */
@@ -352,9 +353,9 @@ footer { padding: 24px var(--lado) max(24px, env(safe-area-inset-bottom)); backg
         <p>Shadowlit é um quebra-cabeça de um dedo só: 500 telas em que o obstáculo é a sua própria sombra.</p>
         <div class="acao">
           <a class="botao" href="#jogo" data-jogar="primeira">Jogar a primeira tela</a>
-          <a class="botao loja" role="link" aria-disabled="true">
+          <a class="botao loja" href="https://play.google.com/store/apps/details?id=com.brunogueira.shadowlit">
             <svg viewBox="0 0 9 10" width="27" height="30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0c0716" d="M0 0h3v1h2v1h2v1h1v1h1v2h-1v1h-1v1h-2v1h-2v1h-3z"/><path fill="#fff3cc" d="M1 1h2v1h2v1h2v1h1v1h-7z"/><path fill="#f98d66" d="M1 5h7v1h-1v1h-2v1h-2v1h-2z"/><path fill="#ffd798" d="M1 3h2v1h2v2h-2v1h-2z"/></svg>
-            <span><small>Em breve no</small> Google Play</span>
+            <span><small>Disponível no</small> Google Play</span>
           </a>
         </div>
       </div>
@@ -497,12 +498,12 @@ footer { padding: 24px var(--lado) max(24px, env(safe-area-inset-bottom)); backg
     <div class="topo-texto">
       <h2 id="final-titulo">Depois de 500 telas, amanhece.</h2>
       <div class="topo-lado">
-        <p>Enquanto o jogo não sai, estas cinco telas são suas.</p>
+        <p>As outras 495 telas esperam por você no Google Play.</p>
         <div class="acao">
           <a class="botao" href="#jogo" data-jogar="livre">Jogar as cinco telas</a>
-          <a class="botao loja" role="link" aria-disabled="true">
+          <a class="botao loja" href="https://play.google.com/store/apps/details?id=com.brunogueira.shadowlit">
             <svg viewBox="0 0 9 10" width="27" height="30" aria-hidden="true" shape-rendering="crispEdges"><path fill="#0c0716" d="M0 0h3v1h2v1h2v1h1v1h1v2h-1v1h-1v1h-2v1h-2v1h-3z"/><path fill="#fff3cc" d="M1 1h2v1h2v1h2v1h1v1h-7z"/><path fill="#f98d66" d="M1 5h7v1h-1v1h-2v1h-2v1h-2z"/><path fill="#ffd798" d="M1 3h2v1h2v2h-2v1h-2z"/></svg>
-            <span><small>Em breve no</small> Google Play</span>
+            <span><small>Disponível no</small> Google Play</span>
           </a>
         </div>
       </div>

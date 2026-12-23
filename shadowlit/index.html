@@ -261,8 +261,13 @@ main > section::before {
 .mural { padding: 128px var(--lado) 96px; display: grid; gap: 32px; }
 .mural-texto { min-width: 0; }
 .mural-mapa { min-width: 0; width: 100%; display: grid; place-items: center; touch-action: pan-y; cursor: crosshair; }
-.mural-escolhida { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr); align-items: center; gap: 24px; margin-block-start: 32px; }
-.mural-escolhida .moldura { height: 200px; display: grid; place-items: center; }
+/* 192 x 240 é a maior tela do jogo (8 x 10 casas de 24): abaixo disso o desenho não encolhe em tela de densidade 1. */
+.mural-escolhida { display: grid; grid-template-columns: 192px minmax(0, 1fr); align-items: center; gap: 16px; margin-block-start: 32px; }
+.mural-escolhida .moldura { height: 240px; display: grid; place-items: center; }
+@media (max-width: 359px) {
+  .mural-escolhida { grid-template-columns: minmax(0, 1fr); }
+  .mural-escolhida .moldura { place-items: center start; }
+}
 .legenda { display: grid; gap: 4px; }
 .legenda strong { font-size: 30px; line-height: 1.1; color: var(--claro); font-variant-numeric: tabular-nums; }
 @media (min-width: 1000px) {

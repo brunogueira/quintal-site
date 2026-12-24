@@ -26,7 +26,7 @@
       <div class="sumario"></div>
       <main id="conteudo" tabindex="-1">
         <h1>Política de Privacidade</h1>
-        <p class="meta"><strong>Em vigor desde:</strong> 23 de dezembro de 2026</p>
+        <p class="meta"><strong>Em vigor desde:</strong> 24 de dezembro de 2026</p>
 
         <p>
           Esta política vale para todos os aplicativos publicados pela <strong>Quintal Apps</strong> ("nós"),
@@ -37,10 +37,10 @@
         <div class="resumo">
           <p><strong>Em resumo</strong></p>
           <ul>
-            <li>Não há conta, login nem servidor nosso: o que você digita e salva fica só no seu aparelho.</li>
+            <li>Não há conta nem login: o que você digita e salva fica só no seu aparelho. A única exceção é o ranking do Shadowlit, que é opcional e usa um servidor nosso.</li>
             <li>Os apps mostram anúncios do Google AdMob, com mensagem de consentimento nas regiões em que a lei exige.</li>
             <li>Usamos o Firebase (Google) para estatísticas de uso e relatórios de falha, sem nome, e-mail nem o que você digita. Você pode desligar nas Configurações.</li>
-            <li>O jogo <a href="#shadowlit">Shadowlit</a> é diferente: não usa Firebase e só mostra anúncio em vídeo quando você pede, em troca de um prêmio. <span lang="en">Playing Shadowlit? <a href="#shadowlit-en">Read this in English</a>.</span></li>
+            <li>O jogo <a href="#shadowlit">Shadowlit</a> é diferente: não usa Firebase e só mostra anúncio em vídeo quando você pede, em troca de um prêmio. A partir da versão 0.3.9, tem um ranking em que você entra se quiser. <span lang="en">Playing Shadowlit? <a href="#shadowlit-en">Read this in English</a>.</span></li>
             <li>Os apps são para maiores de 13 anos.</li>
           </ul>
         </div>
@@ -95,7 +95,8 @@
         <p>
           Os apps funcionam sem internet e sem cadastro. Tudo o que está listado abaixo fica
           <strong>apenas no seu aparelho</strong>, em armazenamento do próprio app. Não enviamos esses dados
-          para nenhum servidor nosso e não temos acesso a eles. Eles não são dados sensíveis, mas não coloque
+          para nenhum servidor nosso e não temos acesso a eles. A única exceção é o ranking do
+          <a href="#shadowlit">Shadowlit</a>, se você entrar nele. Eles não são dados sensíveis, mas não coloque
           informações pessoais em campos de texto livre, como nomes de receitas, de eventos ou de cômodos.
         </p>
 
@@ -373,7 +374,8 @@
             <li>Preferências: idioma, volume, vibração, botões de direção e menos movimento.</li>
           </ul>
           <p>
-            Isso tudo fica no aparelho: o jogo não envia o seu progresso, o seu apelido nem as suas preferências.
+            Isso fica no aparelho. A partir da versão 0.3.9, uma parte também vai para o ranking, se você entrar nele,
+            como explicado abaixo. As suas preferências nunca são enviadas.
           </p>
           <p>
             <strong>Anúncios.</strong> A partir da versão 0.3.8, o Shadowlit tem anúncios do Google AdMob, só em vídeo
@@ -394,7 +396,45 @@
             regiões em que a lei exige (seção 5). Quem não toca para ver anúncios continua jogando normalmente.
           </p>
           <p>
-            O jogo funciona sem internet; só o anúncio precisa dela. O Shadowlit não usa Firebase, não envia
+            <strong>Ranking.</strong> Participar é opcional. A partir da versão 0.3.9, se você aceitar entrar, o jogo
+            envia ao nosso servidor o seu apelido, a skin em uso, os passos das telas vencidas e dos desafios do dia,
+            se você usou dica e um código criado pelo jogo para reconhecer o seu aparelho. Não pedimos nome, e-mail
+            nem telefone. O servidor usa os passos para conferir a partida e calcular a sua posição, e guarda também
+            quando você entrou e a data do último envio.
+          </p>
+          <p>
+            <strong>Só olhar.</strong> Quem abre a tela do ranking sem entrar não envia apelido, código nem
+            resultados. O jogo só busca a lista no servidor, e essa consulta passa pela proteção contra abuso e pelos
+            registros de acesso descritos abaixo.
+          </p>
+          <p>
+            <strong>O que os outros veem.</strong> O apelido, uma marca curta (como #A1B2), a skin e os resultados
+            aparecem para quem joga. Não use o seu nome completo nem dados pessoais no apelido.
+          </p>
+          <p>
+            <strong>Denúncias.</strong> Você pode denunciar um apelido ou ocultar um jogador. Guardamos quem
+            denunciou, qual apelido e quando. Um apelido denunciado por pessoas diferentes deixa de aparecer até ser
+            trocado. Quem você oculta fica anotado só no seu aparelho.
+          </p>
+          <p>
+            <strong>Proteção contra abuso.</strong> Para limitar pedidos em excesso, transformamos o endereço IP em
+            um código e contamos os pedidos por até um dia. Nas nossas tabelas, não guardamos o endereço IP em si. O
+            Supabase, que hospeda o servidor, mantém por tempo limitado registros de acesso com o endereço IP, a
+            cidade e o país aproximados e o tipo de aparelho, para segurança e correção de falhas.
+          </p>
+          <p>
+            <strong>Onde fica.</strong> O servidor fica em São Paulo e é hospedado pelo Supabase, que presta esse
+            serviço para nós. Não vendemos esses dados nem os usamos para anúncios. O envio é criptografado.
+          </p>
+          <p>
+            <strong>Como apagar.</strong> No fim do Perfil, o botão <em>Apagar meus dados do ranking</em> tira do
+            servidor o seu apelido, a skin, o código do aparelho, os resultados e as denúncias. A contagem de pedidos
+            e os registros de acesso somem sozinhos, nos prazos acima. Desinstalar o jogo não apaga o ranking: apague
+            antes de desinstalar. Se já desinstalou, escreva para
+            <a class="contato" href="mailto:quintalapps@gmail.com">quintalapps@gmail.com</a> com o apelido e a marca.
+          </p>
+          <p>
+            O jogo funciona sem internet; só o anúncio e o ranking precisam dela. O Shadowlit não usa Firebase, não envia
             notificações e não tem compras com dinheiro. Se isso mudar em uma versão nova, esta página muda antes.
           </p>
         </section>
@@ -405,9 +445,12 @@
           <p>
             Shadowlit is published by <strong>Quintal Apps</strong>, the trade name of C NOGUEIRA TECNOLOGIA DA
             INFORMACAO LTDA, a Brazilian company, which is responsible for the data processing described here.
-            There is no account, no sign-up and no server of ours.
+            There is no account and no sign-up. From version 0.3.9 on, the ranking uses a server of ours.
           </p>
-          <p><strong>What stays on your device.</strong> The game does not send any of this:</p>
+          <p>
+            <strong>What the game keeps on your device.</strong> From version 0.3.9 on, part of it is also sent to the
+            ranking if you join it, as explained below. Your preferences are never sent:
+          </p>
           <ul>
             <li>Your progress: levels cleared, stars, steps, daily challenges, quests, day streak, achievements, in-game coins and skins.</li>
             <li>Your nickname. The game creates one with numbers; if you change it, don't use your full name.</li>
@@ -435,11 +478,49 @@
             Android settings (<em>Google → Ads</em>).
           </p>
           <p>
-            The game works offline; only the ads need a connection. Shadowlit does not use Firebase, does not send
+            <strong>Ranking.</strong> Joining is optional. From version 0.3.9 on, if you accept and join, the game
+            sends our server your nickname, the skin you are using, the steps of the levels and daily challenges you
+            cleared, whether you used a hint, and a code the game creates to recognize your device. We don't ask for
+            your name, email or phone number. The server uses the steps to check each run and work out your position,
+            and also keeps when you joined and the date of your last update.
+          </p>
+          <p>
+            <strong>Just looking.</strong> If you open the ranking screen without joining, the game does not send your
+            nickname, code or results. It only fetches the list from the server, and that request goes through the
+            abuse protection and access logs described below.
+          </p>
+          <p>
+            <strong>What others see.</strong> Your nickname, a short tag (such as #A1B2), your skin and your results
+            are visible to other players. Don't use your full name or personal data as a nickname.
+          </p>
+          <p>
+            <strong>Reports.</strong> You can report a nickname or hide a player. We keep who reported, which nickname
+            and when. A nickname reported by different people stops being shown until it is changed. The players you
+            hide are noted only on your device.
+          </p>
+          <p>
+            <strong>Abuse protection.</strong> To limit excessive requests, we turn the IP address into a code and
+            count requests for up to one day. We do not store the IP address itself in our tables. Supabase, which
+            hosts the server, keeps access logs for a limited time with the IP address, approximate city and country
+            and device type, for security and troubleshooting.
+          </p>
+          <p>
+            <strong>Where it is kept.</strong> The server is in São Paulo, Brazil, and is hosted by Supabase, which
+            provides this service to us. We don't sell this data or use it for ads. It is encrypted in transit.
+          </p>
+          <p>
+            The game works offline; only the ads and the ranking need a connection. Shadowlit does not use Firebase, does not send
             notifications and has no real-money purchases. If that changes in a new version, this page changes first.
           </p>
           <p>
-            <strong>Deleting your data.</strong> Uninstall the game, or clear its data in Android settings
+            <strong>Deleting your ranking data.</strong> The <em>Delete my ranking data</em> button, at the bottom of
+            Profile, removes your nickname, skin, device code, results and reports from the server. The request count
+            and the access logs expire on their own, within the periods above. Uninstalling the game does not delete
+            the ranking data: delete it before you uninstall. If you have already uninstalled, write to
+            <a class="contato" href="mailto:quintalapps@gmail.com">quintalapps@gmail.com</a> with your nickname and tag.
+          </p>
+          <p>
+            <strong>Deleting what is on your device.</strong> Uninstall the game, or clear its data in Android settings
             (<em>Apps → Shadowlit → Storage → Clear data</em>). If Android's automatic backup is on, a copy may be
             kept in your Google account, under Android's own rules.
           </p>
@@ -602,7 +683,7 @@
         <h2 id="permissoes">7. Permissões do Android e notificações</h2>
         <p>
           Os apps não pedem acesso à câmera, ao microfone, à localização, aos contatos, às fotos nem aos
-          arquivos. Usam apenas permissões técnicas, como acesso à internet (para anúncios e Firebase),
+          arquivos. Usam apenas permissões técnicas, como acesso à internet (para anúncios, Firebase e o ranking do Shadowlit),
           vibração e ajuste do volume de efeitos sonoros, e o ID de publicidade (seção 4).
         </p>
         <p>
@@ -637,18 +718,23 @@
           Como exercer: escreva para o contato no fim desta página. Como os apps não têm conta nem cadastro,
           não conseguimos identificar você sozinhos; informe o app, o modelo do aparelho e a data aproximada
           de uso, para localizarmos os dados técnicos do Firebase ligados à sua instalação. Respondemos no
-          prazo previsto em lei. Os dados guardados só no seu aparelho você mesmo controla e apaga (seção 3).
+          prazo previsto em lei. Para o ranking do Shadowlit, informe o apelido e a marca (como #A1B2) que
+          aparecem no seu Perfil; você também pode apagar esses dados no próprio jogo
+          (<a href="#shadowlit">seção 3</a>). Os dados guardados só no seu aparelho você mesmo controla e apaga
+          (seção 3).
           Os dados de anúncios são tratados pelo Google, e os pedidos sobre eles podem ser feitos também na
           sua conta Google.
         </p>
 
         <h2 id="seguranca">10. Segurança e compartilhamento</h2>
         <p>
-          Como não temos servidor nem conta, não guardamos dados seus. O que sai do aparelho vai para o Google
-          (AdMob e Firebase) por conexão segura (HTTPS). Não vendemos dados em troca de dinheiro. Para mostrar e
+          Os apps não têm conta, e só o ranking do <a href="#shadowlit">Shadowlit</a> guarda dados em um servidor
+          nosso, hospedado pelo Supabase em São Paulo. Fora isso, o que sai do aparelho vai para o Google (AdMob
+          e Firebase). Todo envio usa conexão segura (HTTPS). Não vendemos dados em troca de dinheiro. Para mostrar e
           medir anúncios, o Google pode compartilhar dados com os parceiros de publicidade dele, conforme as
           suas escolhas (seção 5); algumas leis dos Estados Unidos podem chamar isso de venda ou
-          compartilhamento. Fora o Google e esses parceiros, não compartilhamos dados com outras empresas.
+          compartilhamento. Fora o Google, esses parceiros e o Supabase, não compartilhamos dados com outras empresas. No ranking do
+          Shadowlit, o apelido, a marca, a skin e os resultados aparecem para os outros jogadores.
         </p>
 
         <h3>Este site (quintalapps.com.br)</h3>

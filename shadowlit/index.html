@@ -1794,16 +1794,25 @@ const JOGO = { abrir: null, focar: null };
 
 
 // ==== ranking ====
-// O pódio. Quem visita sobe com o personagem que escolheu, do terceiro lugar ao primeiro. Ninguém inventado aparece nos outros degraus.
+// O pódio: três personagens do jogo, cada um com o seu troféu. Quem visita fica em primeiro, com o personagem que escolheu.
+// São só os bonecos: sem apelido nem pontos, porque o ranking do jogo nunca mostra jogador inventado.
 {
   const el = $('#ranking'), palco = $('.podio', el), tela = $('canvas', palco), ctx = tela.getContext('2d'), regras = $('.ranking-entrar a', el);
   const pedra = ambiente(+el.dataset.noite), LARG = 36, ALT = 116, CHAO = ALT - 6;
-  // Da esquerda para a direita: segundo, primeiro e terceiro.
-  const DEGRAUS = [[2, 32], [1, 48], [3, 20]].map(([lugar, alto], i) => ({ lugar, alto, x: 26 + i * LARG, topo: CHAO - alto, luz: 0 }));
-  const CAMINHO = [DEGRAUS[2], DEGRAUS[0], DEGRAUS[1]], SALTO = 0.6, PAUSA = 0.55;
+  // Da esquerda para a direita: segundo, primeiro e terceiro. Sobem do terceiro para o primeiro.
+  const DEGRAUS = [[2, 32], [1, 48], [3, 20]].map(([lugar, alto], i) => ({ lugar, alto, x: 26 + i * LARG, topo: CHAO - alto, luz: 0, taca: 0 }));
+  const ESPERA = 0.3, FILA = 0.6, SALTO = 0.6, CUME = 0.646;
   const NUMERO = { 1: '.#./##./.#./.#./###', 2: '##./..#/.#./#../###', 3: '##./..#/.#./..#/##.' };
+  // O troféu do jogo em ouro, prata e bronze: brilho, metal e lado escuro.
+  const METAL = { 1: ['#fff6d6', '#ffcf4a', '#c9822b'], 2: ['#ffffff', '#c8d2e4', '#7f8cab'], 3: ['#ffd9b5', '#d5814a', '#8c4a2d'] };
+  const trofeu = (lugar) => lembrar(`trofeu:${lugar}`, () => {
+    const [W, l, L] = METAL[lugar];
+    return pintar(ARTE.icones.ranking, { ...ARTE.tinta, W, l, L });
+  });
+  // Os outros dois nunca repetem o de quem visita.
+  const quem = (lugar) => (lugar === 1 ? GOSTO.boneco : ['raposa', 'robo', 'gato'].filter((id) => id !== GOSTO.boneco)[lugar - 2]);
   tela.width = 26 * 2 + LARG * 3; tela.height = ALT;
-  let relogio = -1, festa = 0;
+  let relogio = -1;
 
   const bloco = (d, acesa) => lembrar(`podio:${d.lugar}:${acesa && GOSTO.luz}`, () => {
     const c = novaTela(LARG, d.alto), x = c.getContext('2d');
@@ -1828,11 +1837,13 @@ const JOGO = { abrir: null, focar: null };
       const calmo = CALMO.matches, r = tela.getBoundingClientRect();
       if (relogio < 0 && r.top + r.height * 0.6 < window.innerHeight) relogio = 0;
       if (relogio >= 0) relogio += dt;
-      const fim = calmo || relogio >= 2 * (PAUSA + SALTO), etapa = fim ? 2 : Math.max(0, Math.floor(relogio / (PAUSA + SALTO)));
-      const k = fim || relogio < 0 ? 0 : prender((relogio - etapa * (PAUSA + SALTO) - PAUSA) / SALTO, 0, 1);
-      const de = CAMINHO[etapa], para = CAMINHO[Math.min(2, etapa + 1)];
-      CAMINHO.forEach((d, i) => { const vale = +(i <= etapa); d.luz = calmo ? vale : chegar(d.luz, vale, dt / 0.18); });
-      festa = calmo ? 1 : chegar(festa, +fim, dt / 0.3);
+      for (const d of DEGRAUS) {
+        d.k = calmo ? 1 : relogio < 0 ? 0 : prender((relogio - ESPERA - (3 - d.lugar) * FILA) / SALTO, 0, 1);
+        const pousou = +(d.k === 1);
+        d.luz = calmo ? 1 : chegar(d.luz, pousou, dt / 0.18); d.taca = calmo ? 1 : chegar(d.taca, pousou, dt / 0.3);
+      }
+      // O salto nasce atrás da pedra, passa 12 px do alto dela e desce em cima.
+      const figura = (d) => ctx.drawImage(boneco(quem(d.lugar), 'frente0'), d.x + 6, Math.round(d.topo - 28 + 28 - 123.8 * d.k + 95.8 * d.k * d.k));
       ctx.clearRect(0, 0, tela.width, ALT);
 
       // Primeiro o clarão, depois a pedra, depois quem está em cima dela.
@@ -1840,9 +1851,10 @@ const JOGO = { abrir: null, focar: null };
       for (const d of DEGRAUS) if (d.luz) {
         const raio = 26 + (calmo ? 0 : Math.round(Math.sin(t * 5 + d.lugar)));
         ctx.globalAlpha = 0.28 * d.luz; ctx.drawImage(clarao(raio, GOSTO.rampa[3]), d.x + LARG / 2 - raio, d.topo - 12 - raio);
+        if (d.lugar === 1) { ctx.globalAlpha = 0.4 * d.taca; ctx.drawImage(clarao(40, GOSTO.rampa[2]), tela.width / 2 - 40, 0); }
       }
-      if (festa) { ctx.globalAlpha = 0.4 * festa; ctx.drawImage(clarao(40, GOSTO.rampa[2]), tela.width / 2 - 40, 0); }
       ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+      for (const d of DEGRAUS) if (d.k > 0 && d.k < CUME) figura(d);
       ctx.fillStyle = pedra.massa; ctx.fillRect(0, CHAO, tela.width, ALT - CHAO);
       ctx.fillStyle = pedra.quina; ctx.fillRect(0, CHAO, tela.width, 1);
       for (const d of DEGRAUS) {
@@ -1851,13 +1863,13 @@ const JOGO = { abrir: null, focar: null };
       }
       [1, tela.width - 25].forEach((x, i) => ctx.drawImage(sprite(`tocha${calmo ? 0 : (Math.floor(t / 0.13) + i * 2) % 4}`), x, CHAO - 31));
 
-      const taca = icone('ranking'), boia = fim && !calmo ? Math.round(Math.sin(t * 2.4) * 1.5) : 0;
-      if (festa) { ctx.globalAlpha = Math.ceil(festa * 4) / 4; ctx.drawImage(taca, tela.width / 2 - 9, DEGRAUS[1].topo - 50 + boia + Math.round((1 - festa) * 6)); ctx.globalAlpha = 1; }
-      const x = Math.round(de.x + 6 + (para.x - de.x) * k), y = Math.round(de.topo + (para.topo - de.topo) * k - Math.sin(k * Math.PI) * (etapa ? 14 : 32));
-      const figura = boneco(GOSTO.boneco, k > 0 && k < 1 ? 'lado1' : 'frente0');
-      ctx.save();
-      if (k > 0 && para.x < de.x) { ctx.translate(x + 24, 0); ctx.scale(-1, 1); } else ctx.translate(x, 0);
-      ctx.drawImage(figura, 0, y - 28); ctx.restore();
+      for (const d of DEGRAUS) {
+        if (d.k >= CUME) figura(d);
+        if (!d.taca) continue;
+        const boia = calmo || d.taca < 1 ? 0 : Math.round(Math.sin(t * 2.4 + d.lugar * 1.7) * 1.5);
+        ctx.globalAlpha = Math.ceil(d.taca * 4) / 4;
+        ctx.drawImage(trofeu(d.lugar), d.x + 9, d.topo - 50 + boia + Math.round((1 - d.taca) * 6)); ctx.globalAlpha = 1;
+      }
     },
   });
 

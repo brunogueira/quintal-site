@@ -176,6 +176,19 @@ main > section::before {
   .topo-texto { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; padding-block: 88px 48px; align-items: start; }
 }
 
+/* ---- Vídeo: título e quadro dividem a mesma largura, que cabe inteira na altura da tela ---- */
+.video { padding: 96px var(--lado) 48px; display: grid; justify-items: center; }
+.video-bloco { width: min(100%, var(--largura), max(480px, calc((100svh - 240px) * 16 / 9))); display: grid; gap: 32px; }
+.video-quadro { position: relative; box-shadow: 0 0 0 4px var(--fundo), 0 0 0 8px var(--roxo); }
+.video-quadro video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--fundo); }
+.video-tocar { position: absolute; inset: 0; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.video-tocar .botao { gap: 12px; min-width: 256px; }
+.video-tocar:active .botao { transform: translateY(2px); box-shadow: inset 0 -2px var(--coral-sombra), 0 0 0 4px var(--fundo); }
+@media (max-width: 639px) {
+  .video-quadro { margin-inline: calc(var(--lado) * -1); }
+  .video-tocar { align-items: end; padding-bottom: 8px; } /* na tela estreita o botão desce para o chão e não cobre o letreiro */
+}
+
 /* ---- As três regras: a rolagem anda pelo jogo ---- */
 .ato { height: calc(100svh + var(--percurso, 900px)); }
 .ato-palco {
@@ -380,6 +393,18 @@ footer { padding: 24px var(--lado) max(24px, env(safe-area-inset-bottom)); backg
       </div>
     </div>
   </section>
+
+  <!--VIDEO-->
+  <section class="video" id="video" data-noite="0">
+    <div class="video-bloco">
+      <h2>O jogo em 30 segundos.</h2>
+      <div class="video-quadro">
+        <video width="1280" height="720" preload="none" playsinline aria-label="Vídeo do Shadowlit, com som: o viajante usa a própria sombra para passar por pontes de luz, cristais e caixas"></video>
+        <button class="video-tocar" type="button"><span class="botao"><svg viewBox="0 0 7 9" width="21" height="27" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h2v1h1v1h2v1h1v1h-1v1h-2v1h-1v1h-2v1h-1z"/></svg>Ver o vídeo</span></button>
+      </div>
+    </div>
+  </section>
+  <!--/VIDEO-->
 
   <section class="ato" id="ato-costas" data-ato="costas" data-noite="0" data-tropeco="BBC">
     <div class="ato-palco">
@@ -900,6 +925,9 @@ const EN_SITE = {
   'Seu corpo faz sombra.': 'You cast the shadow.',
   'Shadowlit é um quebra-cabeça de um dedo só: 500 telas em que o obstáculo é a sua própria sombra.': 'Shadowlit is a one-finger puzzle: 500 levels where the obstacle is your own shadow.',
   'Jogar a primeira tela': 'Play the first level',
+  'O jogo em 30 segundos.': 'The game in 30 seconds.',
+  'Ver o vídeo': 'Watch the video',
+  'Vídeo do Shadowlit, com som: o viajante usa a própria sombra para passar por pontes de luz, cristais e caixas': 'Shadowlit video, with sound: the traveler uses their own shadow to get past bridges of light, crystals and boxes',
   'Em breve no': 'Coming soon to', 'Disponível no': 'Get it on', 'Google Play': 'Google Play',
 
   // Os três atos
@@ -1427,6 +1455,38 @@ class Cartaz {
       cartaz.desenhar(t);
     },
   });
+}
+
+
+// ==== video ====
+// Vídeo do jogo: um arquivo por idioma, que só baixa e toca no clique. A seção só existe na versão do site.
+{
+  const bloco = $('#video');
+  if (bloco) {
+    const filme = $('video', bloco), botao = $('.video-tocar', bloco);
+    const mostrarBotao = (sim) => { botao.hidden = !sim; filme.controls = !sim; };
+    // Trocar o endereço já para o vídeo antigo e devolve a capa.
+    const ajustar = () => {
+      const lingua = IDIOMA.en ? 'en' : 'pt', arquivo = `video-${lingua}.mp4`;
+      if (filme.getAttribute('src') === arquivo) return;
+      filme.poster = `video-${lingua}.webp`; filme.src = arquivo; mostrarBotao(true);
+    };
+    botao.addEventListener('click', () => {
+      if (filme.error) filme.load();
+      mostrarBotao(false); filme.focus({ preventScroll: true });
+      filme.play().catch(() => { /* trocou de idioma ou falhou: a capa volta sozinha */ });
+    });
+    filme.addEventListener('error', () => mostrarBotao(true));
+    // Som de vídeo que saiu da tela não tem como ser desligado: ele para, a não ser que esteja na janelinha.
+    let naTela = true;
+    new IntersectionObserver((lista) => {
+      naTela = lista.at(-1).isIntersecting;
+      if (!naTela && document.pictureInPictureElement !== filme) filme.pause();
+    }).observe(filme);
+    filme.addEventListener('leavepictureinpicture', () => { if (!naTela) filme.pause(); });
+    ajustar();
+    document.addEventListener('idioma', ajustar);
+  }
 }
 
 

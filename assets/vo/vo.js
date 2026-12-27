@@ -5,7 +5,9 @@
   if (!jogo) return;
   document.documentElement.classList.add('vo-js');
 
-  var LOJA = 'https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo';
+  /* A página do Instagram manda o próprio link (com a origem da visita) em data-loja e abre na mesma aba */
+  var LOJA = jogo.getAttribute('data-loja') || 'https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo';
+  var ABA = jogo.hasAttribute('data-loja') ? '' : ' target="_blank" rel="noopener"';
   var DITADOS = [
     { i: 'Cachorro mordido de cobra', ops: ['tem medo de chuva', 'late para o vizinho', 'tem medo de linguiça', 'dorme de olho aberto'], c: 2,
       s: 'Quem já levou um susto teme até o que só lembra o perigo.',
@@ -81,7 +83,7 @@
     jogo.innerHTML = topo('Seu resultado') +
       '<p class="vo-ditado" id="vo-ditado" tabindex="-1">' + (c === 5 ? 'Cinco de cinco. A vó ia gostar.' : 'Você acertou ' + c + ' de 5.') + '</p>' +
       '<div class="vo-resp"><p>No app são 257 ditados, em rodadas de 10, com um desafio novo por dia.</p>' +
-      '<div class="vo-pe"><a class="vo-bt cor" href="' + LOJA + '" target="_blank" rel="noopener">Continuar no app' + SETA + '</a>' +
+      '<div class="vo-pe"><a class="vo-bt cor" href="' + LOJA.replace(/&/g, '&amp;') + '"' + ABA + '>Continuar no app' + SETA + '</a>' +
       '<button type="button" class="vo-link" data-vai="0">Jogar de novo</button></div></div>';
     if (c >= 3) reage('gostou');
     foca('#vo-ditado');

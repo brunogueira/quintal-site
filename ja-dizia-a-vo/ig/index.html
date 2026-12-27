@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Gerado por scripts/gerar-ig.py a partir de scripts/ig-ja-dizia-a-vo.html e assets/dados.js. Não edite ja-dizia-a-vo/ig/index.html à mão. -->
+<title>Já Dizia a Vó: complete o ditado</title>
+<meta name="description" content="A vó começa o ditado. Você sabe o final? Quiz grátis para Android, na Google Play.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#A25577">
+<meta property="og:title" content="Já dizia a vó: você sabe o final?">
+<meta property="og:description" content="Complete o ditado e descubra de onde ele veio. Quiz grátis para Android.">
+<meta property="og:image" content="https://quintalapps.com.br/assets/vo/og-familia.jpg">
+<link rel="icon" href="../../assets/icones/ja-dizia-a-vo.png" type="image/png">
+<script src="../../assets/tema.js"></script>
+<link rel="stylesheet" href="../../assets/vo/vo.css?v=3">
+<style>
+:root {
+  --bg: #FFFFFF; --sup: #FFFFFF; --texto: #15161A; --texto2: #63646B; --linha: rgba(21,22,26,.12);
+  --q-certo: #1E8E3E; --q-certo-txt: #137333; --q-errado: #D93025; --q-errado-txt: #B3261E;
+  --margem: clamp(20px, 5vw, 72px); --raio-ic: 22.5%; --ease: cubic-bezier(.2,.8,.2,1); color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0A0A0B; --sup: #17171A; --texto: #F2F2F4; --texto2: #9C9CA3; --linha: rgba(255,255,255,.14);
+  --q-certo: #30D158; --q-certo-txt: #4ADE80; --q-errado: #FF5A4F; --q-errado-txt: #FF8A80; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0A0A0B; --sup: #17171A; --texto: #F2F2F4; --texto2: #9C9CA3; --linha: rgba(255,255,255,.14);
+    --q-certo: #30D158; --q-certo-txt: #4ADE80; --q-errado: #FF5A4F; --q-errado-txt: #FF8A80; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--texto); font: 17px/1.4 -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; border-radius: 8px; }
+.vo { --vo-h: clamp(640px, 100svh, 980px); }
+
+.outros { padding: 72px var(--margem) 0; }
+.outros h2 { margin: 0; font-size: clamp(28px, 3vw, 40px); line-height: 1.08; font-weight: 750; letter-spacing: -.04em; text-wrap: balance; }
+.outros > p { margin: 8px 0 0; color: var(--texto2); text-wrap: pretty; }
+.cats { columns: 340px 3; column-gap: 40px; margin-top: 8px; }
+.cat { padding-top: 24px; }
+.cat h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: var(--texto2); break-after: avoid; }
+.cat ul { list-style: none; margin: 0; padding: 0; }
+.cat li { break-inside: avoid; }
+.cat li + li { border-top: 1px solid var(--linha); }
+.app { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 0; text-decoration: none; }
+.app img { width: 48px; height: 48px; border-radius: var(--raio-ic); flex: none; box-shadow: 0 0 0 1px var(--linha); }
+.app span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.app strong { font-size: 16px; font-weight: 650; }
+.app small { font-size: 14px; color: var(--texto2); }
+
+.pe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin: 48px var(--margem) 0; padding: 12px 0 calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); color: var(--texto2); font-size: 14px; }
+.pe a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.pe img { display: block; height: 16px; width: auto; }
+.pe nav { display: flex; gap: 18px; }
+.logo-escuro { display: none !important; }
+:root[data-theme="dark"] .logo-claro { display: none; }
+:root[data-theme="dark"] .logo-escuro { display: block !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-claro { display: none; }
+  :root:not([data-theme="light"]) .logo-escuro { display: block !important; }
+}
+@media (hover: hover) and (pointer: fine) { .app:hover strong, .pe a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+/* Celular: chamada, botão e família cabem na primeira tela, mesmo com as barras do Instagram */
+@media (max-width: 700px) {
+  .vo { padding-top: 18px; }
+  .vo h1 { margin-top: 14px; font-size: clamp(36px, 11.2vw, 60px); }
+  .vo-acao { gap: 8px; margin-top: 16px; }
+  .vo-acao p { width: 100%; text-align: center; font-size: 14px; }
+  .outros { padding-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="vo" aria-labelledby="vo-t">
+    <div class="vo-txt">
+      <p class="vo-app"><img src="../../assets/icones/ja-dizia-a-vo.png" alt="" width="56" height="56"><span><b>Já Dizia a Vó</b>O quiz dos ditados populares</span></p>
+      <h1 id="vo-t"><span><i>Já dizia a vó:</i></span><span><i>você sabe o final?</i></span></h1>
+      <div class="vo-acao">
+        <a class="vo-bt" href="https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo">Baixar na Google Play<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>Grátis, sem cadastro e sem internet.</p>
+      </div>
+    </div>
+    <figure class="vo-arte" id="vo-arte"><img src="../../assets/vo/familia-900.webp" srcset="../../assets/vo/familia-900.webp 900w, ../../assets/vo/familia-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 50vw" alt="O neto de boca cheia segurando um pedaço de bolo, a vó de óculos dourados rindo para ele e um gato preto e branco de cara séria" width="1400" height="1306" fetchpriority="high"></figure>
+    <div class="vo-jogo" id="vo-jogo" data-loja="https://play.google.com/store/apps/details?id=com.quintalapps.jadiziaavo&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo">
+      <p class="vo-conta"><span>Complete o ditado</span></p>
+      <p class="vo-ditado">Cachorro mordido de cobra <span class="vo-final">tem medo de linguiça</span></p>
+      <div class="vo-resp"><p>Quem já levou um susto teme até o que só lembra o perigo.</p></div>
+    </div>
+  </section>
+
+  <section class="outros" aria-labelledby="outros-t">
+    <h2 id="outros-t">Quem fez a vó fez mais 23 apps</h2>
+    <p>Quizzes e calculadoras da Quintal, grátis para Android.</p>
+    <div class="cats">
+      <section class="cat"><h3>Cozinha e casa</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.brasacerta&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/brasa-certa.png" alt="" width="52" height="52" loading="lazy"><span><strong>Brasa Certa</strong><small>Churrasco sem faltar nem sobrar.</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.medidinha&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/medidinha.png" alt="" width="52" height="52" loading="lazy"><span><strong>Medidinha</strong><small>Xícara virou grama.</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Contas e obra</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.contadia&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/contadia.png" alt="" width="52" height="52" loading="lazy"><span><strong>Contadia</strong><small>O dia certo, sem erro de conta.</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.obraexata&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/obra-exata.png" alt="" width="52" height="52" loading="lazy"><span><strong>Obra Exata</strong><small>A compra certa para a obra.</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Palavras</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.pegaoerro&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/pega-o-erro.png" alt="" width="52" height="52" loading="lazy"><span><strong>Pega o Erro</strong><small>Ache o erro de português.</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.inglespalavras&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/ingles-palavras.png" alt="" width="52" height="52" loading="lazy"><span><strong>Inglês: Palavras</strong><small>Monte a palavra em inglês.</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Brasil</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.rotabrasil&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/rota-brasil.png" alt="" width="52" height="52" loading="lazy"><span><strong>Rota Brasil</strong><small>Quanto você conhece do Brasil?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.faunadobrasil&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/fauna-do-brasil.png" alt="" width="52" height="52" loading="lazy"><span><strong>Fauna do Brasil</strong><small>Que animal é este?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.brasilnotempo&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/brasil-no-tempo.png" alt="" width="52" height="52" loading="lazy"><span><strong>Brasil no Tempo</strong><small>Qual veio primeiro?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.culinariadobrasil&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/culinaria-do-brasil.png" alt="" width="52" height="52" loading="lazy"><span><strong>Culinária do Brasil</strong><small>De onde é este prato?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.bolanamemoria&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/bola-na-memoria.png" alt="" width="52" height="52" loading="lazy"><span><strong>Bola na Memória</strong><small>Onde ficou o par?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.folcloredobrasil&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/folclore-do-brasil.png" alt="" width="52" height="52" loading="lazy"><span><strong>Folclore do Brasil</strong><small>Cada coisa no seu grupo.</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.constituicaoquiz&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/constituicao-quiz.png" alt="" width="52" height="52" loading="lazy"><span><strong>Constituição</strong><small>Complete o artigo.</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Mundo e ciência</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.qualeabandeira&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/qual-e-a-bandeira.png" alt="" width="52" height="52" loading="lazy"><span><strong>Qual é a Bandeira?</strong><small>Quantas bandeiras você conhece?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.mitoouverdade&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/mito-ou-verdade.png" alt="" width="52" height="52" loading="lazy"><span><strong>Mito ou Verdade</strong><small>Mito ou verdade?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.tabelaperiodica&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/tabela-periodica.png" alt="" width="52" height="52" loading="lazy"><span><strong>Tabela Periódica</strong><small>Onde fica este elemento?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.capitaisdomundo&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/capitais-do-mundo.png" alt="" width="52" height="52" loading="lazy"><span><strong>Capitais do Mundo</strong><small>Qual é o país desta capital?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.corpohumano&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/corpo-humano.png?v=2" alt="" width="52" height="52" loading="lazy"><span><strong>Corpo Humano</strong><small>Toque na parte certa.</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Bíblia</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.quizdapalavra&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/quiz-da-palavra.png" alt="" width="52" height="52" loading="lazy"><span><strong>Quiz da Palavra</strong><small>Quanto você sabe da Palavra?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.estanabiblia&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/esta-na-biblia.png" alt="" width="52" height="52" loading="lazy"><span><strong>Está na Bíblia?</strong><small>Está na Bíblia ou não?</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.quemebiblia&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/quem-e-biblia.png" alt="" width="52" height="52" loading="lazy"><span><strong>Quem é?</strong><small>Quem está falando?</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Trânsito</h3>
+      <ul>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.simuladocnh&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/simulado-cnh.png" alt="" width="52" height="52" loading="lazy"><span><strong>Simulado CNH</strong><small>30 questões em 60 minutos.</small></span></a></li>
+        <li><a class="app" href="https://play.google.com/store/apps/details?id=com.quintalapps.placasdetransito&amp;referrer=utm_source%3Dinstagram%26utm_medium%3Dsocial%26utm_campaign%3Dbio%26utm_content%3Djadiziaavo"><img src="../../assets/icones/placas-de-transito.png" alt="" width="52" height="52" loading="lazy"><span><strong>Placas de Trânsito</strong><small>Quantas placas você reconhece?</small></span></a></li>
+      </ul></section>
+      <section class="cat"><h3>Da mesma família</h3>
+      <ul>
+        <li><a class="app" href="https://despensa.online/"><img src="../../assets/icones/despensa.png" alt="" width="52" height="52" loading="lazy"><span><strong>Despensa</strong><small>Lista de compras da casa que lê a nota fiscal.</small></span></a></li>
+      </ul></section>
+    </div>
+  </section>
+</main>
+<footer class="pe">
+  <a href="../../" aria-label="Quintal Apps, site">
+    <img class="logo-claro" src="../../assets/logo-horizontal.svg" alt="Quintal Apps" width="130" height="16">
+    <img class="logo-escuro" src="../../assets/logo-horizontal-negativo.svg" alt="Quintal Apps" width="130" height="16">
+  </a>
+  <nav aria-label="Informações"><a href="https://play.google.com/store/apps/developer?id=Quintal+Apps">Google Play</a><a href="../../privacidade/#ja-dizia-a-vo">Privacidade</a><a href="../../termos/">Termos</a><a href="mailto:quintalapps@gmail.com">Contato</a></nav>
+</footer>
+<script src="../../assets/vo/vo.js?v=2"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "265825ff74244649847b16c26c638b3e"}'></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Gera ig/index.html (página de links da bio do Instagram) a partir de assets/dados.js.
+"""Gera as páginas de bio do Instagram a partir de assets/dados.js:
+  ig/index.html                 perfil @quintalapps, com todos os apps
+  ja-dizia-a-vo/ig/index.html   perfil @jadiziaavo, com o quiz em destaque
 
 Rodar na raiz do site:  python3 scripts/gerar-ig.py
 Rode de novo sempre que um app entrar, sair ou mudar de nome em dados.js.
@@ -191,3 +193,38 @@ img {{ display: block; }}
 (RAIZ / "ig").mkdir(exist_ok=True)
 (RAIZ / "ig/index.html").write_text(pagina, encoding="utf-8")
 print(f"ig/index.html gerado com {total} apps")
+
+
+# ---------------------------------------------------------------- @jadiziaavo
+# O topo e o jogo são os mesmos da página inicial (assets/vo/vo.css e vo.js).
+# utm_content separa, na Play Console, quem veio deste perfil de quem veio do @quintalapps.
+VO = next(a for a in D["apps"] if a["id"] == "ja-dizia-a-vo")
+REF_VO = quote("utm_source=instagram&utm_medium=social&utm_campaign=bio&utm_content=jadiziaavo")
+
+
+def play_vo(url):
+    return e(f"{url}&referrer={REF_VO}")
+
+
+grupos = []
+for cat in D["categorias"]:
+    apps = [a for a in D["apps"] if a["categoria"] == cat["nome"] and a.get("play") and a is not VO]
+    if apps:
+        itens = "\n".join(
+            f"""        <li><a class="app" href="{play_vo(a["play"])}"><img src="../../{e(a["icone"])}" alt="" width="52" height="52" loading="lazy"><span><strong>{e(a["nome"])}</strong><small>{e(a["frase"])}</small></span></a></li>"""
+            for a in apps)
+        grupos.append(f"""      <section class="cat"><h3>{e(cat["nome"])}</h3>
+      <ul>
+{itens}
+      </ul></section>""")
+
+pagina_vo = (RAIZ / "scripts/ig-ja-dizia-a-vo.html").read_text(encoding="utf-8")
+for marca, valor in {
+    "{{LOJA}}": play_vo(VO["play"]), "{{GRUPOS}}": "\n".join(grupos), "{{OUTROS}}": str(total - 1),
+    "{{DEV}}": e(DEV), "{{EMAIL}}": EMAIL,
+}.items():
+    assert marca in pagina_vo, marca
+    pagina_vo = pagina_vo.replace(marca, valor)
+(RAIZ / "ja-dizia-a-vo/ig").mkdir(exist_ok=True)
+(RAIZ / "ja-dizia-a-vo/ig/index.html").write_text(pagina_vo, encoding="utf-8")
+print(f"ja-dizia-a-vo/ig/index.html gerado: o quiz e mais {total - 1} apps")

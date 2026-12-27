@@ -4,12 +4,17 @@ Landing page, política de privacidade e termos de uso: https://quintalapps.com.
 
 HTML e CSS sem build, publicados pelo GitHub Pages a partir da branch `main`.
 
-## Página da bio do Instagram (/ig/)
+## Páginas da bio do Instagram
 
-`ig/index.html` é gerada a partir de `assets/dados.js`. Depois de mudar um app em `dados.js`, rode:
+- `/ig/`: perfil @quintalapps, com todos os apps.
+- `/ja-dizia-a-vo/ig/`: perfil @jadiziaavo, com o quiz em destaque. O desenho fica em `scripts/ig-ja-dizia-a-vo.html` e reaproveita
+  `assets/vo/`. A página `/ja-dizia-a-vo/`, um nível acima, é o endereço de privacidade usado na Play: não mudar.
+
+`ig/index.html` e `ja-dizia-a-vo/ig/index.html` são geradas a partir de `assets/dados.js`. Depois de mudar um app em `dados.js`, rode:
 
 ```
 python3 scripts/gerar-ig.py
 ```
 
-A página fica fora do índice (noindex) e não tem link no resto do site. Os links da Google Play levam `utm_source=instagram` no referrer.
+As páginas ficam fora do índice (noindex) e não têm link no resto do site. Os links da Google Play levam `utm_source=instagram` no
+referrer; os do @jadiziaavo levam também `utm_content=jadiziaavo`.

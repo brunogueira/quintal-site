@@ -164,3 +164,7 @@
 }
 /* Foco que o jogo põe no texto para o leitor de tela: não é controle, dispensa a moldura */
 .vo-jogo [tabindex="-1"]:focus-visible { outline: none; }
+@media (max-width: 380px) {
+  .vo-conta { gap: 12px; white-space: nowrap; }
+  .vo-passos i { width: 14px; }
+}

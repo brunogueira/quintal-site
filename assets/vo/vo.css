@@ -1,14 +1,14 @@
 /* Já Dizia a Vó: topo da página inicial e a seção do app logo abaixo. */
 .vo {
-  --vo: #A25577; /* medida no fundo da arte: o bloco e a imagem viram uma coisa só */
+  --vo: #A25577;
   --vo-h: clamp(740px, calc(100svh - 76px), 980px);
-  --vo-arte: min(46vw, 760px, calc(var(--vo-h) * .79));
+  --vo-arte: min(48vw, 860px, calc(var(--vo-h) * .91));
   position: relative; overflow: hidden; display: grid; grid-template-rows: auto 1fr;
   min-height: var(--vo-h); padding: 44px 0 0 var(--margem);
   background: var(--vo); color: #fff;
 }
 .vo :focus-visible { outline-color: currentColor; }
-.vo-txt { position: relative; z-index: 1; width: calc(100% - var(--vo-arte) - 8px); }
+.vo-txt { position: relative; z-index: 1; width: calc(100% - var(--vo-arte) + 56px); }
 .vo-app { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 17px; line-height: 1.3; font-weight: 500; }
 .vo-app img { width: 56px; height: 56px; border-radius: var(--raio-ic); box-shadow: 0 0 0 1.5px rgba(255,255,255,.28); }
 .vo-app b { display: block; font-size: 20px; font-weight: 750; letter-spacing: -.02em; }
@@ -34,8 +34,8 @@
 .vo-bt.cor { background: var(--vo-cor, #A25577); color: #fff; }
 .vo-bt.cor:hover { background: #8A4263; }
 
-.vo-arte { position: absolute; right: 0; bottom: -3%; width: var(--vo-arte); margin: 0; pointer-events: none; }
-.vo-arte img { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
+.vo-arte { position: absolute; right: 8px; bottom: -3%; width: var(--vo-arte); margin: 0; pointer-events: none; }
+.vo-arte img { display: block; width: 100%; height: auto; }
 .vo-js .vo-arte { animation: vo-chega 1.1s var(--ease) both .1s; }
 @keyframes vo-chega { from { transform: translateY(9%); } }
 .vo-arte.gostou img { animation: vo-pulo .7s var(--ease); }
@@ -45,7 +45,7 @@
 
 /* O jogo: a página sobe por cima da cor */
 .vo-jogo {
-  position: relative; z-index: 2; align-self: end; display: flex; flex-direction: column; width: calc(100% - var(--vo-arte) + 72px); min-height: 404px;
+  position: relative; z-index: 2; align-self: end; display: flex; flex-direction: column; width: calc(100% - var(--vo-arte) + 20px); min-height: 404px;
   padding: 28px 40px 32px; border-radius: 32px 32px 0 0; background: var(--bg); color: var(--texto);
 }
 .vo-js .vo-jogo { animation: vo-chega 1s var(--ease) both .2s; }
@@ -140,7 +140,7 @@
   .vo-txt { width: auto; padding: 0 var(--margem); }
   .vo h1 { margin-top: 18px; font-size: clamp(42px, 11.4vw, 84px); }
   .vo-acao { margin: 22px 0 0; }
-  .vo-arte { position: relative; bottom: auto; width: 100%; height: calc(62vw + 28px); margin-top: -2vw; overflow: hidden; }
+  .vo-arte { position: relative; right: auto; bottom: auto; width: 96%; height: calc(77vw + 28px); margin: 8px auto 0; overflow: hidden; }
   .vo-jogo { width: 100%; min-height: 0; margin-top: -28px; padding: 24px var(--margem) 8px; border-radius: 28px 28px 0 0; }
   .vo-dentro { padding-top: 72px; }
   .abre { margin-top: 96px; }

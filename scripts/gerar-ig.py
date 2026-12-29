@@ -46,6 +46,34 @@ for cat in D["categorias"]:
 chips = "\n".join(f'      <a href="#{e(c["id"])}">{e(c["nome"])}</a>' for c in D["categorias"])
 total = sum(1 for a in D["apps"] if a.get("play"))
 
+# Os dois apps em evidência no topo. Continuam também na lista da categoria.
+PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4a.8.8 0 0 0 1.2.7l13.4-8.2a.8.8 0 0 0 0-1.4L7.2 3.1A.8.8 0 0 0 6 3.8z"/></svg>'
+por_id = {a["id"]: a for a in D["apps"]}
+vo, mito = por_id["ja-dizia-a-vo"], por_id["mito-ou-verdade"]
+destaques = f'''  <section class="destaques" aria-label="Apps em destaque">
+    <div class="dq dq-mito">
+      <img class="dq-breno" src="../assets/mito/breno-230.webp" alt="" width="230" height="400">
+      <span class="dq-app"><img src="../assets/icones/mito-ou-verdade.png" alt="" width="40" height="40">Mito ou Verdade</span>
+      <fieldset>
+        <legend>A Lua brilha no céu com luz própria.</legend>
+        <input type="radio" name="lua" id="lua-mito"><label for="lua-mito">Mito</label>
+        <input type="radio" name="lua" id="lua-verdade"><label for="lua-verdade">Verdade</label>
+        <p class="dq-resp" role="status"><b class="acertou">Acertou, é mito.</b><b class="errou">Quase. É mito.</b> <span>O luar é luz do Sol refletida pela Lua.</span></p>
+      </fieldset>
+      <a class="dq-baixar" href="{e(play(mito["play"]))}" aria-label="Baixar grátis o Mito ou Verdade na Google Play">{PLAY_SVG}Baixar grátis</a>
+      <img class="dq-turma" src="../assets/mito/turma-900.webp" alt="" width="900" height="600">
+    </div>
+    <a class="dq dq-vo" href="{e(play(vo["play"]))}">
+      <span class="dq-txt">
+        <span class="dq-app"><img src="../assets/icones/ja-dizia-a-vo.png" alt="" width="40" height="40">Já Dizia a Vó</span>
+        <strong>Você sabe o final?</strong>
+        <small>Complete os ditados que a vó sempre dizia.</small>
+        <span class="dq-baixar">{PLAY_SVG}Baixar grátis</span>
+      </span>
+      <img class="dq-arte" src="../assets/vo/familia-900.webp" alt="" width="900" height="840">
+    </a>
+  </section>'''
+
 pagina = f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -146,6 +174,43 @@ img {{ display: block; }}
   .app, .irma, .todos, .chips a {{ transition: transform .16s var(--ease), background-color .16s; }}
   .app:active, .irma:active, .todos:active, .chips a:active {{ transform: scale(.97); }}
 }}
+  .destaques {{ display: grid; gap: 12px; margin-top: 24px; }}
+  .dq {{ position: relative; display: block; overflow: hidden; border-radius: 24px; padding: 18px; color: #fff; text-decoration: none; }}
+  .dq-vo {{ background: #A0547A; min-height: 252px; }}
+  .dq-mito {{ background: #5B2A86; }}
+  .dq-txt {{ position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; width: 52%; min-height: 216px; }}
+  .dq-app {{ display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; }}
+  .dq-app img {{ flex: none; border-radius: 22.5%; }}
+  .dq strong, .dq legend {{ font-size: clamp(24px, 7.2vw, 30px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }}
+  .dq strong {{ margin-top: 16px; }}
+  .dq small {{ margin: 8px 0 16px; font-size: 15px; line-height: 1.35; }}
+  .dq-baixar {{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #fff; color: #15161A; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }}
+  .dq-baixar svg {{ width: 18px; height: 18px; fill: currentColor; flex: none; }}
+  .dq-txt .dq-baixar {{ margin-top: auto; }}
+  .dq-arte {{ position: absolute; right: -22px; bottom: 0; width: 56%; height: auto; }}
+  .dq fieldset {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 12px; padding: 0; border: 0; min-width: 0; }}
+  .dq legend {{ padding: 0; margin-bottom: 14px; }}
+  .dq input {{ position: absolute; opacity: 0; pointer-events: none; }}
+  .dq label {{ display: grid; place-items: center; min-height: 52px; border-radius: 14px; background: rgba(255,255,255,.16); font-size: 17px; font-weight: 600; cursor: pointer; }}
+  .dq input:checked + label {{ background: #fff; color: #5B2A86; }}
+  .dq input:focus-visible + label, .dq :focus-visible, a.dq:focus-visible {{ outline: 3px solid #fff; outline-offset: 2px; }}
+  a.dq:focus-visible {{ outline-color: var(--texto); }}
+  .dq-resp {{ display: none; grid-column: 1 / -1; margin: 2px 0 0; font-size: 16px; line-height: 1.4; }}
+  .dq-resp b {{ display: none; }}
+  .dq input:checked ~ .dq-resp {{ display: block; }}
+  #lua-mito:checked ~ .dq-resp .acertou, #lua-verdade:checked ~ .dq-resp .errou {{ display: inline; }}
+  .dq-mito .dq-baixar {{ width: 100%; }}
+  .dq-mito legend {{ padding-right: 88px; }}
+  .dq-breno {{ position: absolute; top: -8px; right: 14px; width: 88px; height: auto; }}
+  .dq-turma {{ display: block; width: calc(100% + 36px); height: auto; margin: 8px -18px -18px; }}
+  @media (max-width: 350px) {{ .dq-arte {{ width: 50%; }} }}
+  @media (prefers-reduced-motion: no-preference) {{
+    a.dq, .dq label, div.dq .dq-baixar {{ transition: transform .16s var(--ease); }}
+    a.dq:active, .dq label:active, div.dq .dq-baixar:active {{ transform: scale(.97); }}
+    .dq-arte {{ animation: chega .7s var(--ease) both; }}
+    .dq-resp {{ animation: chega .3s var(--ease) both; }}
+    @keyframes chega {{ from {{ opacity: 0; transform: translateY(14px); }} }}
+  }}
 </style>
 </head>
 <body>
@@ -160,6 +225,8 @@ img {{ display: block; }}
       <li><a href="mailto:{EMAIL}" aria-label="E-mail da Quintal Apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a></li>
     </ul>
   </header>
+
+{destaques}
 
   <a class="todos" href="{DEV}">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19a1 1 0 0 0 1.5.86l16-9.5a1 1 0 0 0 0-1.72l-16-9.5A1 1 0 0 0 4 2.5z"/></svg>
